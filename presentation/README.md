@@ -2,7 +2,8 @@
 
 Open the [judge deck](Codebook.pptx) in PowerPoint for speaker notes, or use the [PDF](Codebook.pdf) for projection. Slides 1–10 are timed for three minutes. Slide 11 is a backup for questions.
 
-- [90-second recording script and shot list](video-script.md)
+- **[Final 90-second read-along script for both of us, with face-cam, screen and slide shots](VIDEO_SCRIPT_FINAL.md)**
+- [Earlier voice-over-only script](video-script.md)
 - [Twelve judge questions with sourced answers](questions.md)
 - [Submission paragraph](submission.md)
 - [Mixed-panel judge map](judges.md)
