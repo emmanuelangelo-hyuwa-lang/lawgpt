@@ -1,0 +1,4 @@
+[
+  { "id": "K-001", "at": "2026-12-05T08:00:10Z", "station": "3-ambiguity", "type": "ambiguity_flagged", "requirementId": "R-01", "clauseId": "C-1.A", "summary": "SAMPLE: the law does not define who counts as an employee", "evidence": "Do part-time workers count as employees?", "before": null, "after": null },
+  { "id": "K-002", "at": "2026-12-05T08:00:40Z", "station": "6-run-and-repair", "type": "test_failure_repaired", "requirementId": "R-01", "clauseId": "C-1.A", "summary": "SAMPLE: code agent read 'no more than one' as 'less than one'", "evidence": "T-01-01: input nonResidentEmployees=1, expected pass, got fail", "before": "const pass = app.nonResidentEmployees < 1;", "after": "const pass = app.nonResidentEmployees <= 1;" }
+]

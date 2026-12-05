@@ -1,0 +1,16 @@
+{
+  "runId": "sample",
+  "law": { "title": "SAMPLE Home Occupation Ordinance", "city": "Sample City", "sourceUrl": "https://example.com", "version": "v1" },
+  "model": "sample-model",
+  "stations": [
+    { "id": "1-parse", "name": "Clause Parser", "status": "passed", "counts": { "clauses": 6 }, "ms": 40 },
+    { "id": "2-extract", "name": "Requirement Extractor", "status": "passed", "counts": { "requirements": 2 }, "ms": 9000 },
+    { "id": "3-ambiguity", "name": "Ambiguity Gate", "status": "passed", "counts": { "flags": 1 }, "ms": 3000 },
+    { "id": "4-tests", "name": "Test Writer", "status": "passed", "counts": { "tests": 4 }, "ms": 8000 },
+    { "id": "5-codegen", "name": "Code Generator", "status": "passed", "counts": { "files": 2 }, "ms": 7000 },
+    { "id": "6-run-and-repair", "name": "Run + Repair", "status": "passed", "counts": { "passing": 4, "repairs": 1 }, "ms": 6000 },
+    { "id": "7-trace", "name": "Trace Auditor", "status": "passed", "counts": { "coverage": 100 }, "ms": 50 },
+    { "id": "8-publish", "name": "Publish", "status": "passed", "counts": {}, "ms": 20 }
+  ],
+  "totals": { "clauses": 6, "requirements": 2, "tests": 4, "testsPassing": 4, "clauseCoverage": 1, "catches": 2 }
+}

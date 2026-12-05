@@ -1,0 +1,5 @@
+[
+  { "clauseId": "C-1", "requirementIds": [], "testIds": [], "code": [], "status": "non-operative" },
+  { "clauseId": "C-1.A", "requirementIds": ["R-01"], "testIds": ["T-01-01", "T-01-02"], "code": [{ "file": "rules/r01.ts", "fn": "r01", "lines": [3, 12] }], "status": "covered" },
+  { "clauseId": "C-1.B", "requirementIds": ["R-02"], "testIds": ["T-02-01", "T-02-02"], "code": [{ "file": "rules/r02.ts", "fn": "r02", "lines": [3, 12] }], "status": "covered" }
+]

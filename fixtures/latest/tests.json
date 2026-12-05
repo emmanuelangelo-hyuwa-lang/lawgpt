@@ -1,0 +1,6 @@
+[
+  { "id": "T-01-01", "requirementId": "R-01", "kind": "boundary", "input": { "nonResidentEmployees": 1 }, "expectedPass": true, "rationale": "Exactly at the limit is allowed (no more than one)" },
+  { "id": "T-01-02", "requirementId": "R-01", "kind": "boundary", "input": { "nonResidentEmployees": 2 }, "expectedPass": false, "rationale": "Just over the limit" },
+  { "id": "T-02-01", "requirementId": "R-02", "kind": "positive", "input": { "exteriorSignage": false }, "expectedPass": true, "rationale": "No sign" },
+  { "id": "T-02-02", "requirementId": "R-02", "kind": "negative", "input": { "exteriorSignage": true }, "expectedPass": false, "rationale": "Sign present" }
+]

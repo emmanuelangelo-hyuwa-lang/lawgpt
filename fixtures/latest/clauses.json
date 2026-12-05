@@ -1,0 +1,5 @@
+[
+  { "id": "C-1", "citation": "§1", "text": "SAMPLE. Home occupations.", "parent": null, "operative": false },
+  { "id": "C-1.A", "citation": "§1(A)", "text": "SAMPLE. No more than one person who does not reside in the home may be employed on site.", "parent": "C-1", "operative": true },
+  { "id": "C-1.B", "citation": "§1(B)", "text": "SAMPLE. No exterior sign is permitted, except one nameplate not exceeding two square feet.", "parent": "C-1", "operative": true }
+]

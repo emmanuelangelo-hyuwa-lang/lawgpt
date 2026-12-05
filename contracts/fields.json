@@ -1,0 +1,11 @@
+{
+  "_note": "PLACEHOLDER. Replace together at 16:20 once the real law is picked. Field names are the shared contract between the factory, the golden tests and the UI form.",
+  "fields": [
+    { "name": "businessType", "label": "Type of business", "type": "string", "help": "e.g. tutoring, hair salon, consulting" },
+    { "name": "nonResidentEmployees", "label": "Employees who do not live in the home", "type": "integer", "unit": "people" },
+    { "name": "customerVisitsPerDay", "label": "Customer visits per day", "type": "integer", "unit": "visits" },
+    { "name": "floorAreaPercent", "label": "Share of home floor area used", "type": "number", "unit": "%" },
+    { "name": "exteriorSignage", "label": "Exterior sign", "type": "boolean" },
+    { "name": "outdoorStorage", "label": "Outdoor storage of materials", "type": "boolean" }
+  ]
+}

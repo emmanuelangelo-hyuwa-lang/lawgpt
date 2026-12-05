@@ -1,0 +1,3 @@
+{ "goldenTotal": 10,
+  "baseline": { "passed": 7, "failures": [ { "caseId": "G-03", "expected": "approved", "got": "corrections_needed", "note": "SAMPLE: exactly 1 employee wrongly rejected" } ] },
+  "factory": { "passed": 10, "failures": [] } }

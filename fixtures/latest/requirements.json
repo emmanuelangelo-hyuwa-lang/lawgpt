@@ -1,0 +1,4 @@
+[
+  { "id": "R-01", "clauseIds": ["C-1.A"], "citation": "§1(A)", "kind": "threshold", "summary": "At most 1 non-resident employee on site", "sourceQuote": "No more than one person who does not reside in the home", "fields": ["nonResidentEmployees"], "logic": "nonResidentEmployees <= 1", "overrides": [], "ambiguity": { "flagged": true, "question": "Do part-time workers count as employees?", "resolution": "Yes, any person working on site counts", "resolvedBy": "human" } },
+  { "id": "R-02", "clauseIds": ["C-1.B"], "citation": "§1(B)", "kind": "condition", "summary": "No exterior sign", "sourceQuote": "No exterior sign is permitted", "fields": ["exteriorSignage"], "logic": "exteriorSignage == false", "overrides": [], "ambiguity": { "flagged": false, "question": null, "resolution": null, "resolvedBy": null } }
+]

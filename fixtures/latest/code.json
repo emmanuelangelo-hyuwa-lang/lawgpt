@@ -1,0 +1,14 @@
+[
+ {
+  "file": "rules/r01.ts",
+  "content": "import type { Application, RuleResult } from \"./types\";\n// @implements R-01\nexport function r01(app: Application): RuleResult {\n  const n = Number(app.nonResidentEmployees ?? 0);\n  const pass = n <= 1;\n  return { requirementId: \"R-01\", citation: \"\u00a71(A)\", applies: true, pass,\n    reason: pass ? \"Non-resident employees within limit\" : `Non-resident employees: ${n}. Limit is 1.` };\n}\n"
+ },
+ {
+  "file": "rules/r02.ts",
+  "content": "import type { Application, RuleResult } from \"./types\";\n// @implements R-02\nexport function r02(app: Application): RuleResult {\n  const pass = app.exteriorSignage !== true;\n  return { requirementId: \"R-02\", citation: \"\u00a71(B)\", applies: true, pass,\n    reason: pass ? \"No exterior sign\" : \"Exterior signage is not permitted.\" };\n}\n"
+ },
+ {
+  "file": "rules/index.ts",
+  "content": "// Written by the factory from a template (not by the LLM). SAMPLE version.\nimport type { Application, RuleResult } from \"./types\";\nimport { r01 } from \"./r01\";\nimport { r02 } from \"./r02\";\n\nconst RULES = [r01, r02];\nconst OVERRIDES: Record<string, string[]> = {}; // exceptionId -> requirement ids it waives\n\nexport function review(app: Application) {\n  const results: RuleResult[] = RULES.map((r) => r(app));\n  const waived = new Set<string>();\n  for (const res of results) if (res.applies && OVERRIDES[res.requirementId]) OVERRIDES[res.requirementId].forEach((id) => waived.add(id));\n  const issues = results.filter((r) => r.applies && !r.pass && !waived.has(r.requirementId));\n  const decision = issues.length === 0 ? \"approved\" : \"corrections_needed\";\n  const head = decision === \"approved\" ? \"Decision: Approved\" : `Decision: Corrections needed (${issues.length} issue${issues.length > 1 ? \"s\" : \"\"})`;\n  const body = issues.map((r, i) => `${i + 1}. ${r.reason} (${r.citation})`).join(\"\\n\");\n  const letter = [head, body, `Checked against SAMPLE Home Occupation Ordinance, version v1. ${RULES.length} requirements.`].filter(Boolean).join(\"\\n\");\n  return { decision, results, letter };\n}\n"
+ }
+]
