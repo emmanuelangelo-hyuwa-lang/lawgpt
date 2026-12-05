@@ -16,3 +16,7 @@ What happened (real run, nothing staged):
 - Factory gates caught: contradictory tests from the test writer (rejected and regenerated), one repair. They could NOT catch a wrong requirement: tests and code both inherit the requirement, so an extraction error passes every gate. Only the human-written golden set caught it.
 
 Takeaway: the extractor is the single point of failure; a human review of the requirements, or an independent requirement auditor, is the missing gate.
+
+## Update after adding the independent requirement review (station 2 gate)
+- gpt-5.4-mini: single agent 24/28, factory 20/28 on Yang's corrected cases. The reviewer corrected 6 requirements but missed R-24, the one that broke 5 cases. The reviewer was the same weak model.
+- gpt-6.1-sol: single agent 27/28, factory 27/28, different misses. The reviewer corrected 13 requirements (one of those corrections, on §(E)(3), made G-16 fail while fixing G-17).

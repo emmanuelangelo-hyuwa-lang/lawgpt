@@ -15,10 +15,10 @@
     "passed": 27,
     "failures": [
       {
-        "caseId": "G-17",
-        "expected": "corrections_needed [§23.22.170(E)(2), §23.22.170(E)(3)]",
-        "got": "corrections_needed [§23.22.170(E)(2)]",
-        "note": "Missed: §23.22.170(E)(3). Case: Business activity outside the unit lacks the (E)(2) exception and is not confined to one room within the dwelling under (E)(3)."
+        "caseId": "G-16",
+        "expected": "approved []",
+        "got": "corrections_needed [§23.22.170(E)(3)]",
+        "note": "Decision was \"corrections_needed\", should be \"approved\". Also raised: §23.22.170(E)(3). Case: Small craft assembly in a garage is the express exception in (E)(2)."
       }
     ]
   }

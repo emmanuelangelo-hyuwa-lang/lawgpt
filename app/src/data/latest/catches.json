@@ -1,7 +1,175 @@
 [
   {
     "id": "K-001",
-    "at": "2026-12-05T08:25:34.794Z",
+    "at": "2026-12-05T08:27:42.859Z",
+    "station": "2-extract",
+    "type": "uncovered_clause",
+    "requirementId": null,
+    "clauseId": "C-23.22.170.C.3.b",
+    "summary": "The extractor mis-stated the logic of §23.22.170(C)(3)(b); the independent requirement review caught it and corrected it.",
+    "evidence": "The logic prohibits exterior signs but omits other outdoor displays advertising the microenterprise home kitchen operation.",
+    "before": "useCategory != 'microenterprise_home_kitchen' || !exteriorSigns",
+    "after": "useCategory != 'microenterprise_home_kitchen' || (!exteriorSigns && !otherExteriorIndication)"
+  },
+  {
+    "id": "K-002",
+    "at": "2026-12-05T08:27:47.002Z",
+    "station": "2-extract",
+    "type": "uncovered_clause",
+    "requirementId": null,
+    "clauseId": "C-23.22.170.D",
+    "summary": "The extractor mis-stated the logic of §23.22.170(D); the independent requirement review caught it and corrected it.",
+    "evidence": "The logic requires a business license unconditionally, but the clause requires one only where applicable. No available field indicates whether the licensing requirement applies, so a faithful correction cannot be expressed using the provided fields.",
+    "before": "hasBusinessLicense",
+    "after": "hasBusinessLicense"
+  },
+  {
+    "id": "K-003",
+    "at": "2026-12-05T08:27:48.240Z",
+    "station": "2-extract",
+    "type": "uncovered_clause",
+    "requirementId": null,
+    "clauseId": "C-23.22.170.E.2",
+    "summary": "The extractor mis-stated the logic of §23.22.170(E)(2); the independent requirement review caught it and corrected it.",
+    "evidence": "The logic omits the requirement that the qualifying outside-unit activities occur within a garage or accessory building. No available field identifies that location, so a faithful correction cannot be expressed using the provided fields.",
+    "before": "activitiesOutsideUnit && outsideActivityIsCraftOrLimitedStorage",
+    "after": "activitiesOutsideUnit && outsideActivityIsCraftOrLimitedStorage"
+  },
+  {
+    "id": "K-004",
+    "at": "2026-12-05T08:27:50.397Z",
+    "station": "2-extract",
+    "type": "uncovered_clause",
+    "requirementId": null,
+    "clauseId": "C-23.22.170.E.5",
+    "summary": "The extractor mis-stated the logic of §23.22.170(E)(5); the independent requirement review caught it and corrected it.",
+    "evidence": "Requiring cottageFoodFteEmployees == 0 adds a restriction not stated in the base rule, which prohibits only nonresident workers. Cottage food exceptions must be handled separately.",
+    "before": "nonResidentWorkers == 0 && cottageFoodFteEmployees == 0",
+    "after": "nonResidentWorkers == 0"
+  },
+  {
+    "id": "K-005",
+    "at": "2026-12-05T08:27:50.527Z",
+    "station": "2-extract",
+    "type": "uncovered_clause",
+    "requirementId": null,
+    "clauseId": "C-23.22.170.E.3",
+    "summary": "The extractor mis-stated the logic of §23.22.170(E)(3); the independent requirement review caught it and corrected it.",
+    "evidence": "The logic limits room count but does not require the occupation to remain completely within the dwelling or enforce the clause's floor-area caps of 25% of one floor and 100 square feet, both inclusive.",
+    "before": "roomsUsed <= 1",
+    "after": "roomsUsed <= 1 && !activitiesOutsideUnit && floorAreaPercentOfFloor <= 25 && floorAreaSqFt <= 100"
+  },
+  {
+    "id": "K-006",
+    "at": "2026-12-05T08:27:51.024Z",
+    "station": "2-extract",
+    "type": "uncovered_clause",
+    "requirementId": null,
+    "clauseId": "C-23.22.170.E.3",
+    "summary": "The extractor mis-stated the logic of §23.22.170(E)(3); the independent requirement review caught it and corrected it.",
+    "evidence": "The 'whichever is less' limitation requires both the 100-square-foot cap and the 25%-of-one-floor cap; the logic omits the percentage cap.",
+    "before": "floorAreaSqFt <= 100",
+    "after": "floorAreaSqFt <= 100 && floorAreaPercentOfFloor <= 25"
+  },
+  {
+    "id": "K-007",
+    "at": "2026-12-05T08:27:52.402Z",
+    "station": "2-extract",
+    "type": "uncovered_clause",
+    "requirementId": null,
+    "clauseId": "C-23.22.170.E.3",
+    "summary": "The extractor mis-stated the logic of §23.22.170(E)(3); the independent requirement review caught it and corrected it.",
+    "evidence": "The floor-area limit is the lesser of 25% of one floor's gross area and 100 square feet. The logic omits the 100-square-foot cap.",
+    "before": "floorAreaPercentOfFloor <= 25",
+    "after": "floorAreaPercentOfFloor <= 25 && floorAreaSqFt <= 100"
+  },
+  {
+    "id": "K-008",
+    "at": "2026-12-05T08:27:52.930Z",
+    "station": "2-extract",
+    "type": "uncovered_clause",
+    "requirementId": null,
+    "clauseId": "C-23.22.170.E.5",
+    "summary": "The extractor mis-stated the logic of §23.22.170(E)(5); the independent requirement review caught it and corrected it.",
+    "evidence": "The exception identifies cottage food operations; it does not require zero nonresident workers or state a one-FTE limit. Those added conditions are unsupported by the supplied clause.",
+    "before": "useCategory == 'cottage_food' && nonResidentWorkers == 0 && cottageFoodFteEmployees <= 1",
+    "after": "useCategory == 'cottage_food'"
+  },
+  {
+    "id": "K-009",
+    "at": "2026-12-05T08:27:53.652Z",
+    "station": "2-extract",
+    "type": "schema_retry",
+    "requirementId": null,
+    "clauseId": null,
+    "summary": "Model returned invalid JSON output (attempt 1), asked again.",
+    "evidence": "[\n  {\n    \"code\": \"too_small\",\n    \"minimum\": 1,\n    \"type\": \"string\",\n    \"inclusive\": true,\n    \"exact\": false,\n    \"message\": \"String must contain at least 1 character(s)\",\n    \"path\": [\n      \"correctedLogic\"\n    ]\n  }\n]\n--- raw output ---\n{\"ok\":false,\"problem\":\"The supplied quote and parent clauses do not identify which use receives the permit exemption. They therefore do not support limiting the exception to microenterprise_home_kitchen. The missing subject is needed to derive a corrected expression.\",\"correctedLogic\":\"\",\"correctedFields\":[]}",
+    "before": null,
+    "after": null
+  },
+  {
+    "id": "K-010",
+    "at": "2026-12-05T08:28:00.557Z",
+    "station": "2-extract",
+    "type": "uncovered_clause",
+    "requirementId": null,
+    "clauseId": "C-23.22.170.F.3",
+    "summary": "The extractor mis-stated the logic of §23.22.170(F)(3); the independent requirement review caught it and corrected it.",
+    "evidence": "The logic prohibits all nonresident workers, but the clause permits one full-time equivalent cottage food employee in addition to the operator and resident household members. The limit must use the available FTE field, not a headcount of nonresident workers.",
+    "before": "useCategory != 'cottage_food' || nonResidentWorkers == 0",
+    "after": "useCategory != 'cottage_food' || cottageFoodFteEmployees <= 1"
+  },
+  {
+    "id": "K-011",
+    "at": "2026-12-05T08:28:01.855Z",
+    "station": "2-extract",
+    "type": "uncovered_clause",
+    "requirementId": null,
+    "clauseId": "C-23.22.170.G.1.b",
+    "summary": "The extractor mis-stated the logic of §23.22.170(G)(1)(b); the independent requirement review caught it and corrected it.",
+    "evidence": "The logic additionally prohibits microenterprise home kitchens, which are expressly excluded from this prohibition. The base condition should prohibit only the eating_or_drinking_establishment category.",
+    "before": "useCategory != 'eating_or_drinking_establishment' && useCategory != 'microenterprise_home_kitchen'",
+    "after": "useCategory != 'eating_or_drinking_establishment'"
+  },
+  {
+    "id": "K-012",
+    "at": "2026-12-05T08:28:01.867Z",
+    "station": "2-extract",
+    "type": "uncovered_clause",
+    "requirementId": null,
+    "clauseId": "C-23.22.170.G.1.c",
+    "summary": "The extractor mis-stated the logic of §23.22.170(G)(1)(c); the independent requirement review caught it and corrected it.",
+    "evidence": "The logic incorrectly prohibits short-term rentals. The base prohibition concerns hotels and motels, not the separately categorized short-term rentals.",
+    "before": "useCategory != 'hotel_or_motel' && useCategory != 'short_term_rental'",
+    "after": "useCategory != 'hotel_or_motel'"
+  },
+  {
+    "id": "K-013",
+    "at": "2026-12-05T08:28:04.105Z",
+    "station": "2-extract",
+    "type": "uncovered_clause",
+    "requirementId": null,
+    "clauseId": "C-23.22.170.C",
+    "summary": "The extractor mis-stated the logic of §23.22.170(C); the independent requirement review caught it and corrected it.",
+    "evidence": "The supplied quote and parent clauses do not identify which uses receive the permit exemption. They therefore do not support limiting it to microenterprise_home_kitchen. A faithful applicability expression requires the missing text identifying the exempt uses; false is a placeholder, not a substantive correction.",
+    "before": "useCategory == 'microenterprise_home_kitchen'",
+    "after": "false"
+  },
+  {
+    "id": "K-014",
+    "at": "2026-12-05T08:28:05.330Z",
+    "station": "2-extract",
+    "type": "uncovered_clause",
+    "requirementId": null,
+    "clauseId": "C-23.22.170.F.4",
+    "summary": "The extractor mis-stated the logic of §23.22.170(F)(4); the independent requirement review caught it and corrected it.",
+    "evidence": "The logic correctly scopes the rule to cottage food operations and prohibits equipment hazards and venting toward neighbors, but does not address smoke or steam noticeable at the lot line of an adjoining residential property. No available field specifically captures that condition; nuisancePerceptibleAtLotLine would impose a broader restriction. A faithful full correction requires an additional field.",
+    "before": "useCategory != 'cottage_food' || !cottageFoodEquipmentCausesHazardOrVentsToNeighbors",
+    "after": "useCategory != 'cottage_food' || !cottageFoodEquipmentCausesHazardOrVentsToNeighbors"
+  },
+  {
+    "id": "K-015",
+    "at": "2026-12-05T08:28:05.334Z",
     "station": "3-ambiguity",
     "type": "ambiguity_flagged",
     "requirementId": "R-11",
@@ -12,8 +180,8 @@
     "after": null
   },
   {
-    "id": "K-002",
-    "at": "2026-12-05T08:25:34.794Z",
+    "id": "K-016",
+    "at": "2026-12-05T08:28:05.335Z",
     "station": "3-ambiguity",
     "type": "ambiguity_flagged",
     "requirementId": "R-12",
@@ -24,8 +192,8 @@
     "after": null
   },
   {
-    "id": "K-003",
-    "at": "2026-12-05T08:25:34.794Z",
+    "id": "K-017",
+    "at": "2026-12-05T08:28:05.336Z",
     "station": "3-ambiguity",
     "type": "ambiguity_flagged",
     "requirementId": "R-15",
@@ -36,8 +204,8 @@
     "after": null
   },
   {
-    "id": "K-004",
-    "at": "2026-12-05T08:25:34.794Z",
+    "id": "K-018",
+    "at": "2026-12-05T08:28:05.337Z",
     "station": "3-ambiguity",
     "type": "ambiguity_flagged",
     "requirementId": "R-16",
@@ -48,8 +216,8 @@
     "after": null
   },
   {
-    "id": "K-005",
-    "at": "2026-12-05T08:25:34.795Z",
+    "id": "K-019",
+    "at": "2026-12-05T08:28:05.338Z",
     "station": "3-ambiguity",
     "type": "ambiguity_flagged",
     "requirementId": "R-29",
@@ -60,8 +228,8 @@
     "after": null
   },
   {
-    "id": "K-006",
-    "at": "2026-12-05T08:25:34.795Z",
+    "id": "K-020",
+    "at": "2026-12-05T08:28:05.338Z",
     "station": "3-ambiguity",
     "type": "ambiguity_flagged",
     "requirementId": "R-30",
@@ -72,8 +240,8 @@
     "after": null
   },
   {
-    "id": "K-007",
-    "at": "2026-12-05T08:25:34.795Z",
+    "id": "K-021",
+    "at": "2026-12-05T08:28:05.339Z",
     "station": "3-ambiguity",
     "type": "ambiguity_flagged",
     "requirementId": "R-31",
@@ -84,8 +252,8 @@
     "after": null
   },
   {
-    "id": "K-008",
-    "at": "2026-12-05T08:25:34.796Z",
+    "id": "K-022",
+    "at": "2026-12-05T08:28:05.339Z",
     "station": "3-ambiguity",
     "type": "ambiguity_flagged",
     "requirementId": "R-32",
@@ -96,8 +264,8 @@
     "after": null
   },
   {
-    "id": "K-009",
-    "at": "2026-12-05T08:25:34.796Z",
+    "id": "K-023",
+    "at": "2026-12-05T08:28:05.340Z",
     "station": "3-ambiguity",
     "type": "ambiguity_flagged",
     "requirementId": "R-34",
@@ -108,8 +276,8 @@
     "after": null
   },
   {
-    "id": "K-010",
-    "at": "2026-12-05T08:25:34.797Z",
+    "id": "K-024",
+    "at": "2026-12-05T08:28:05.341Z",
     "station": "3-ambiguity",
     "type": "ambiguity_flagged",
     "requirementId": "R-35",
@@ -120,8 +288,8 @@
     "after": null
   },
   {
-    "id": "K-011",
-    "at": "2026-12-05T08:25:34.797Z",
+    "id": "K-025",
+    "at": "2026-12-05T08:28:05.341Z",
     "station": "3-ambiguity",
     "type": "ambiguity_flagged",
     "requirementId": "R-36",
@@ -132,8 +300,8 @@
     "after": null
   },
   {
-    "id": "K-012",
-    "at": "2026-12-05T08:25:34.797Z",
+    "id": "K-026",
+    "at": "2026-12-05T08:28:05.342Z",
     "station": "3-ambiguity",
     "type": "ambiguity_flagged",
     "requirementId": "R-37",
@@ -144,8 +312,8 @@
     "after": null
   },
   {
-    "id": "K-013",
-    "at": "2026-12-05T08:25:34.797Z",
+    "id": "K-027",
+    "at": "2026-12-05T08:28:05.343Z",
     "station": "3-ambiguity",
     "type": "ambiguity_flagged",
     "requirementId": "R-38",
@@ -156,8 +324,8 @@
     "after": null
   },
   {
-    "id": "K-014",
-    "at": "2026-12-05T08:25:34.798Z",
+    "id": "K-028",
+    "at": "2026-12-05T08:28:05.344Z",
     "station": "3-ambiguity",
     "type": "ambiguity_flagged",
     "requirementId": "R-47",
@@ -168,8 +336,8 @@
     "after": null
   },
   {
-    "id": "K-015",
-    "at": "2026-12-05T08:25:34.798Z",
+    "id": "K-029",
+    "at": "2026-12-05T08:28:05.345Z",
     "station": "3-ambiguity",
     "type": "ambiguity_flagged",
     "requirementId": "R-54",
@@ -180,8 +348,8 @@
     "after": null
   },
   {
-    "id": "K-016",
-    "at": "2026-12-05T08:25:34.798Z",
+    "id": "K-030",
+    "at": "2026-12-05T08:28:05.346Z",
     "station": "3-ambiguity",
     "type": "ambiguity_flagged",
     "requirementId": "R-55",
@@ -192,8 +360,8 @@
     "after": null
   },
   {
-    "id": "K-017",
-    "at": "2026-12-05T08:25:34.798Z",
+    "id": "K-031",
+    "at": "2026-12-05T08:28:05.347Z",
     "station": "3-ambiguity",
     "type": "ambiguity_flagged",
     "requirementId": "R-57",

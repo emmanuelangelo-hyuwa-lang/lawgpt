@@ -5,7 +5,7 @@ import { z } from "zod";
 import type { Clause, Requirement } from "../../contracts/types.js";
 import { logCatch } from "../catches.js";
 import { callJSON } from "../llm.js";
-import { identifiers, loadFields, loadPrompt, norm, readJson, writeJson } from "../util.js";
+import { identifiers, loadFields, loadPrompt, mapLimit, norm, readJson, writeJson } from "../util.js";
 import type { Ctx, Station, StationResult } from "./types.js";
 
 const KINDS = ["condition", "threshold", "exception", "definition", "procedure"] as const;
@@ -44,6 +44,45 @@ function makeSchema(clauses: Clause[], fieldNames: Set<string>, existingKeys: st
       if (r.ambiguity.flagged && !r.ambiguity.question) bad(`${r.key}: flagged ambiguity needs a question`);
     }
   });
+}
+
+const ReviewOut = z.object({ ok: z.boolean(), problem: z.string(), correctedLogic: z.string().min(1), correctedFields: z.array(z.string()) });
+
+/** Independent gate: a second agent re-reads each clause and checks the requirement's logic (applicability, limits, boundaries). */
+async function reviewDrafts(drafts: Draft[], clauses: Clause[], fields: ReturnType<typeof loadFields>, fieldNames: Set<string>): Promise<string[]> {
+  const byId = new Map(clauses.map((c) => [c.id, c]));
+  const chain = (id: string): string[] => {
+    const out: string[] = [];
+    for (let c = byId.get(id); c; c = c.parent ? byId.get(c.parent) : undefined) out.unshift(`${c.citation}: ${c.text}`);
+    return out;
+  };
+  const system = loadPrompt("review-req");
+  const failures: string[] = [];
+  await mapLimit(drafts.filter((d) => d.logic.trim() !== "true"), 6, async (d) => {
+    const view = {
+      clauseChain: chain(d.clauseIds[0]),
+      kind: d.kind, sourceQuote: d.sourceQuote, fields: d.fields, logic: d.logic,
+      fieldDefinitions: fields.map(({ name, type, unit, options }) => ({ name, type, unit, options })),
+    };
+    let note = "";
+    for (let attempt = 0; attempt < 2; attempt++) {
+      const out = await callJSON(ReviewOut, system, JSON.stringify(view) + note, { station: "2-extract" });
+      if (out.ok) return;
+      const ids = identifiers(out.correctedLogic);
+      const valid = ids.every((i) => fieldNames.has(i)) && out.correctedFields.every((f) => fieldNames.has(f)) && ids.every((i) => out.correctedFields.includes(i));
+      if (!valid) { note = "\n\nYour correctedLogic must use only field names from fieldDefinitions and list exactly those in correctedFields."; continue; }
+      logCatch({
+        station: "2-extract", type: "uncovered_clause", clauseId: d.clauseIds[0],
+        summary: `The extractor mis-stated the logic of ${byId.get(d.clauseIds[0])?.citation}; the independent requirement review caught it and corrected it.`,
+        evidence: out.problem, before: d.logic, after: out.correctedLogic,
+      });
+      d.logic = out.correctedLogic;
+      d.fields = out.correctedFields;
+      return;
+    }
+    failures.push(`${d.key}: reviewer found a problem but gave no valid correction`);
+  });
+  return failures;
 }
 
 export const extractStation: Station = {
@@ -88,6 +127,9 @@ export const extractStation: Station = {
     if (stillMissing.length) {
       return { ok: false, counts: { requirements: drafts.length }, message: `clauses with no requirement after 2 retries: ${stillMissing.join(", ")}` };
     }
+
+    const reviewFailures = await reviewDrafts(drafts, clauses, fields, fieldNames);
+    if (reviewFailures.length) return { ok: false, counts: { requirements: drafts.length }, message: reviewFailures.join("; ") };
 
     // Stable order: by position of the first clause. Then assign ids R-01...
     const pos = new Map(clauses.map((c, i) => [c.id, i]));

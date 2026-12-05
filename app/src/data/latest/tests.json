@@ -150,42 +150,10 @@
   {
     "id": "T-04-01",
     "requirementId": "R-04",
-    "kind": "exception",
-    "input": {
-      "useCategory": "microenterprise_home_kitchen"
-    },
-    "expectedPass": true,
-    "rationale": "The exemption from general home occupation standards applies to microenterprise home kitchens, which remain 'subject to the following standards.'"
-  },
-  {
-    "id": "T-04-02",
-    "requirementId": "R-04",
     "kind": "negative",
-    "input": {
-      "useCategory": "general"
-    },
+    "input": {},
     "expectedPass": false,
-    "rationale": "The exception is specific to microenterprise home kitchens, not general home occupations."
-  },
-  {
-    "id": "T-04-03",
-    "requirementId": "R-04",
-    "kind": "negative",
-    "input": {
-      "useCategory": "cottage_food"
-    },
-    "expectedPass": false,
-    "rationale": "The exception identifies microenterprise home kitchens and does not extend to the separate cottage food category."
-  },
-  {
-    "id": "T-04-04",
-    "requirementId": "R-04",
-    "kind": "negative",
-    "input": {
-      "useCategory": "eating_or_drinking_establishment"
-    },
-    "expectedPass": false,
-    "rationale": "An eating or drinking establishment is not the microenterprise home kitchen category specified by this exception."
+    "rationale": "The supplied exception logic is \"false\", so the exception never applies to the sole permitted input, which has no fields."
   },
   {
     "id": "T-05-01",
@@ -242,10 +210,11 @@
     "kind": "positive",
     "input": {
       "useCategory": "microenterprise_home_kitchen",
-      "exteriorSigns": false
+      "exteriorSigns": false,
+      "otherExteriorIndication": false
     },
     "expectedPass": true,
-    "rationale": "A microenterprise home kitchen without exterior advertising signs complies with 'shall abstain from posting signage or other outdoor displays advertising the microenterprise home kitchen operation.'"
+    "rationale": "The kitchen complies with 'shall abstain from posting signage or other outdoor displays advertising' when neither is present."
   },
   {
     "id": "T-08-02",
@@ -253,21 +222,47 @@
     "kind": "negative",
     "input": {
       "useCategory": "microenterprise_home_kitchen",
-      "exteriorSigns": true
+      "exteriorSigns": true,
+      "otherExteriorIndication": false
     },
     "expectedPass": false,
-    "rationale": "A microenterprise home kitchen with exterior advertising signs violates 'shall abstain from posting signage or other outdoor displays advertising the microenterprise home kitchen operation.'"
+    "rationale": "Posting exterior signs violates 'shall abstain from posting signage' advertising the microenterprise home kitchen operation."
   },
   {
     "id": "T-08-03",
     "requirementId": "R-08",
+    "kind": "negative",
+    "input": {
+      "useCategory": "microenterprise_home_kitchen",
+      "exteriorSigns": false,
+      "otherExteriorIndication": true
+    },
+    "expectedPass": false,
+    "rationale": "Other exterior advertising violates 'shall abstain from posting signage or other outdoor displays advertising' the operation."
+  },
+  {
+    "id": "T-08-04",
+    "requirementId": "R-08",
+    "kind": "negative",
+    "input": {
+      "useCategory": "microenterprise_home_kitchen",
+      "exteriorSigns": true,
+      "otherExteriorIndication": true
+    },
+    "expectedPass": false,
+    "rationale": "Having both exterior signs and other exterior advertising violates the prohibition on 'signage or other outdoor displays advertising' the operation."
+  },
+  {
+    "id": "T-08-05",
+    "requirementId": "R-08",
     "kind": "positive",
     "input": {
       "useCategory": "general",
-      "exteriorSigns": true
+      "exteriorSigns": true,
+      "otherExteriorIndication": true
     },
     "expectedPass": true,
-    "rationale": "The prohibition on displays 'advertising the microenterprise home kitchen operation' does not apply to the general use category."
+    "rationale": "The prohibition concerns advertising 'the microenterprise home kitchen operation,' so it does not apply to the general use category."
   },
   {
     "id": "T-09-01",
@@ -444,132 +439,310 @@
   {
     "id": "T-17-01",
     "requirementId": "R-17",
-    "kind": "boundary",
+    "kind": "positive",
     "input": {
-      "roomsUsed": 0
+      "roomsUsed": 1,
+      "activitiesOutsideUnit": false,
+      "floorAreaPercentOfFloor": 20,
+      "floorAreaSqFt": 80
     },
     "expectedPass": true,
-    "rationale": "Zero rooms is just below the limit and satisfies 'no more than one room' (roomsUsed <= 1)."
+    "rationale": "The occupation is 'confined completely to one room located within the dwelling' and satisfies both stated floor-area limits."
   },
   {
     "id": "T-17-02",
     "requirementId": "R-17",
-    "kind": "boundary",
+    "kind": "negative",
     "input": {
-      "roomsUsed": 1
+      "roomsUsed": 1,
+      "activitiesOutsideUnit": true,
+      "floorAreaPercentOfFloor": 20,
+      "floorAreaSqFt": 80
     },
-    "expectedPass": true,
-    "rationale": "Exactly one room satisfies 'confined completely to one room' and is allowed by roomsUsed <= 1."
+    "expectedPass": false,
+    "rationale": "Activities outside the unit violate 'confined completely to one room located within the dwelling' and the condition '!activitiesOutsideUnit'."
   },
   {
     "id": "T-17-03",
     "requirementId": "R-17",
     "kind": "boundary",
     "input": {
-      "roomsUsed": 2
+      "roomsUsed": 0,
+      "activitiesOutsideUnit": false,
+      "floorAreaPercentOfFloor": 0,
+      "floorAreaSqFt": 0
+    },
+    "expectedPass": true,
+    "rationale": "Zero rooms is just below the upper limit in 'roomsUsed <= 1', and the logic specifies no minimum."
+  },
+  {
+    "id": "T-17-04",
+    "requirementId": "R-17",
+    "kind": "boundary",
+    "input": {
+      "roomsUsed": 1,
+      "activitiesOutsideUnit": false,
+      "floorAreaPercentOfFloor": 20,
+      "floorAreaSqFt": 80
+    },
+    "expectedPass": true,
+    "rationale": "Exactly one room is allowed by 'no more than one room' and 'roomsUsed <= 1'."
+  },
+  {
+    "id": "T-17-05",
+    "requirementId": "R-17",
+    "kind": "boundary",
+    "input": {
+      "roomsUsed": 2,
+      "activitiesOutsideUnit": false,
+      "floorAreaPercentOfFloor": 20,
+      "floorAreaSqFt": 80
     },
     "expectedPass": false,
-    "rationale": "Two rooms is just above the limit and violates 'confined completely to one room'."
+    "rationale": "Two rooms is just above the integer limit in 'roomsUsed <= 1'."
+  },
+  {
+    "id": "T-17-06",
+    "requirementId": "R-17",
+    "kind": "boundary",
+    "input": {
+      "roomsUsed": 1,
+      "activitiesOutsideUnit": false,
+      "floorAreaPercentOfFloor": 24.9,
+      "floorAreaSqFt": 80
+    },
+    "expectedPass": true,
+    "rationale": "24.9 percent is just inside the stated limit 'floorAreaPercentOfFloor <= 25'."
+  },
+  {
+    "id": "T-17-07",
+    "requirementId": "R-17",
+    "kind": "boundary",
+    "input": {
+      "roomsUsed": 1,
+      "activitiesOutsideUnit": false,
+      "floorAreaPercentOfFloor": 25,
+      "floorAreaSqFt": 80
+    },
+    "expectedPass": true,
+    "rationale": "Exactly 25 percent is allowed by 'floorAreaPercentOfFloor <= 25'."
+  },
+  {
+    "id": "T-17-08",
+    "requirementId": "R-17",
+    "kind": "boundary",
+    "input": {
+      "roomsUsed": 1,
+      "activitiesOutsideUnit": false,
+      "floorAreaPercentOfFloor": 25.1,
+      "floorAreaSqFt": 80
+    },
+    "expectedPass": false,
+    "rationale": "25.1 percent is just outside the stated limit 'floorAreaPercentOfFloor <= 25'."
+  },
+  {
+    "id": "T-17-09",
+    "requirementId": "R-17",
+    "kind": "boundary",
+    "input": {
+      "roomsUsed": 1,
+      "activitiesOutsideUnit": false,
+      "floorAreaPercentOfFloor": 20,
+      "floorAreaSqFt": 99.9
+    },
+    "expectedPass": true,
+    "rationale": "99.9 square feet is just inside the stated limit 'floorAreaSqFt <= 100'."
+  },
+  {
+    "id": "T-17-10",
+    "requirementId": "R-17",
+    "kind": "boundary",
+    "input": {
+      "roomsUsed": 1,
+      "activitiesOutsideUnit": false,
+      "floorAreaPercentOfFloor": 20,
+      "floorAreaSqFt": 100
+    },
+    "expectedPass": true,
+    "rationale": "Exactly 100 square feet is allowed by 'floorAreaSqFt <= 100'."
+  },
+  {
+    "id": "T-17-11",
+    "requirementId": "R-17",
+    "kind": "boundary",
+    "input": {
+      "roomsUsed": 1,
+      "activitiesOutsideUnit": false,
+      "floorAreaPercentOfFloor": 20,
+      "floorAreaSqFt": 100.1
+    },
+    "expectedPass": false,
+    "rationale": "100.1 square feet is just outside the stated limit 'floorAreaSqFt <= 100'."
   },
   {
     "id": "T-18-01",
     "requirementId": "R-18",
     "kind": "positive",
     "input": {
-      "floorAreaSqFt": 50
+      "floorAreaSqFt": 60,
+      "floorAreaPercentOfFloor": 15
     },
     "expectedPass": true,
-    "rationale": "Using 50 square feet complies with the requirement to occupy no more than 100 square feet."
+    "rationale": "The occupation satisfies both floorAreaSqFt <= 100 and floorAreaPercentOfFloor <= 25, consistent with 'whichever is less.'"
   },
   {
     "id": "T-18-02",
     "requirementId": "R-18",
     "kind": "negative",
     "input": {
-      "floorAreaSqFt": 150
+      "floorAreaSqFt": 120,
+      "floorAreaPercentOfFloor": 30
     },
     "expectedPass": false,
-    "rationale": "Using 150 square feet exceeds the stated 100-square-foot maximum."
+    "rationale": "The occupation exceeds both the '100 square feet' limit and the 25 percent limit stated in the logic."
   },
   {
     "id": "T-18-03",
     "requirementId": "R-18",
     "kind": "boundary",
     "input": {
-      "floorAreaSqFt": 99.99
+      "floorAreaSqFt": 99.9,
+      "floorAreaPercentOfFloor": 20
     },
     "expectedPass": true,
-    "rationale": "Using 99.99 square feet is just below the stated 100-square-foot maximum."
+    "rationale": "99.9 square feet is just below '100 square feet,' and 20 percent satisfies floorAreaPercentOfFloor <= 25."
   },
   {
     "id": "T-18-04",
     "requirementId": "R-18",
     "kind": "boundary",
     "input": {
-      "floorAreaSqFt": 100
+      "floorAreaSqFt": 100,
+      "floorAreaPercentOfFloor": 20
     },
     "expectedPass": true,
-    "rationale": "Using exactly 100 square feet is allowed by 'no more than 100 square feet.'"
+    "rationale": "'No more than 100 square feet' allows exactly 100, and 20 percent satisfies floorAreaPercentOfFloor <= 25."
   },
   {
     "id": "T-18-05",
     "requirementId": "R-18",
     "kind": "boundary",
     "input": {
-      "floorAreaSqFt": 100.01
+      "floorAreaSqFt": 100.1,
+      "floorAreaPercentOfFloor": 20
     },
     "expectedPass": false,
-    "rationale": "Using 100.01 square feet is just above the stated 100-square-foot maximum."
+    "rationale": "100.1 square feet exceeds '100 square feet' even though the percentage limit is satisfied."
+  },
+  {
+    "id": "T-18-06",
+    "requirementId": "R-18",
+    "kind": "boundary",
+    "input": {
+      "floorAreaSqFt": 80,
+      "floorAreaPercentOfFloor": 24.9
+    },
+    "expectedPass": true,
+    "rationale": "24.9 percent is just below floorAreaPercentOfFloor <= 25, and 80 square feet satisfies the '100 square feet' limit."
+  },
+  {
+    "id": "T-18-07",
+    "requirementId": "R-18",
+    "kind": "boundary",
+    "input": {
+      "floorAreaSqFt": 80,
+      "floorAreaPercentOfFloor": 25
+    },
+    "expectedPass": true,
+    "rationale": "The logic floorAreaPercentOfFloor <= 25 allows exactly 25 percent, and 80 square feet satisfies the '100 square feet' limit."
+  },
+  {
+    "id": "T-18-08",
+    "requirementId": "R-18",
+    "kind": "boundary",
+    "input": {
+      "floorAreaSqFt": 80,
+      "floorAreaPercentOfFloor": 25.1
+    },
+    "expectedPass": false,
+    "rationale": "25.1 percent exceeds floorAreaPercentOfFloor <= 25 even though the occupation is below '100 square feet.'"
+  },
+  {
+    "id": "T-18-09",
+    "requirementId": "R-18",
+    "kind": "boundary",
+    "input": {
+      "floorAreaSqFt": 100,
+      "floorAreaPercentOfFloor": 25
+    },
+    "expectedPass": true,
+    "rationale": "Both limits are inclusive under floorAreaSqFt <= 100 && floorAreaPercentOfFloor <= 25, so equality at both complies."
   },
   {
     "id": "T-19-01",
     "requirementId": "R-19",
-    "kind": "positive",
+    "kind": "boundary",
     "input": {
-      "floorAreaPercentOfFloor": 10
+      "floorAreaPercentOfFloor": 24,
+      "floorAreaSqFt": 50
     },
     "expectedPass": true,
-    "rationale": "Occupying 10% complies with \"shall not occupy an area equivalent to more than 25% of the gross area of one floor thereof.\""
+    "rationale": "24% is just below '25% of the gross area of one floor,' and 50 square feet satisfies the supplied logic 'floorAreaSqFt <= 100'."
   },
   {
     "id": "T-19-02",
     "requirementId": "R-19",
-    "kind": "negative",
+    "kind": "boundary",
     "input": {
-      "floorAreaPercentOfFloor": 40
+      "floorAreaPercentOfFloor": 25,
+      "floorAreaSqFt": 50
     },
-    "expectedPass": false,
-    "rationale": "Occupying 40% violates \"shall not occupy an area equivalent to more than 25% of the gross area of one floor thereof.\""
+    "expectedPass": true,
+    "rationale": "Exactly 25% is allowed by 'shall not occupy an area equivalent to more than 25%,' and 50 square feet satisfies the supplied area limit."
   },
   {
     "id": "T-19-03",
     "requirementId": "R-19",
     "kind": "boundary",
     "input": {
-      "floorAreaPercentOfFloor": 24.99
+      "floorAreaPercentOfFloor": 26,
+      "floorAreaSqFt": 50
     },
-    "expectedPass": true,
-    "rationale": "Occupying 24.99% is just below the maximum permitted by \"not occupy an area equivalent to more than 25%.\""
+    "expectedPass": false,
+    "rationale": "26% violates 'shall not occupy an area equivalent to more than 25%' even though the square-footage limit is satisfied."
   },
   {
     "id": "T-19-04",
     "requirementId": "R-19",
     "kind": "boundary",
     "input": {
-      "floorAreaPercentOfFloor": 25
+      "floorAreaPercentOfFloor": 20,
+      "floorAreaSqFt": 99
     },
     "expectedPass": true,
-    "rationale": "Occupying exactly 25% is allowed because \"more than 25%\" excludes equality."
+    "rationale": "99 square feet is just below the supplied logic's 'floorAreaSqFt <= 100' limit, and 20% satisfies the quoted percentage limit."
   },
   {
     "id": "T-19-05",
     "requirementId": "R-19",
     "kind": "boundary",
     "input": {
-      "floorAreaPercentOfFloor": 25.01
+      "floorAreaPercentOfFloor": 20,
+      "floorAreaSqFt": 100
+    },
+    "expectedPass": true,
+    "rationale": "Exactly 100 square feet is allowed by the supplied logic 'floorAreaSqFt <= 100,' and 20% satisfies the quoted percentage limit."
+  },
+  {
+    "id": "T-19-06",
+    "requirementId": "R-19",
+    "kind": "boundary",
+    "input": {
+      "floorAreaPercentOfFloor": 20,
+      "floorAreaSqFt": 101
     },
     "expectedPass": false,
-    "rationale": "Occupying 25.01% is just above the maximum permitted by \"not occupy an area equivalent to more than 25%.\""
+    "rationale": "101 square feet violates the supplied logic 'floorAreaSqFt <= 100' even though 20% satisfies the quoted percentage limit."
   },
   {
     "id": "T-20-01",
@@ -596,150 +769,60 @@
     "requirementId": "R-21",
     "kind": "boundary",
     "input": {
-      "nonResidentWorkers": 0,
-      "cottageFoodFteEmployees": 0
+      "nonResidentWorkers": -1
     },
-    "expectedPass": true,
-    "rationale": "Both fields are exactly zero, satisfying the specified logic 'nonResidentWorkers == 0 && cottageFoodFteEmployees == 0'."
+    "expectedPass": false,
+    "rationale": "The required condition nonResidentWorkers == 0 is not satisfied by -1."
   },
   {
     "id": "T-21-02",
     "requirementId": "R-21",
     "kind": "boundary",
     "input": {
-      "nonResidentWorkers": -1,
-      "cottageFoodFteEmployees": 0
+      "nonResidentWorkers": 0
     },
-    "expectedPass": false,
-    "rationale": "One integer step below zero does not satisfy the explicit equality 'nonResidentWorkers == 0'."
+    "expectedPass": true,
+    "rationale": "Zero nonresident workers complies with 'No employees or independent contractors other than residents of the dwelling unit' working at the home occupation."
   },
   {
     "id": "T-21-03",
     "requirementId": "R-21",
     "kind": "boundary",
     "input": {
-      "nonResidentWorkers": 1,
-      "cottageFoodFteEmployees": 0
+      "nonResidentWorkers": 1
     },
     "expectedPass": false,
-    "rationale": "One nonresident worker violates 'No employees or independent contractors other than residents of the dwelling unit'."
-  },
-  {
-    "id": "T-21-04",
-    "requirementId": "R-21",
-    "kind": "boundary",
-    "input": {
-      "nonResidentWorkers": 0,
-      "cottageFoodFteEmployees": -0.01
-    },
-    "expectedPass": false,
-    "rationale": "A value just below zero does not satisfy the explicit equality 'cottageFoodFteEmployees == 0'."
-  },
-  {
-    "id": "T-21-05",
-    "requirementId": "R-21",
-    "kind": "boundary",
-    "input": {
-      "nonResidentWorkers": 0,
-      "cottageFoodFteEmployees": 0.01
-    },
-    "expectedPass": false,
-    "rationale": "Even a fractional positive FTE does not satisfy the explicit equality 'cottageFoodFteEmployees == 0'."
-  },
-  {
-    "id": "T-21-06",
-    "requirementId": "R-21",
-    "kind": "negative",
-    "input": {
-      "nonResidentWorkers": 2,
-      "cottageFoodFteEmployees": 1
-    },
-    "expectedPass": false,
-    "rationale": "Both nonzero values violate the specified logic 'nonResidentWorkers == 0 && cottageFoodFteEmployees == 0'."
+    "rationale": "One nonresident worker violates 'No employees or independent contractors other than residents of the dwelling unit' working at the home occupation."
   },
   {
     "id": "T-22-01",
     "requirementId": "R-22",
-    "kind": "positive",
+    "kind": "exception",
     "input": {
-      "useCategory": "cottage_food",
-      "nonResidentWorkers": 0,
-      "cottageFoodFteEmployees": 0
+      "useCategory": "cottage_food"
     },
     "expectedPass": true,
-    "rationale": "The exception applies because the use is 'cottage_food', nonResidentWorkers equals 0, and cottageFoodFteEmployees is no more than 1."
+    "rationale": "The exception applies because the quoted words expressly allow an exception \"for cottage food operations.\""
   },
   {
     "id": "T-22-02",
     "requirementId": "R-22",
-    "kind": "boundary",
+    "kind": "exception",
     "input": {
-      "useCategory": "cottage_food",
-      "nonResidentWorkers": 0,
-      "cottageFoodFteEmployees": 0.99
+      "useCategory": "general"
     },
-    "expectedPass": true,
-    "rationale": "The exception permits 'one full-time equivalent cottage food employee', and 0.99 FTE is just below the inclusive limit."
+    "expectedPass": false,
+    "rationale": "A general use is not within the quoted exception \"for cottage food operations.\""
   },
   {
     "id": "T-22-03",
     "requirementId": "R-22",
-    "kind": "boundary",
+    "kind": "exception",
     "input": {
-      "useCategory": "cottage_food",
-      "nonResidentWorkers": 0,
-      "cottageFoodFteEmployees": 1
-    },
-    "expectedPass": true,
-    "rationale": "Exactly 1 FTE satisfies 'cottageFoodFteEmployees <= 1', with the required cottage-food use and zero nonresident workers."
-  },
-  {
-    "id": "T-22-04",
-    "requirementId": "R-22",
-    "kind": "boundary",
-    "input": {
-      "useCategory": "cottage_food",
-      "nonResidentWorkers": 0,
-      "cottageFoodFteEmployees": 1.01
+      "useCategory": "microenterprise_home_kitchen"
     },
     "expectedPass": false,
-    "rationale": "The exception does not apply because 1.01 FTE exceeds 'cottageFoodFteEmployees <= 1'."
-  },
-  {
-    "id": "T-22-05",
-    "requirementId": "R-22",
-    "kind": "boundary",
-    "input": {
-      "useCategory": "cottage_food",
-      "nonResidentWorkers": 1,
-      "cottageFoodFteEmployees": 1
-    },
-    "expectedPass": false,
-    "rationale": "One nonresident worker fails the explicit condition 'nonResidentWorkers == 0', even though the FTE limit is met."
-  },
-  {
-    "id": "T-22-06",
-    "requirementId": "R-22",
-    "kind": "negative",
-    "input": {
-      "useCategory": "general",
-      "nonResidentWorkers": 0,
-      "cottageFoodFteEmployees": 1
-    },
-    "expectedPass": false,
-    "rationale": "The exception is 'for cottage food operations', so a general use does not satisfy 'useCategory == cottage_food'."
-  },
-  {
-    "id": "T-22-07",
-    "requirementId": "R-22",
-    "kind": "negative",
-    "input": {
-      "useCategory": "general",
-      "nonResidentWorkers": 1,
-      "cottageFoodFteEmployees": 2
-    },
-    "expectedPass": false,
-    "rationale": "The exception does not apply because the use is not cottage food and both employee conditions also fail."
+    "rationale": "A microenterprise home kitchen is not the cottage food category specified by \"for cottage food operations.\""
   },
   {
     "id": "T-23-01",
@@ -1296,13 +1379,13 @@
   {
     "id": "T-44-01",
     "requirementId": "R-44",
-    "kind": "boundary",
+    "kind": "positive",
     "input": {
       "useCategory": "cottage_food",
-      "nonResidentWorkers": -1
+      "cottageFoodFteEmployees": 0
     },
-    "expectedPass": false,
-    "rationale": "The supplied logic requires 'nonResidentWorkers == 0' for cottage food operations, so the integer immediately below zero does not satisfy it."
+    "expectedPass": true,
+    "rationale": "The allowance for \"one full-time equivalent cottage food employee\" permits an operation with no such employee."
   },
   {
     "id": "T-44-02",
@@ -1310,10 +1393,10 @@
     "kind": "boundary",
     "input": {
       "useCategory": "cottage_food",
-      "nonResidentWorkers": 0
+      "cottageFoodFteEmployees": 0.99
     },
     "expectedPass": true,
-    "rationale": "Zero additional nonresident workers satisfies 'nonResidentWorkers == 0', with the permitted cottage food employee separately counted."
+    "rationale": "An employee total of 0.99 FTE is below the permitted \"one full-time equivalent cottage food employee.\""
   },
   {
     "id": "T-44-03",
@@ -1321,32 +1404,43 @@
     "kind": "boundary",
     "input": {
       "useCategory": "cottage_food",
-      "nonResidentWorkers": 1
+      "cottageFoodFteEmployees": 1
     },
-    "expectedPass": false,
-    "rationale": "One additional nonresident worker violates the restriction that 'Only' the operator, resident household members, and the separately counted cottage food employee may participate."
+    "expectedPass": true,
+    "rationale": "Exactly 1 FTE meets the allowance of \"one full-time equivalent cottage food employee.\""
   },
   {
     "id": "T-44-04",
     "requirementId": "R-44",
-    "kind": "negative",
+    "kind": "boundary",
     "input": {
       "useCategory": "cottage_food",
-      "nonResidentWorkers": 3
+      "cottageFoodFteEmployees": 1.01
     },
     "expectedPass": false,
-    "rationale": "Three additional nonresident workers violate the requirement 'nonResidentWorkers == 0' for cottage food operations."
+    "rationale": "An employee total of 1.01 FTE exceeds the permitted \"one full-time equivalent cottage food employee.\""
   },
   {
     "id": "T-44-05",
     "requirementId": "R-44",
+    "kind": "negative",
+    "input": {
+      "useCategory": "cottage_food",
+      "cottageFoodFteEmployees": 2
+    },
+    "expectedPass": false,
+    "rationale": "Two FTE employees exceed the allowance of \"one full-time equivalent cottage food employee.\""
+  },
+  {
+    "id": "T-44-06",
+    "requirementId": "R-44",
     "kind": "positive",
     "input": {
       "useCategory": "general",
-      "nonResidentWorkers": 1
+      "cottageFoodFteEmployees": 2
     },
     "expectedPass": true,
-    "rationale": "The restriction applies to participation 'in a cottage food operation', so a general use is outside its scope despite having a nonresident worker."
+    "rationale": "The restriction on who \"may participate in a cottage food operation\" does not apply to a general use."
   },
   {
     "id": "T-45-01",
@@ -1430,32 +1524,32 @@
   {
     "id": "T-49-01",
     "requirementId": "R-49",
-    "kind": "positive",
-    "input": {
-      "useCategory": "general"
-    },
-    "expectedPass": true,
-    "rationale": "A general use is neither of the categories excluded by the requirement's logic."
-  },
-  {
-    "id": "T-49-02",
-    "requirementId": "R-49",
     "kind": "negative",
     "input": {
       "useCategory": "eating_or_drinking_establishment"
     },
     "expectedPass": false,
-    "rationale": "The prohibition expressly identifies \"Eating and drinking establishments.\""
+    "rationale": "The prohibition expressly lists “Eating and drinking establishments.”"
+  },
+  {
+    "id": "T-49-02",
+    "requirementId": "R-49",
+    "kind": "positive",
+    "input": {
+      "useCategory": "general"
+    },
+    "expectedPass": true,
+    "rationale": "A general use is not an “Eating and drinking establishment,” so this prohibition does not apply."
   },
   {
     "id": "T-49-03",
     "requirementId": "R-49",
-    "kind": "negative",
+    "kind": "positive",
     "input": {
       "useCategory": "microenterprise_home_kitchen"
     },
-    "expectedPass": false,
-    "rationale": "The requirement's logic expressly excludes 'microenterprise_home_kitchen'."
+    "expectedPass": true,
+    "rationale": "The prohibition names “Eating and drinking establishments,” not the distinct microenterprise_home_kitchen category."
   },
   {
     "id": "T-49-04",
@@ -1465,7 +1559,7 @@
       "useCategory": "cottage_food"
     },
     "expectedPass": true,
-    "rationale": "The requirement's logic excludes only 'eating_or_drinking_establishment' and 'microenterprise_home_kitchen', not 'cottage_food'."
+    "rationale": "The prohibition names “Eating and drinking establishments,” not the distinct cottage_food category."
   },
   {
     "id": "T-50-01",
@@ -1510,32 +1604,32 @@
   {
     "id": "T-51-01",
     "requirementId": "R-51",
-    "kind": "positive",
-    "input": {
-      "useCategory": "general"
-    },
-    "expectedPass": true,
-    "rationale": "A general use is neither 'hotel_or_motel' nor 'short_term_rental', so it satisfies both exclusions in the supplied logic."
-  },
-  {
-    "id": "T-51-02",
-    "requirementId": "R-51",
     "kind": "negative",
     "input": {
       "useCategory": "hotel_or_motel"
     },
     "expectedPass": false,
-    "rationale": "The prohibition expressly names 'Hotels and motels', and the supplied logic excludes 'hotel_or_motel'."
+    "rationale": "The prohibition expressly lists \"Hotels and motels,\" so a hotel or motel home occupation violates it."
+  },
+  {
+    "id": "T-51-02",
+    "requirementId": "R-51",
+    "kind": "positive",
+    "input": {
+      "useCategory": "general"
+    },
+    "expectedPass": true,
+    "rationale": "A general use is not \"Hotels and motels,\" so this prohibition does not apply."
   },
   {
     "id": "T-51-03",
     "requirementId": "R-51",
-    "kind": "negative",
+    "kind": "positive",
     "input": {
       "useCategory": "short_term_rental"
     },
-    "expectedPass": false,
-    "rationale": "The supplied logic explicitly requires useCategory != 'short_term_rental', so this use violates the requirement."
+    "expectedPass": true,
+    "rationale": "The prohibition names \"Hotels and motels,\" not the separately defined short-term rental category."
   },
   {
     "id": "T-52-01",

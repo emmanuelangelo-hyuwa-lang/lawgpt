@@ -170,10 +170,8 @@
     "kind": "exception",
     "summary": "Microenterprise home kitchens are exempt from the general home occupation standards but remain subject to their specific standards.",
     "sourceQuote": "shall not require a permit to operate from the city, but shall be subject to the following standards:",
-    "fields": [
-      "useCategory"
-    ],
-    "logic": "useCategory == 'microenterprise_home_kitchen'",
+    "fields": [],
+    "logic": "false",
     "overrides": [
       "R-11",
       "R-12",
@@ -277,9 +275,10 @@
     "sourceQuote": "shall abstain from posting signage or other outdoor displays advertising the microenterprise home kitchen operation.",
     "fields": [
       "useCategory",
-      "exteriorSigns"
+      "exteriorSigns",
+      "otherExteriorIndication"
     ],
-    "logic": "useCategory != 'microenterprise_home_kitchen' || !exteriorSigns",
+    "logic": "useCategory != 'microenterprise_home_kitchen' || (!exteriorSigns && !otherExteriorIndication)",
     "overrides": [],
     "ambiguity": {
       "flagged": false,
@@ -464,9 +463,12 @@
     "summary": "The home occupation must be confined to no more than one room.",
     "sourceQuote": "The home occupation shall be confined completely to one room located within the dwelling",
     "fields": [
-      "roomsUsed"
+      "roomsUsed",
+      "activitiesOutsideUnit",
+      "floorAreaPercentOfFloor",
+      "floorAreaSqFt"
     ],
-    "logic": "roomsUsed <= 1",
+    "logic": "roomsUsed <= 1 && !activitiesOutsideUnit && floorAreaPercentOfFloor <= 25 && floorAreaSqFt <= 100",
     "overrides": [],
     "ambiguity": {
       "flagged": false,
@@ -485,9 +487,10 @@
     "summary": "The home occupation must occupy no more than 100 square feet.",
     "sourceQuote": "or 100 square feet, whichever is less.",
     "fields": [
-      "floorAreaSqFt"
+      "floorAreaSqFt",
+      "floorAreaPercentOfFloor"
     ],
-    "logic": "floorAreaSqFt <= 100",
+    "logic": "floorAreaSqFt <= 100 && floorAreaPercentOfFloor <= 25",
     "overrides": [],
     "ambiguity": {
       "flagged": false,
@@ -506,9 +509,10 @@
     "summary": "The home occupation must occupy no more than 25 percent of the gross area of one floor.",
     "sourceQuote": "shall not occupy an area equivalent to more than 25% of the gross area of one floor thereof",
     "fields": [
-      "floorAreaPercentOfFloor"
+      "floorAreaPercentOfFloor",
+      "floorAreaSqFt"
     ],
-    "logic": "floorAreaPercentOfFloor <= 25",
+    "logic": "floorAreaPercentOfFloor <= 25 && floorAreaSqFt <= 100",
     "overrides": [],
     "ambiguity": {
       "flagged": false,
@@ -548,10 +552,9 @@
     "summary": "Employees and independent contractors working at the home occupation must reside in the dwelling.",
     "sourceQuote": "No employees or independent contractors other than residents of the dwelling unit shall be permitted to work at the location of a home occupation",
     "fields": [
-      "nonResidentWorkers",
-      "cottageFoodFteEmployees"
+      "nonResidentWorkers"
     ],
-    "logic": "nonResidentWorkers == 0 && cottageFoodFteEmployees == 0",
+    "logic": "nonResidentWorkers == 0",
     "overrides": [],
     "ambiguity": {
       "flagged": false,
@@ -571,11 +574,9 @@
     "summary": "Cottage food operations may employ one full-time equivalent cottage food employee in addition to household participants.",
     "sourceQuote": "except as otherwise allowed for cottage food operations.",
     "fields": [
-      "useCategory",
-      "nonResidentWorkers",
-      "cottageFoodFteEmployees"
+      "useCategory"
     ],
-    "logic": "useCategory == 'cottage_food' && nonResidentWorkers == 0 && cottageFoodFteEmployees <= 1",
+    "logic": "useCategory == 'cottage_food'",
     "overrides": [
       "R-21"
     ],
@@ -1033,9 +1034,9 @@
     "sourceQuote": "Only the cottage food operator and members of his or her household living in the unit, as well as one full-time equivalent cottage food employee, may participate in a cottage food operation.",
     "fields": [
       "useCategory",
-      "nonResidentWorkers"
+      "cottageFoodFteEmployees"
     ],
-    "logic": "useCategory != 'cottage_food' || nonResidentWorkers == 0",
+    "logic": "useCategory != 'cottage_food' || cottageFoodFteEmployees <= 1",
     "overrides": [],
     "ambiguity": {
       "flagged": false,
@@ -1137,7 +1138,7 @@
     "fields": [
       "useCategory"
     ],
-    "logic": "useCategory != 'eating_or_drinking_establishment' && useCategory != 'microenterprise_home_kitchen'",
+    "logic": "useCategory != 'eating_or_drinking_establishment'",
     "overrides": [],
     "ambiguity": {
       "flagged": false,
@@ -1181,7 +1182,7 @@
     "fields": [
       "useCategory"
     ],
-    "logic": "useCategory != 'hotel_or_motel' && useCategory != 'short_term_rental'",
+    "logic": "useCategory != 'hotel_or_motel'",
     "overrides": [],
     "ambiguity": {
       "flagged": false,
