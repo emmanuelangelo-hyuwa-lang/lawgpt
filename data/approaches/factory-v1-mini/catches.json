@@ -1,0 +1,74 @@
+[
+  {
+    "id": "K-001",
+    "at": "2026-12-05T08:24:40.894Z",
+    "station": "3-ambiguity",
+    "type": "ambiguity_flagged",
+    "requirementId": "R-18",
+    "clauseId": "C-23.22.170.E.8",
+    "summary": "The law does not define a term in §23.22.170(E)(8); the agent flagged it instead of guessing.",
+    "evidence": "What counts as the 'types and quantities customarily found in connection with a dwelling unit'?",
+    "before": null,
+    "after": null
+  },
+  {
+    "id": "K-002",
+    "at": "2026-12-05T08:24:40.894Z",
+    "station": "3-ambiguity",
+    "type": "ambiguity_flagged",
+    "requirementId": "R-19",
+    "clauseId": "C-23.22.170.E.9",
+    "summary": "The law does not define a term in §23.22.170(E)(9); the agent flagged it instead of guessing.",
+    "evidence": "What standard determines whether a condition is 'offensive or objectionable' or an 'other hazard or nuisance'?",
+    "before": null,
+    "after": null
+  },
+  {
+    "id": "K-003",
+    "at": "2026-12-05T08:24:40.895Z",
+    "station": "3-ambiguity",
+    "type": "ambiguity_flagged",
+    "requirementId": "R-21",
+    "clauseId": "C-23.22.170.E.11",
+    "summary": "The law does not define a term in §23.22.170(E)(11); the agent flagged it instead of guessing.",
+    "evidence": "What counts as traffic or deliveries that are 'inconsistent with the normal level of traffic' or 'customary for a dwelling unit'?",
+    "before": null,
+    "after": null
+  },
+  {
+    "id": "K-004",
+    "at": "2026-12-05T08:24:40.896Z",
+    "station": "3-ambiguity",
+    "type": "ambiguity_flagged",
+    "requirementId": "R-22",
+    "clauseId": "C-23.22.170.E.12",
+    "summary": "The law does not define a term in §23.22.170(E)(12); the agent flagged it instead of guessing.",
+    "evidence": "What counts as equipment 'not recognized as being part of the normal household or hobby use'?",
+    "before": null,
+    "after": null
+  },
+  {
+    "id": "K-005",
+    "at": "2026-12-05T08:24:40.896Z",
+    "station": "3-ambiguity",
+    "type": "ambiguity_flagged",
+    "requirementId": "R-32",
+    "clauseId": "C-23.22.170.G.1.e",
+    "summary": "The law does not define a term in §23.22.170(G)(1)(e); the agent flagged it instead of guessing.",
+    "evidence": "What kinds of 'similar repair services' are included?",
+    "before": null,
+    "after": null
+  },
+  {
+    "id": "K-006",
+    "at": "2026-12-05T08:24:52.031Z",
+    "station": "6-run-and-repair",
+    "type": "test_failure_repaired",
+    "requirementId": "R-24",
+    "clauseId": "C-23.22.170.F.1",
+    "summary": "The code agent got §23.22.170(F)(1) wrong (1 failing test); the independent tests caught it and the repair fixed it.",
+    "evidence": "[\n  {\n    \"id\": \"T-24-03\",\n    \"input\": {\n      \"cottageFoodClass\": \"none\"\n    },\n    \"expectedPass\": false,\n    \"got\": true,\n    \"rationale\": \"The logic requires cottageFoodClass == 'A' or 'B', and \\\"none\\\" is neither.\"\n  }\n]",
+    "before": "import type { Application, RuleResult } from \"./types\";\n// @implements R-24\nexport function r24(app: Application): RuleResult {\n  const cottageFoodClass = String(app.cottageFoodClass ?? \"none\");\n  const applies = cottageFoodClass !== \"none\";\n  const pass = !applies || cottageFoodClass === \"A\" || cottageFoodClass === \"B\";\n  const reason = !applies\n    ? \"No cottage food class provided; requirement does not apply.\"\n    : pass\n      ? `Cottage food class is ${cottageFoodClass}.`\n      : `Cottage food class is ${cottageFoodClass}. Must be A or B.`;\n  return { requirementId: \"R-24\", citation: \"§23.22.170(F)(1)\", applies, pass, reason };\n}\n",
+    "after": "import type { Application, RuleResult } from \"./types\";\n// @implements R-24\nexport function r24(app: Application): RuleResult {\n  const cottageFoodClass = String(app.cottageFoodClass ?? \"none\");\n  const applies = true;\n  const pass = cottageFoodClass === \"A\" || cottageFoodClass === \"B\";\n  const reason = pass\n    ? `Cottage food class is ${cottageFoodClass}.`\n    : `Cottage food class is ${cottageFoodClass}. Must be A or B.`;\n  return { requirementId: \"R-24\", citation: \"§23.22.170(F)(1)\", applies, pass, reason };\n}\n"
+  }
+]

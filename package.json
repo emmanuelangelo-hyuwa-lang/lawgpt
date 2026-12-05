@@ -6,7 +6,8 @@
     "factory": "tsx factory/run.ts",
     "baseline": "tsx scripts/baseline.ts",
     "score": "tsx scripts/score.ts",
-    "sync": "tsx scripts/sync.ts"
+    "sync": "tsx scripts/sync.ts",
+    "compare": "tsx scripts/compare.ts"
   },
   "dependencies": {
     "dotenv": "^16.4.5",

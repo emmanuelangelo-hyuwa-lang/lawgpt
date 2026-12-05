@@ -24,4 +24,5 @@ const user = JSON.stringify({
 const out = await callJSON(z.object({ code: z.string().min(1) }), system, user, { station: "baseline" });
 mkdirSync("data/baseline", { recursive: true });
 writeFileSync("data/baseline/review.ts", out.code.trim() + "\n");
+writeFileSync(`data/baseline/review.${modelName()}.ts`, out.code.trim() + "\n"); // kept per model for scripts/compare.ts
 console.log(`baseline written: data/baseline/review.ts (${out.code.split("\n").length} lines, model ${modelName()})`);

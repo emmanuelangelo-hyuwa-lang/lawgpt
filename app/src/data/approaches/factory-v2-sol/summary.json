@@ -1,0 +1,106 @@
+{
+  "runId": "run-20261205-173608",
+  "law": {
+    "title": "Alhambra Municipal Code §23.22.170 Home Occupations",
+    "city": "Alhambra, CA",
+    "sourceUrl": "https://codelibrary.amlegal.com/codes/alhambra/latest/alhambra_ca/0-0-0-138200",
+    "version": "v1"
+  },
+  "model": "gpt-6.1-sol",
+  "stations": [
+    {
+      "id": "1-parse",
+      "name": "Clause Parser",
+      "status": "passed",
+      "counts": {
+        "clauses": 43,
+        "operative": 32
+      },
+      "ms": 2
+    },
+    {
+      "id": "2-extract",
+      "name": "Requirement Extractor",
+      "status": "passed",
+      "counts": {
+        "requirements": 57,
+        "flagged": 17,
+        "exceptions": 9
+      },
+      "ms": 13
+    },
+    {
+      "id": "3-ambiguity",
+      "name": "Ambiguity Gate",
+      "status": "passed",
+      "counts": {
+        "flags": 17,
+        "human": 1,
+        "defaults": 16
+      },
+      "ms": 5
+    },
+    {
+      "id": "4-tests",
+      "name": "Test Writer",
+      "status": "passed",
+      "counts": {
+        "tests": 172,
+        "boundary": 45
+      },
+      "ms": 16
+    },
+    {
+      "id": "5-codegen",
+      "name": "Code Generator",
+      "status": "passed",
+      "counts": {
+        "files": 57
+      },
+      "ms": 270
+    },
+    {
+      "id": "6-run-and-repair",
+      "name": "Run + Repair",
+      "status": "passed",
+      "counts": {
+        "passing": 172,
+        "total": 172,
+        "quarantined": 0,
+        "repairs": 0,
+        "regressions": 0,
+        "escalated": 0
+      },
+      "ms": 44
+    },
+    {
+      "id": "7-trace",
+      "name": "Trace Auditor",
+      "status": "passed",
+      "counts": {
+        "coverage": 100,
+        "covered": 32,
+        "operative": 32,
+        "orphans": 0
+      },
+      "ms": 6
+    },
+    {
+      "id": "8-publish",
+      "name": "Publish",
+      "status": "passed",
+      "counts": {
+        "files": 9
+      },
+      "ms": 1
+    }
+  ],
+  "totals": {
+    "clauses": 43,
+    "requirements": 57,
+    "tests": 172,
+    "testsPassing": 172,
+    "clauseCoverage": 1,
+    "catches": 28
+  }
+}

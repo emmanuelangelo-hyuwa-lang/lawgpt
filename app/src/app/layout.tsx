@@ -3,22 +3,31 @@ import Link from "next/link";
 import { getSummary } from "@/lib/data";
 import "./globals.css";
 
-export const metadata: Metadata = { title: "Codebook | Verified permit software", description: "From city law to traceable permit review software." };
+export const metadata: Metadata = { title: "Codebook · Law in, audited software out", description: "A software factory that turns city law into traceable, tested permit-review software." };
+
+const NAV = [
+  ["/", "Results"],
+  ["/trace", "Law → Code"],
+  ["/factory", "Factory & catches"],
+] as const;
 
 export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   const summary = await getSummary();
-  return <html lang="en"><body>
-    <header className="border-b border-slate-200 bg-white">
-      <div className="mx-auto flex max-w-[1500px] flex-wrap items-center justify-between gap-4 px-6 py-5 lg:px-10">
-        <Link href="/" className="flex items-center gap-3 text-2xl font-black tracking-tight text-slate-900"><span className="flex h-10 w-10 items-center justify-center rounded-xl bg-teal-700 text-lg text-white">C</span>Codebook</Link>
-        <nav aria-label="Main navigation" className="flex gap-2 text-sm font-semibold">
-          <Link className="rounded-lg px-4 py-2 hover:bg-teal-50 hover:text-teal-800" href="/">Factory</Link>
-          <Link className="rounded-lg px-4 py-2 hover:bg-teal-50 hover:text-teal-800" href="/trace">Trace law → code</Link>
-          <Link className="rounded-lg bg-teal-700 px-4 py-2 text-white hover:bg-teal-800" href="/review">Review a permit</Link>
+  return <html lang="en"><body className="antialiased">
+    <header className="sticky top-0 z-30 border-b border-stone-200 bg-white/90 backdrop-blur">
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-6 py-4">
+        <Link href="/" className="flex items-center gap-2.5 text-lg font-semibold tracking-tight text-stone-900">
+          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-teal-700 text-sm font-bold text-white">§</span>Codebook
+        </Link>
+        <nav aria-label="Main" className="flex items-center gap-1 text-sm font-medium">
+          {NAV.map(([href, label]) => <Link key={href} href={href} className="rounded-md px-3 py-2 text-stone-600 hover:bg-stone-100 hover:text-stone-900">{label}</Link>)}
+          <Link href="/review" className="ml-2 rounded-md bg-teal-700 px-3.5 py-2 text-white hover:bg-teal-800">Review a permit</Link>
         </nav>
       </div>
     </header>
-    <main className="mx-auto max-w-[1500px] px-6 py-8 lg:px-10">{children}</main>
-    <footer className="mx-auto max-w-[1500px] border-t border-slate-200 px-6 py-6 text-sm text-slate-500 lg:px-10">Codebook · {summary.law.city} · {summary.law.version} · Run {summary.runId}</footer>
+    <main className="mx-auto max-w-6xl px-6 py-10">{children}</main>
+    <footer className="mx-auto max-w-6xl border-t border-stone-200 px-6 py-6 text-sm text-stone-500">
+      {summary.law.title} · {summary.law.city} · model {summary.model} · run {summary.runId}
+    </footer>
   </body></html>;
 }

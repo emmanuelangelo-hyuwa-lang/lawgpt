@@ -43,6 +43,7 @@ cp .env.example .env        # add OPENAI_API_KEY and MODEL
 npm install
 npm run factory -- --law laws/v1.txt --city "Alhambra, CA" --title "Alhambra Municipal Code §23.22.170 Home Occupations"
 npm run baseline && npm run score
+npm run compare             # all 7 approaches, exact McNemar p-values, Wilson 95% CIs -> comparison.json
 cd app && npm install && npm run dev
 ```
 Every model response is cached in `.cache/`, so reruns are instant and free.

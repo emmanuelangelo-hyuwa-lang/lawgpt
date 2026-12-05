@@ -1,0 +1,1388 @@
+[
+  {
+    "id": "T-01-01",
+    "requirementId": "R-01",
+    "kind": "positive",
+    "input": {
+      "useCategory": "general"
+    },
+    "expectedPass": true,
+    "rationale": "The section says it \"applies to home occupations in any residential unit in the city regardless of the zoning designation,\" and this is only a scope statement with logic \"true,\" so it is always satisfied."
+  },
+  {
+    "id": "T-02-01",
+    "requirementId": "R-02",
+    "kind": "positive",
+    "input": {},
+    "expectedPass": true,
+    "rationale": "The requirement only says family day care operations \"shall be operated in compliance with § 23.22.140\" and provides no application fields, so this input cannot violate it."
+  },
+  {
+    "id": "T-03-01",
+    "requirementId": "R-03",
+    "kind": "positive",
+    "input": {},
+    "expectedPass": true,
+    "rationale": "The requirement says short-term rental operations \"shall be operated in compliance with Chapter 5.92,\" and with logic true there is nothing in the application that can violate this standalone statement."
+  },
+  {
+    "id": "T-04-01",
+    "requirementId": "R-04",
+    "kind": "positive",
+    "input": {
+      "useCategory": "general",
+      "hasCountyHealthPermit": false
+    },
+    "expectedPass": true,
+    "rationale": "The rule applies only to a “microenterprise home kitchen operation,” so a general use is not restricted by this condition."
+  },
+  {
+    "id": "T-04-02",
+    "requirementId": "R-04",
+    "kind": "negative",
+    "input": {
+      "useCategory": "microenterprise_home_kitchen",
+      "hasCountyHealthPermit": false
+    },
+    "expectedPass": false,
+    "rationale": "A microenterprise home kitchen operation “shall not be open for business unless it has obtained a permit,” so lacking the permit violates the rule."
+  },
+  {
+    "id": "T-04-03",
+    "requirementId": "R-04",
+    "kind": "boundary",
+    "input": {
+      "useCategory": "microenterprise_home_kitchen",
+      "hasCountyHealthPermit": true
+    },
+    "expectedPass": true,
+    "rationale": "This is the allowed case at the permit condition, because the operation has “obtained a permit.”"
+  },
+  {
+    "id": "T-04-04",
+    "requirementId": "R-04",
+    "kind": "boundary",
+    "input": {
+      "useCategory": "microenterprise_home_kitchen",
+      "hasCountyHealthPermit": false
+    },
+    "expectedPass": false,
+    "rationale": "This is the disallowed case at the permit condition, because it is open without having “obtained a permit.”"
+  },
+  {
+    "id": "T-04-05",
+    "requirementId": "R-04",
+    "kind": "exception",
+    "input": {
+      "useCategory": "family_day_care",
+      "hasCountyHealthPermit": false
+    },
+    "expectedPass": true,
+    "rationale": "The requirement does not apply to a family day care use, so it is compliant under this condition even without the permit."
+  },
+  {
+    "id": "T-05-01",
+    "requirementId": "R-05",
+    "kind": "positive",
+    "input": {
+      "useCategory": "general",
+      "exteriorSigns": true
+    },
+    "expectedPass": true,
+    "rationale": "The rule applies only when the useCategory is \"microenterprise_home_kitchen,\" so a general use does not violate \"shall abstain from posting signage or other outdoor displays advertising the microenterprise home kitchen operation.\""
+  },
+  {
+    "id": "T-05-02",
+    "requirementId": "R-05",
+    "kind": "positive",
+    "input": {
+      "useCategory": "microenterprise_home_kitchen",
+      "exteriorSigns": false
+    },
+    "expectedPass": true,
+    "rationale": "This complies because the operation does not post exterior signs, matching \"shall abstain from posting signage or other outdoor displays.\""
+  },
+  {
+    "id": "T-05-03",
+    "requirementId": "R-05",
+    "kind": "negative",
+    "input": {
+      "useCategory": "microenterprise_home_kitchen",
+      "exteriorSigns": true
+    },
+    "expectedPass": false,
+    "rationale": "This violates the command to \"abstain from posting signage or other outdoor displays advertising the microenterprise home kitchen operation.\""
+  },
+  {
+    "id": "T-05-04",
+    "requirementId": "R-05",
+    "kind": "boundary",
+    "input": {
+      "useCategory": "microenterprise_home_kitchen",
+      "exteriorSigns": false
+    },
+    "expectedPass": true,
+    "rationale": "At the allowed limit of no exterior signs, the requirement is satisfied because it says to abstain from posting them."
+  },
+  {
+    "id": "T-05-05",
+    "requirementId": "R-05",
+    "kind": "boundary",
+    "input": {
+      "useCategory": "microenterprise_home_kitchen",
+      "exteriorSigns": true
+    },
+    "expectedPass": false,
+    "rationale": "Exactly at the prohibited condition of having exterior signs, the requirement is violated because it forbids posting signage or other outdoor displays."
+  },
+  {
+    "id": "T-05-06",
+    "requirementId": "R-05",
+    "kind": "boundary",
+    "input": {
+      "useCategory": "microenterprise_home_kitchen",
+      "exteriorSigns": true
+    },
+    "expectedPass": false,
+    "rationale": "Just outside compliance, having exterior signs still breaches the instruction to abstain from advertising signage or outdoor displays."
+  },
+  {
+    "id": "T-06-01",
+    "requirementId": "R-06",
+    "kind": "positive",
+    "input": {
+      "useCategory": "general"
+    },
+    "expectedPass": true,
+    "rationale": "The requirement only says a microenterprise home kitchen operation \"shall be in compliance with Chapter 18.02,\" and the logic is true, so this input cannot violate it."
+  },
+  {
+    "id": "T-07-01",
+    "requirementId": "R-07",
+    "kind": "positive",
+    "input": {
+      "useCategory": "general",
+      "hasBusinessLicense": true
+    },
+    "expectedPass": true,
+    "rationale": "A general use is not covered by the \"where applicable\" condition, so the rule does not apply."
+  },
+  {
+    "id": "T-07-02",
+    "requirementId": "R-07",
+    "kind": "negative",
+    "input": {
+      "useCategory": "general",
+      "hasBusinessLicense": false
+    },
+    "expectedPass": true,
+    "rationale": "A general use is not covered by the \"where applicable\" condition, so the rule does not apply even without a business license."
+  },
+  {
+    "id": "T-07-03",
+    "requirementId": "R-07",
+    "kind": "positive",
+    "input": {
+      "useCategory": "personal_service",
+      "hasBusinessLicense": true
+    },
+    "expectedPass": true,
+    "rationale": "For a non-general use, the requirement is satisfied when there is a \"separate City of Alhambra business license\"."
+  },
+  {
+    "id": "T-07-04",
+    "requirementId": "R-07",
+    "kind": "negative",
+    "input": {
+      "useCategory": "personal_service",
+      "hasBusinessLicense": false
+    },
+    "expectedPass": false,
+    "rationale": "For a non-general use, the quote says a separate business license \"is required,\" so absence of one violates the rule."
+  },
+  {
+    "id": "T-08-01",
+    "requirementId": "R-08",
+    "kind": "positive",
+    "input": {
+      "otherExteriorIndication": false
+    },
+    "expectedPass": true,
+    "rationale": "This complies because the rule says \"no exterior indication of a home occupation is permitted,\" which is satisfied when otherExteriorIndication is false."
+  },
+  {
+    "id": "T-08-02",
+    "requirementId": "R-08",
+    "kind": "negative",
+    "input": {
+      "otherExteriorIndication": true
+    },
+    "expectedPass": false,
+    "rationale": "This violates the rule because it has an exterior indication, and the text says \"no exterior indication of a home occupation is permitted.\""
+  },
+  {
+    "id": "T-09-01",
+    "requirementId": "R-09",
+    "kind": "positive",
+    "input": {
+      "activitiesOutsideUnit": false,
+      "outsideActivityIsCraftOrLimitedStorage": false
+    },
+    "expectedPass": true,
+    "rationale": "The rule says activities shall be conducted entirely within the residential unit, and this input has no activities outside the unit."
+  },
+  {
+    "id": "T-09-02",
+    "requirementId": "R-09",
+    "kind": "negative",
+    "input": {
+      "activitiesOutsideUnit": true,
+      "outsideActivityIsCraftOrLimitedStorage": false
+    },
+    "expectedPass": false,
+    "rationale": "This violates \"shall be conducted entirely within the residential unit\" because there are outside activities and they are not the allowed exception."
+  },
+  {
+    "id": "T-09-03",
+    "requirementId": "R-09",
+    "kind": "positive",
+    "input": {
+      "activitiesOutsideUnit": true,
+      "outsideActivityIsCraftOrLimitedStorage": true
+    },
+    "expectedPass": true,
+    "rationale": "This fits the exception for \"allowed craft assembly or limited storage in a garage or accessory building.\""
+  },
+  {
+    "id": "T-09-04",
+    "requirementId": "R-09",
+    "kind": "boundary",
+    "input": {
+      "activitiesOutsideUnit": false,
+      "outsideActivityIsCraftOrLimitedStorage": true
+    },
+    "expectedPass": true,
+    "rationale": "Even with the exception flag set, the rule is satisfied because activities are entirely within the residential unit."
+  },
+  {
+    "id": "T-10-01",
+    "requirementId": "R-10",
+    "kind": "positive",
+    "input": {
+      "storageReducesParking": false
+    },
+    "expectedPass": true,
+    "rationale": "The rule says storage shall not interfere with nor reduce available parking spaces, so false complies."
+  },
+  {
+    "id": "T-10-02",
+    "requirementId": "R-10",
+    "kind": "negative",
+    "input": {
+      "storageReducesParking": true
+    },
+    "expectedPass": false,
+    "rationale": "The rule says storage shall not interfere with nor reduce available parking spaces, so true violates it."
+  },
+  {
+    "id": "T-11-01",
+    "requirementId": "R-11",
+    "kind": "positive",
+    "input": {
+      "roomsUsed": 1,
+      "floorAreaSqFt": 99.9,
+      "floorAreaPercentOfFloor": 24.9
+    },
+    "expectedPass": true,
+    "rationale": "This is confined to one room and stays under both size limits, matching \"confined completely to one room\" and \"must not occupy more than 25%... or 100 square feet, whichever is less.\""
+  },
+  {
+    "id": "T-11-02",
+    "requirementId": "R-11",
+    "kind": "negative",
+    "input": {
+      "roomsUsed": 2,
+      "floorAreaSqFt": 10,
+      "floorAreaPercentOfFloor": 5
+    },
+    "expectedPass": false,
+    "rationale": "Using two rooms violates \"confined completely to one room.\""
+  },
+  {
+    "id": "T-11-03",
+    "requirementId": "R-11",
+    "kind": "boundary",
+    "input": {
+      "roomsUsed": 1,
+      "floorAreaSqFt": 100,
+      "floorAreaPercentOfFloor": 25
+    },
+    "expectedPass": true,
+    "rationale": "Exactly at the numeric limits is allowed because the rule says \"not occupy more than 25%... or 100 square feet.\""
+  },
+  {
+    "id": "T-11-04",
+    "requirementId": "R-11",
+    "kind": "boundary",
+    "input": {
+      "roomsUsed": 1,
+      "floorAreaSqFt": 100.1,
+      "floorAreaPercentOfFloor": 24.9
+    },
+    "expectedPass": false,
+    "rationale": "Just above the 100 square feet limit violates \"must not occupy more than... 100 square feet.\""
+  },
+  {
+    "id": "T-11-05",
+    "requirementId": "R-11",
+    "kind": "boundary",
+    "input": {
+      "roomsUsed": 1,
+      "floorAreaSqFt": 99.9,
+      "floorAreaPercentOfFloor": 25.1
+    },
+    "expectedPass": false,
+    "rationale": "Just above the 25% limit violates \"must not occupy more than 25%...\""
+  },
+  {
+    "id": "T-11-06",
+    "requirementId": "R-11",
+    "kind": "boundary",
+    "input": {
+      "roomsUsed": 1,
+      "floorAreaSqFt": 100,
+      "floorAreaPercentOfFloor": 24.9
+    },
+    "expectedPass": true,
+    "rationale": "At the 100 square feet limit and below 25% complies with \"whichever is less.\""
+  },
+  {
+    "id": "T-11-07",
+    "requirementId": "R-11",
+    "kind": "boundary",
+    "input": {
+      "roomsUsed": 1,
+      "floorAreaSqFt": 99.9,
+      "floorAreaPercentOfFloor": 25
+    },
+    "expectedPass": true,
+    "rationale": "At the 25% limit and below 100 square feet complies with \"whichever is less.\""
+  },
+  {
+    "id": "T-11-08",
+    "requirementId": "R-11",
+    "kind": "boundary",
+    "input": {
+      "roomsUsed": 1,
+      "floorAreaSqFt": 100.1,
+      "floorAreaPercentOfFloor": 25
+    },
+    "expectedPass": false,
+    "rationale": "Just above the 100 square feet limit violates the size restriction even though the percent is at the limit."
+  },
+  {
+    "id": "T-11-09",
+    "requirementId": "R-11",
+    "kind": "boundary",
+    "input": {
+      "roomsUsed": 1,
+      "floorAreaSqFt": 100,
+      "floorAreaPercentOfFloor": 25.1
+    },
+    "expectedPass": false,
+    "rationale": "Just above the 25% limit violates the size restriction even though square footage is at the limit."
+  },
+  {
+    "id": "T-12-01",
+    "requirementId": "R-12",
+    "kind": "positive",
+    "input": {
+      "exteriorStorage": false
+    },
+    "expectedPass": true,
+    "rationale": "This complies because the rule says there shall be no exterior storage, and false means none."
+  },
+  {
+    "id": "T-12-02",
+    "requirementId": "R-12",
+    "kind": "negative",
+    "input": {
+      "exteriorStorage": true
+    },
+    "expectedPass": false,
+    "rationale": "This violates the rule because it states there shall be no exterior storage, and true means exterior storage exists."
+  },
+  {
+    "id": "T-12-03",
+    "requirementId": "R-12",
+    "kind": "boundary",
+    "input": {
+      "exteriorStorage": false
+    },
+    "expectedPass": true,
+    "rationale": "At the only boolean limit, false is allowed because the requirement says no exterior storage."
+  },
+  {
+    "id": "T-12-04",
+    "requirementId": "R-12",
+    "kind": "boundary",
+    "input": {
+      "exteriorStorage": true
+    },
+    "expectedPass": false,
+    "rationale": "At the only boolean limit, true is not allowed because the requirement says no exterior storage."
+  },
+  {
+    "id": "T-13-01",
+    "requirementId": "R-13",
+    "kind": "positive",
+    "input": {
+      "useCategory": "general",
+      "nonResidentWorkers": 0
+    },
+    "expectedPass": true,
+    "rationale": "This complies because for non-cottage_food uses the rule allows only when \"nonResidentWorkers <= 0\"."
+  },
+  {
+    "id": "T-13-02",
+    "requirementId": "R-13",
+    "kind": "negative",
+    "input": {
+      "useCategory": "general",
+      "nonResidentWorkers": 1
+    },
+    "expectedPass": false,
+    "rationale": "This violates the rule because for non-cottage_food uses \"No employees or independent contractors other than residents... shall be permitted\" and 1 non-resident worker is more than 0."
+  },
+  {
+    "id": "T-13-03",
+    "requirementId": "R-13",
+    "kind": "boundary",
+    "input": {
+      "useCategory": "general",
+      "nonResidentWorkers": 0
+    },
+    "expectedPass": true,
+    "rationale": "At the exact limit, \"nonResidentWorkers <= 0\" is still permitted."
+  },
+  {
+    "id": "T-13-04",
+    "requirementId": "R-13",
+    "kind": "boundary",
+    "input": {
+      "useCategory": "general",
+      "nonResidentWorkers": 1
+    },
+    "expectedPass": false,
+    "rationale": "Just outside the limit, 1 is not allowed because the rule permits only \"<= 0\" for non-cottage_food uses."
+  },
+  {
+    "id": "T-13-05",
+    "requirementId": "R-13",
+    "kind": "positive",
+    "input": {
+      "useCategory": "cottage_food",
+      "nonResidentWorkers": 1
+    },
+    "expectedPass": true,
+    "rationale": "This passes because the condition says \"useCategory == 'cottage_food' ? true\" and the exception allows cottage_food operations regardless of worker count."
+  },
+  {
+    "id": "T-13-06",
+    "requirementId": "R-13",
+    "kind": "positive",
+    "input": {
+      "useCategory": "cottage_food",
+      "nonResidentWorkers": 0
+    },
+    "expectedPass": true,
+    "rationale": "This also passes because the cottage_food exception applies and the rule says it is allowed."
+  },
+  {
+    "id": "T-14-01",
+    "requirementId": "R-14",
+    "kind": "positive",
+    "input": {
+      "useCategory": "general",
+      "clientVisitsBetween10pmAnd7am": false
+    },
+    "expectedPass": true,
+    "rationale": "No client visits between 10:00 p.m. and 7:00 a.m. complies with \"shall not visit ... between the hours of 10:00 p.m. and 7:00 a.m.\""
+  },
+  {
+    "id": "T-14-02",
+    "requirementId": "R-14",
+    "kind": "negative",
+    "input": {
+      "useCategory": "general",
+      "clientVisitsBetween10pmAnd7am": true
+    },
+    "expectedPass": false,
+    "rationale": "A general home occupation with client visits in that time window violates \"shall not visit ... between the hours of 10:00 p.m. and 7:00 a.m.\""
+  },
+  {
+    "id": "T-14-03",
+    "requirementId": "R-14",
+    "kind": "positive",
+    "input": {
+      "useCategory": "family_day_care",
+      "clientVisitsBetween10pmAnd7am": true
+    },
+    "expectedPass": true,
+    "rationale": "The rule applies only when useCategory is general, so this non-general use does not fall under the prohibition."
+  },
+  {
+    "id": "T-14-04",
+    "requirementId": "R-14",
+    "kind": "boundary",
+    "input": {
+      "useCategory": "general",
+      "clientVisitsBetween10pmAnd7am": false
+    },
+    "expectedPass": true,
+    "rationale": "This is the allowed case at the boundary of having no visits during the prohibited time window."
+  },
+  {
+    "id": "T-14-05",
+    "requirementId": "R-14",
+    "kind": "boundary",
+    "input": {
+      "useCategory": "general",
+      "clientVisitsBetween10pmAnd7am": true
+    },
+    "expectedPass": false,
+    "rationale": "This is the prohibited case because any visit in the 10:00 p.m. to 7:00 a.m. window violates the rule."
+  },
+  {
+    "id": "T-15-01",
+    "requirementId": "R-15",
+    "kind": "boundary",
+    "input": {
+      "maxClientsAtOneTime": 2
+    },
+    "expectedPass": true,
+    "rationale": "Two clients is within the limit because the rule says \"no more than three.\""
+  },
+  {
+    "id": "T-15-02",
+    "requirementId": "R-15",
+    "kind": "boundary",
+    "input": {
+      "maxClientsAtOneTime": 3
+    },
+    "expectedPass": true,
+    "rationale": "Three clients is allowed because the rule says \"no more than three.\""
+  },
+  {
+    "id": "T-15-03",
+    "requirementId": "R-15",
+    "kind": "boundary",
+    "input": {
+      "maxClientsAtOneTime": 4
+    },
+    "expectedPass": false,
+    "rationale": "Four clients violates the rule because it exceeds \"no more than three.\""
+  },
+  {
+    "id": "T-15-04",
+    "requirementId": "R-15",
+    "kind": "positive",
+    "input": {
+      "maxClientsAtOneTime": 0
+    },
+    "expectedPass": true,
+    "rationale": "Zero clients complies because it is still no more than three."
+  },
+  {
+    "id": "T-15-05",
+    "requirementId": "R-15",
+    "kind": "negative",
+    "input": {
+      "maxClientsAtOneTime": 5
+    },
+    "expectedPass": false,
+    "rationale": "Five clients violates the stated maximum of three."
+  },
+  {
+    "id": "T-16-01",
+    "requirementId": "R-16",
+    "kind": "positive",
+    "input": {
+      "productSalesOrDisplayOnSite": false,
+      "useCategory": "general"
+    },
+    "expectedPass": true,
+    "rationale": "The rule only restricts home occupations involving display or sale on site, and here productSalesOrDisplayOnSite is false."
+  },
+  {
+    "id": "T-16-02",
+    "requirementId": "R-16",
+    "kind": "negative",
+    "input": {
+      "productSalesOrDisplayOnSite": true,
+      "useCategory": "general"
+    },
+    "expectedPass": false,
+    "rationale": "The quote says such home occupations are \"not permitted from the site\" unless an exception applies, and no exception applies here."
+  },
+  {
+    "id": "T-16-03",
+    "requirementId": "R-16",
+    "kind": "positive",
+    "input": {
+      "productSalesOrDisplayOnSite": true,
+      "useCategory": "cottage_food"
+    },
+    "expectedPass": true,
+    "rationale": "The logic allows the exception for \"cottage food\" by saying the use is permitted when useCategory is cottage_food."
+  },
+  {
+    "id": "T-16-04",
+    "requirementId": "R-16",
+    "kind": "boundary",
+    "input": {
+      "productSalesOrDisplayOnSite": false,
+      "useCategory": "cottage_food"
+    },
+    "expectedPass": true,
+    "rationale": "This is the non-sales case, which complies regardless of category because the restriction only targets display or sale on site."
+  },
+  {
+    "id": "T-17-01",
+    "requirementId": "R-17",
+    "kind": "positive",
+    "input": {
+      "changesFireOrOccupancyClass": false
+    },
+    "expectedPass": true,
+    "rationale": "The rule says activities, equipment, and materials \"shall not change\" the classifications, so false complies."
+  },
+  {
+    "id": "T-17-02",
+    "requirementId": "R-17",
+    "kind": "negative",
+    "input": {
+      "changesFireOrOccupancyClass": true
+    },
+    "expectedPass": false,
+    "rationale": "The rule says they \"shall not change\" the fire safety or occupancy classifications, so true violates it."
+  },
+  {
+    "id": "T-18-01",
+    "requirementId": "R-18",
+    "kind": "positive",
+    "input": {
+      "storesHazardousMaterials": false
+    },
+    "expectedPass": true,
+    "rationale": "The rule says \"There shall be no storage or use of toxic or hazardous materials,\" so false complies."
+  },
+  {
+    "id": "T-18-02",
+    "requirementId": "R-18",
+    "kind": "negative",
+    "input": {
+      "storesHazardousMaterials": true
+    },
+    "expectedPass": false,
+    "rationale": "The rule forbids \"storage or use of toxic or hazardous materials,\" so true violates it."
+  },
+  {
+    "id": "T-18-03",
+    "requirementId": "R-18",
+    "kind": "boundary",
+    "input": {
+      "storesHazardousMaterials": false
+    },
+    "expectedPass": true,
+    "rationale": "At the exact allowed limit of no hazardous storage or use, the requirement is satisfied."
+  },
+  {
+    "id": "T-18-04",
+    "requirementId": "R-18",
+    "kind": "boundary",
+    "input": {
+      "storesHazardousMaterials": true
+    },
+    "expectedPass": false,
+    "rationale": "Just outside the allowed condition, any hazardous storage or use is prohibited by the words \"no storage or use.\""
+  },
+  {
+    "id": "T-19-01",
+    "requirementId": "R-19",
+    "kind": "positive",
+    "input": {
+      "nuisancePerceptibleAtLotLine": false
+    },
+    "expectedPass": true,
+    "rationale": "The rule says the nuisance must not be perceptible at or beyond the lot line, so false complies."
+  },
+  {
+    "id": "T-19-02",
+    "requirementId": "R-19",
+    "kind": "negative",
+    "input": {
+      "nuisancePerceptibleAtLotLine": true
+    },
+    "expectedPass": false,
+    "rationale": "The rule prohibits anything perceptible at or beyond the lot line, so true violates it."
+  },
+  {
+    "id": "T-19-03",
+    "requirementId": "R-19",
+    "kind": "boundary",
+    "input": {
+      "nuisancePerceptibleAtLotLine": false
+    },
+    "expectedPass": true,
+    "rationale": "At the allowed boundary of not being perceptible at the lot line, the condition complies."
+  },
+  {
+    "id": "T-19-04",
+    "requirementId": "R-19",
+    "kind": "boundary",
+    "input": {
+      "nuisancePerceptibleAtLotLine": true
+    },
+    "expectedPass": false,
+    "rationale": "At the prohibited boundary of being perceptible at the lot line, the condition fails."
+  },
+  {
+    "id": "T-20-01",
+    "requirementId": "R-20",
+    "kind": "positive",
+    "input": {
+      "largestVehicleTons": 0.5
+    },
+    "expectedPass": true,
+    "rationale": "0.5 tons is not larger than a three-fourths-ton truck, matching “No vehicle larger than a three-fourths-ton truck may be used.”"
+  },
+  {
+    "id": "T-20-02",
+    "requirementId": "R-20",
+    "kind": "boundary",
+    "input": {
+      "largestVehicleTons": 0.75
+    },
+    "expectedPass": true,
+    "rationale": "0.75 tons is exactly the three-fourths-ton limit and is allowed by “No vehicle larger than a three-fourths-ton truck may be used.”"
+  },
+  {
+    "id": "T-20-03",
+    "requirementId": "R-20",
+    "kind": "boundary",
+    "input": {
+      "largestVehicleTons": 0.76
+    },
+    "expectedPass": false,
+    "rationale": "0.76 tons is larger than three-fourths ton, which violates “No vehicle larger than a three-fourths-ton truck may be used.”"
+  },
+  {
+    "id": "T-20-04",
+    "requirementId": "R-20",
+    "kind": "negative",
+    "input": {
+      "largestVehicleTons": 1
+    },
+    "expectedPass": false,
+    "rationale": "1 ton is larger than a three-fourths-ton truck and therefore violates the rule."
+  },
+  {
+    "id": "T-21-01",
+    "requirementId": "R-21",
+    "kind": "positive",
+    "input": {
+      "trafficOrDeliveriesExceedCustomary": false
+    },
+    "expectedPass": true,
+    "rationale": "This complies because the rule says home occupations shall not generate traffic inconsistent with normal vicinity traffic, and the input says it does not exceed customary traffic or deliveries."
+  },
+  {
+    "id": "T-21-02",
+    "requirementId": "R-21",
+    "kind": "negative",
+    "input": {
+      "trafficOrDeliveriesExceedCustomary": true
+    },
+    "expectedPass": false,
+    "rationale": "This violates the rule because the requirement forbids traffic or deliveries that exceed what is normal or customary."
+  },
+  {
+    "id": "T-21-03",
+    "requirementId": "R-21",
+    "kind": "boundary",
+    "input": {
+      "trafficOrDeliveriesExceedCustomary": false
+    },
+    "expectedPass": true,
+    "rationale": "At the allowed boundary, traffic or deliveries are not exceeding customary levels, which is permitted by the quoted limit."
+  },
+  {
+    "id": "T-21-04",
+    "requirementId": "R-21",
+    "kind": "boundary",
+    "input": {
+      "trafficOrDeliveriesExceedCustomary": true
+    },
+    "expectedPass": false,
+    "rationale": "Just outside the allowed boundary, traffic or deliveries exceed customary levels, which the requirement prohibits."
+  },
+  {
+    "id": "T-21-05",
+    "requirementId": "R-21",
+    "kind": "exception",
+    "input": {
+      "trafficOrDeliveriesExceedCustomary": false
+    },
+    "expectedPass": true,
+    "rationale": "The requirement applies to home occupations, and this input satisfies it, so no violation occurs."
+  },
+  {
+    "id": "T-22-01",
+    "requirementId": "R-22",
+    "kind": "positive",
+    "input": {
+      "usesNonHouseholdEquipment": false,
+      "useCategory": "general"
+    },
+    "expectedPass": true,
+    "rationale": "The rule says there shall be no use of non-household equipment, and this input has no such use."
+  },
+  {
+    "id": "T-22-02",
+    "requirementId": "R-22",
+    "kind": "positive",
+    "input": {
+      "usesNonHouseholdEquipment": true,
+      "useCategory": "cottage_food"
+    },
+    "expectedPass": true,
+    "rationale": "The exception in the logic allows it when the useCategory is 'cottage_food'."
+  },
+  {
+    "id": "T-22-03",
+    "requirementId": "R-22",
+    "kind": "negative",
+    "input": {
+      "usesNonHouseholdEquipment": true,
+      "useCategory": "general"
+    },
+    "expectedPass": false,
+    "rationale": "This violates the words because it uses equipment not recognized as normal household or hobby use without an allowed cottage food exception."
+  },
+  {
+    "id": "T-23-01",
+    "requirementId": "R-23",
+    "kind": "positive",
+    "input": {
+      "useCategory": "general",
+      "exteriorSigns": false
+    },
+    "expectedPass": true,
+    "rationale": "A home occupation with no exterior signs complies because the rule says only that \"No signs shall be permitted for a home occupation.\""
+  },
+  {
+    "id": "T-23-02",
+    "requirementId": "R-23",
+    "kind": "negative",
+    "input": {
+      "useCategory": "general",
+      "exteriorSigns": true
+    },
+    "expectedPass": false,
+    "rationale": "This violates the rule because it has exterior signs where \"No signs shall be permitted for a home occupation.\""
+  },
+  {
+    "id": "T-23-03",
+    "requirementId": "R-23",
+    "kind": "positive",
+    "input": {
+      "useCategory": "family_day_care",
+      "exteriorSigns": true
+    },
+    "expectedPass": true,
+    "rationale": "The rule does not apply because it is limited to a \"home occupation,\" and this input is not general useCategory."
+  },
+  {
+    "id": "T-23-04",
+    "requirementId": "R-23",
+    "kind": "boundary",
+    "input": {
+      "useCategory": "general",
+      "exteriorSigns": false
+    },
+    "expectedPass": true,
+    "rationale": "This is the just-inside compliant boundary case for the boolean condition with no signs."
+  },
+  {
+    "id": "T-23-05",
+    "requirementId": "R-23",
+    "kind": "boundary",
+    "input": {
+      "useCategory": "general",
+      "exteriorSigns": true
+    },
+    "expectedPass": false,
+    "rationale": "This is the exact violating boundary case because signs are present, contrary to \"No signs shall be permitted for a home occupation.\""
+  },
+  {
+    "id": "T-24-01",
+    "requirementId": "R-24",
+    "kind": "positive",
+    "input": {
+      "cottageFoodClass": "A"
+    },
+    "expectedPass": true,
+    "rationale": "The rule says cottage food operations shall be registered as \"Class A\" or \"Class B\" cottage food operations, so A complies."
+  },
+  {
+    "id": "T-24-02",
+    "requirementId": "R-24",
+    "kind": "positive",
+    "input": {
+      "cottageFoodClass": "B"
+    },
+    "expectedPass": true,
+    "rationale": "The rule says cottage food operations shall be registered as \"Class A\" or \"Class B\" cottage food operations, so B complies."
+  },
+  {
+    "id": "T-24-03",
+    "requirementId": "R-24",
+    "kind": "negative",
+    "input": {
+      "cottageFoodClass": "none"
+    },
+    "expectedPass": false,
+    "rationale": "The rule requires registration as \"Class A\" or \"Class B\", and none is neither."
+  },
+  {
+    "id": "T-25-01",
+    "requirementId": "R-25",
+    "kind": "positive",
+    "input": {
+      "useCategory": "general",
+      "cottageFoodAnnualSalesUsd": 60000
+    },
+    "expectedPass": true,
+    "rationale": "The rule applies only to a cottage food operation, so a general use is not subject to the $50,000 sales cap."
+  },
+  {
+    "id": "T-25-02",
+    "requirementId": "R-25",
+    "kind": "boundary",
+    "input": {
+      "useCategory": "cottage_food",
+      "cottageFoodAnnualSalesUsd": 49999
+    },
+    "expectedPass": true,
+    "rationale": "This is just under the limit, and the rule says sales must not be more than $50,000."
+  },
+  {
+    "id": "T-25-03",
+    "requirementId": "R-25",
+    "kind": "boundary",
+    "input": {
+      "useCategory": "cottage_food",
+      "cottageFoodAnnualSalesUsd": 50000
+    },
+    "expectedPass": true,
+    "rationale": "Exactly $50,000 is allowed because the rule says the operation must not have more than $50,000."
+  },
+  {
+    "id": "T-25-04",
+    "requirementId": "R-25",
+    "kind": "boundary",
+    "input": {
+      "useCategory": "cottage_food",
+      "cottageFoodAnnualSalesUsd": 50001
+    },
+    "expectedPass": false,
+    "rationale": "This exceeds the stated cap of not more than $50,000 in gross annual sales."
+  },
+  {
+    "id": "T-25-05",
+    "requirementId": "R-25",
+    "kind": "negative",
+    "input": {
+      "useCategory": "cottage_food",
+      "cottageFoodAnnualSalesUsd": 75000
+    },
+    "expectedPass": false,
+    "rationale": "A cottage food operation with sales above $50,000 violates the quoted limit."
+  },
+  {
+    "id": "T-26-01",
+    "requirementId": "R-26",
+    "kind": "positive",
+    "input": {
+      "cottageFoodFteEmployees": 1
+    },
+    "expectedPass": true,
+    "rationale": "The rule allows \"one full-time equivalent cottage food employee,\" so 1 FTE complies."
+  },
+  {
+    "id": "T-26-02",
+    "requirementId": "R-26",
+    "kind": "boundary",
+    "input": {
+      "cottageFoodFteEmployees": 0.99
+    },
+    "expectedPass": true,
+    "rationale": "This is just inside the limit because it is less than or equal to \"one full-time equivalent cottage food employee.\""
+  },
+  {
+    "id": "T-26-03",
+    "requirementId": "R-26",
+    "kind": "boundary",
+    "input": {
+      "cottageFoodFteEmployees": 1
+    },
+    "expectedPass": true,
+    "rationale": "This is exactly at the limit because the rule allows \"one full-time equivalent cottage food employee.\""
+  },
+  {
+    "id": "T-26-04",
+    "requirementId": "R-26",
+    "kind": "boundary",
+    "input": {
+      "cottageFoodFteEmployees": 1.01
+    },
+    "expectedPass": false,
+    "rationale": "This is just outside the limit because it exceeds \"one full-time equivalent cottage food employee.\""
+  },
+  {
+    "id": "T-26-05",
+    "requirementId": "R-26",
+    "kind": "negative",
+    "input": {
+      "cottageFoodFteEmployees": 2
+    },
+    "expectedPass": false,
+    "rationale": "The rule says only \"one full-time equivalent cottage food employee,\" so 2 FTE violates it."
+  },
+  {
+    "id": "T-27-01",
+    "requirementId": "R-27",
+    "kind": "positive",
+    "input": {
+      "cottageFoodEquipmentCausesHazardOrVentsToNeighbors": false
+    },
+    "expectedPass": true,
+    "rationale": "This complies because the rule says the equipment must not cause those effects, and the logic is `== false`."
+  },
+  {
+    "id": "T-27-02",
+    "requirementId": "R-27",
+    "kind": "negative",
+    "input": {
+      "cottageFoodEquipmentCausesHazardOrVentsToNeighbors": true
+    },
+    "expectedPass": false,
+    "rationale": "This violates the rule because the equipment does cause a hazard or noticeable smoke/steam toward neighboring residential uses, contrary to the quoted words."
+  },
+  {
+    "id": "T-28-01",
+    "requirementId": "R-28",
+    "kind": "positive",
+    "input": {
+      "useCategory": "general"
+    },
+    "expectedPass": true,
+    "rationale": "The rule only prohibits when the use category is \"vehicle_sales_or_service,\" and this input is not that category."
+  },
+  {
+    "id": "T-28-02",
+    "requirementId": "R-28",
+    "kind": "negative",
+    "input": {
+      "useCategory": "vehicle_sales_or_service"
+    },
+    "expectedPass": false,
+    "rationale": "This directly matches \"Automobile/vehicle sales and services\" and violates the condition \"useCategory != 'vehicle_sales_or_service'\"."
+  },
+  {
+    "id": "T-28-03",
+    "requirementId": "R-28",
+    "kind": "boundary",
+    "input": {
+      "useCategory": "eating_or_drinking_establishment"
+    },
+    "expectedPass": true,
+    "rationale": "This is a non-prohibited category, so it complies because it is not \"vehicle_sales_or_service\"."
+  },
+  {
+    "id": "T-28-04",
+    "requirementId": "R-28",
+    "kind": "boundary",
+    "input": {
+      "useCategory": "vehicle_sales_or_service"
+    },
+    "expectedPass": false,
+    "rationale": "This is the exact prohibited category named in the source quote, so it fails the condition."
+  },
+  {
+    "id": "T-28-05",
+    "requirementId": "R-28",
+    "kind": "boundary",
+    "input": {
+      "useCategory": "hospital_or_clinic"
+    },
+    "expectedPass": true,
+    "rationale": "This is another non-prohibited category and therefore satisfies the requirement."
+  },
+  {
+    "id": "T-29-01",
+    "requirementId": "R-29",
+    "kind": "positive",
+    "input": {
+      "useCategory": "general"
+    },
+    "expectedPass": true,
+    "rationale": "The rule only excludes \"Eating and drinking establishments,\" so a general use is not barred."
+  },
+  {
+    "id": "T-29-02",
+    "requirementId": "R-29",
+    "kind": "negative",
+    "input": {
+      "useCategory": "eating_or_drinking_establishment"
+    },
+    "expectedPass": false,
+    "rationale": "This directly matches \"Eating and drinking establishments\" and is not the listed exception."
+  },
+  {
+    "id": "T-29-03",
+    "requirementId": "R-29",
+    "kind": "boundary",
+    "input": {
+      "useCategory": "microenterprise_home_kitchen"
+    },
+    "expectedPass": true,
+    "rationale": "The parenthetical exception says \"except for microenterprise home kitchen operations,\" so this use is allowed."
+  },
+  {
+    "id": "T-29-04",
+    "requirementId": "R-29",
+    "kind": "boundary",
+    "input": {
+      "useCategory": "eating_or_drinking_establishment"
+    },
+    "expectedPass": false,
+    "rationale": "At the exact excluded category, the condition is violated because it is not within the exception."
+  },
+  {
+    "id": "T-29-05",
+    "requirementId": "R-29",
+    "kind": "boundary",
+    "input": {
+      "useCategory": "hotel_or_motel"
+    },
+    "expectedPass": true,
+    "rationale": "A hotel or motel is not an \"Eating and drinking establishment,\" so the condition does not apply."
+  },
+  {
+    "id": "T-30-01",
+    "requirementId": "R-30",
+    "kind": "positive",
+    "input": {
+      "useCategory": "general"
+    },
+    "expectedPass": true,
+    "rationale": "The rule only excludes \"Hotels and motels,\" so a general use category is not covered by the restriction."
+  },
+  {
+    "id": "T-30-02",
+    "requirementId": "R-30",
+    "kind": "negative",
+    "input": {
+      "useCategory": "hotel_or_motel"
+    },
+    "expectedPass": false,
+    "rationale": "The logic says useCategory != 'hotel_or_motel', so a hotel or motel violates the condition."
+  },
+  {
+    "id": "T-30-03",
+    "requirementId": "R-30",
+    "kind": "positive",
+    "input": {
+      "useCategory": "short_term_rental"
+    },
+    "expectedPass": true,
+    "rationale": "The summary says hotels and motels are not permitted \"except for short-term rentals,\" so this category is allowed."
+  },
+  {
+    "id": "T-31-01",
+    "requirementId": "R-31",
+    "kind": "positive",
+    "input": {
+      "useCategory": "general"
+    },
+    "expectedPass": true,
+    "rationale": "The rule only bars uses where the useCategory is \"hospital_or_clinic,\" and this input is not that category."
+  },
+  {
+    "id": "T-31-02",
+    "requirementId": "R-31",
+    "kind": "negative",
+    "input": {
+      "useCategory": "hospital_or_clinic"
+    },
+    "expectedPass": false,
+    "rationale": "The source quote says \"Hospitals and clinics\" are not permitted, so this category violates the requirement."
+  },
+  {
+    "id": "T-31-03",
+    "requirementId": "R-31",
+    "kind": "boundary",
+    "input": {
+      "useCategory": "general"
+    },
+    "expectedPass": true,
+    "rationale": "This is an allowed category, which is just outside the prohibited category named in the rule."
+  },
+  {
+    "id": "T-31-04",
+    "requirementId": "R-31",
+    "kind": "boundary",
+    "input": {
+      "useCategory": "hospital_or_clinic"
+    },
+    "expectedPass": false,
+    "rationale": "This is exactly the prohibited category named in the rule."
+  },
+  {
+    "id": "T-32-01",
+    "requirementId": "R-32",
+    "kind": "positive",
+    "input": {
+      "useCategory": "general"
+    },
+    "expectedPass": true,
+    "rationale": "The rule only excludes useCategory equal to 'personal_service', so 'general' complies."
+  },
+  {
+    "id": "T-32-02",
+    "requirementId": "R-32",
+    "kind": "negative",
+    "input": {
+      "useCategory": "personal_service"
+    },
+    "expectedPass": false,
+    "rationale": "The text says 'Personal services are not permitted as home occupations' and the logic is useCategory != 'personal_service'."
+  },
+  {
+    "id": "T-32-03",
+    "requirementId": "R-32",
+    "kind": "boundary",
+    "input": {
+      "useCategory": "personal_service"
+    },
+    "expectedPass": false,
+    "rationale": "This is the exact disallowed category named in the rule."
+  },
+  {
+    "id": "T-32-04",
+    "requirementId": "R-32",
+    "kind": "boundary",
+    "input": {
+      "useCategory": "general"
+    },
+    "expectedPass": true,
+    "rationale": "This is a non-personal-service category and therefore falls outside the prohibition."
+  },
+  {
+    "id": "T-32-05",
+    "requirementId": "R-32",
+    "kind": "negative",
+    "input": {
+      "useCategory": "admin_for_prohibited_use"
+    },
+    "expectedPass": true,
+    "rationale": "The requirement only bars 'personal services,' so a different listed category does not violate this condition."
+  },
+  {
+    "id": "T-33-01",
+    "requirementId": "R-33",
+    "kind": "positive",
+    "input": {
+      "useCategory": "general",
+      "maxClientsAtOneTime": 5
+    },
+    "expectedPass": true,
+    "rationale": "The condition only applies when useCategory is 'admin_for_prohibited_use', so this does not apply."
+  },
+  {
+    "id": "T-33-02",
+    "requirementId": "R-33",
+    "kind": "positive",
+    "input": {
+      "useCategory": "admin_for_prohibited_use",
+      "maxClientsAtOneTime": 0
+    },
+    "expectedPass": true,
+    "rationale": "This matches 'No client visits are permitted at the residence' because there are 0 clients at one time."
+  },
+  {
+    "id": "T-33-03",
+    "requirementId": "R-33",
+    "kind": "negative",
+    "input": {
+      "useCategory": "admin_for_prohibited_use",
+      "maxClientsAtOneTime": 1
+    },
+    "expectedPass": false,
+    "rationale": "This violates 'No client visits are permitted at the residence' because there is a client visit at the residence."
+  },
+  {
+    "id": "T-33-04",
+    "requirementId": "R-33",
+    "kind": "boundary",
+    "input": {
+      "useCategory": "admin_for_prohibited_use",
+      "maxClientsAtOneTime": 0
+    },
+    "expectedPass": true,
+    "rationale": "The exact limit is 0, and the rule permits no client visits."
+  },
+  {
+    "id": "T-33-05",
+    "requirementId": "R-33",
+    "kind": "boundary",
+    "input": {
+      "useCategory": "admin_for_prohibited_use",
+      "maxClientsAtOneTime": 1
+    },
+    "expectedPass": false,
+    "rationale": "This is just above 0, so it is not allowed under 'No client visits are permitted at the residence'."
+  },
+  {
+    "id": "T-34-01",
+    "requirementId": "R-34",
+    "kind": "positive",
+    "input": {
+      "useCategory": "general"
+    },
+    "expectedPass": true,
+    "rationale": "The condition only targets \"admin_for_prohibited_use,\" so a general use does not fall within the prohibited category."
+  },
+  {
+    "id": "T-34-02",
+    "requirementId": "R-34",
+    "kind": "positive",
+    "input": {
+      "useCategory": "family_day_care"
+    },
+    "expectedPass": true,
+    "rationale": "The rule says only the prohibited-use administration category is restricted, and family day care is not that category."
+  },
+  {
+    "id": "T-34-03",
+    "requirementId": "R-34",
+    "kind": "negative",
+    "input": {
+      "useCategory": "admin_for_prohibited_use"
+    },
+    "expectedPass": false,
+    "rationale": "This violates the words \"No services, operations, or activities associated with the primary function of the prohibited use\" because it is the prohibited-use administration category."
+  }
+]

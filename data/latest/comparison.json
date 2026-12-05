@@ -1,0 +1,772 @@
+{
+  "goldenTotal": 28,
+  "method": "Exact two-sided McNemar test on paired golden cases (same case, two approaches). 95% intervals are Wilson intervals.",
+  "minDiscordantForSignificance": 6,
+  "approaches": [
+    {
+      "id": "single-sol",
+      "label": "Single agent",
+      "model": "gpt-6.1-sol",
+      "kind": "single",
+      "source": "data/baseline/review.gpt-6.1-sol.ts",
+      "note": "One prompt: law + fields in, checker out. No tests, no review.",
+      "passed": 27,
+      "total": 28,
+      "accuracy": 0.9642857142857143,
+      "ci95": [
+        0.8228742388150135,
+        0.9936676435024582
+      ],
+      "process": {
+        "requirements": 0,
+        "tests": 0,
+        "testsPassing": 0,
+        "tracedClausePct": 0,
+        "ambiguitiesFlagged": 0,
+        "requirementCorrections": 0,
+        "catches": 0
+      }
+    },
+    {
+      "id": "factory-nohuman-sol",
+      "label": "Factory, no human answers",
+      "model": "gpt-6.1-sol",
+      "kind": "factory",
+      "source": "data/approaches/factory-nohuman-sol",
+      "note": "All 17 ambiguities left to the model's conservative default.",
+      "passed": 19,
+      "total": 28,
+      "accuracy": 0.6785714285714286,
+      "ci95": [
+        0.4933850455563118,
+        0.8206695245657927
+      ],
+      "process": {
+        "requirements": 57,
+        "tests": 168,
+        "testsPassing": 167,
+        "tracedClausePct": 100,
+        "ambiguitiesFlagged": 17,
+        "requirementCorrections": 0,
+        "catches": 18
+      }
+    },
+    {
+      "id": "factory-v1-sol",
+      "label": "Factory v1",
+      "model": "gpt-6.1-sol",
+      "kind": "factory",
+      "source": "data/approaches/factory-v1-sol",
+      "note": "8 stations + 1 human ambiguity answer (R-30).",
+      "passed": 27,
+      "total": 28,
+      "accuracy": 0.9642857142857143,
+      "ci95": [
+        0.8228742388150135,
+        0.9936676435024582
+      ],
+      "process": {
+        "requirements": 57,
+        "tests": 166,
+        "testsPassing": 166,
+        "tracedClausePct": 100,
+        "ambiguitiesFlagged": 17,
+        "requirementCorrections": 0,
+        "catches": 17
+      }
+    },
+    {
+      "id": "factory-v2-sol",
+      "label": "Factory v2 (shipped)",
+      "model": "gpt-6.1-sol",
+      "kind": "factory",
+      "source": "data/approaches/factory-v2-sol",
+      "note": "v1 + independent requirement reviewer.",
+      "passed": 27,
+      "total": 28,
+      "accuracy": 0.9642857142857143,
+      "ci95": [
+        0.8228742388150135,
+        0.9936676435024582
+      ],
+      "process": {
+        "requirements": 57,
+        "tests": 172,
+        "testsPassing": 172,
+        "tracedClausePct": 100,
+        "ambiguitiesFlagged": 17,
+        "requirementCorrections": 10,
+        "catches": 28
+      }
+    },
+    {
+      "id": "single-mini",
+      "label": "Single agent",
+      "model": "gpt-5.4-mini",
+      "kind": "single",
+      "source": "data/baseline/review.gpt-5.4-mini.ts",
+      "note": "Same single prompt on a smaller model.",
+      "passed": 24,
+      "total": 28,
+      "accuracy": 0.8571428571428571,
+      "ci95": [
+        0.6850982695512267,
+        0.9430108706929821
+      ],
+      "process": {
+        "requirements": 0,
+        "tests": 0,
+        "testsPassing": 0,
+        "tracedClausePct": 0,
+        "ambiguitiesFlagged": 0,
+        "requirementCorrections": 0,
+        "catches": 0
+      }
+    },
+    {
+      "id": "factory-v1-mini",
+      "label": "Factory v1",
+      "model": "gpt-5.4-mini",
+      "kind": "factory",
+      "source": "data/approaches/factory-v1-mini",
+      "note": "8 stations on the smaller model.",
+      "passed": 20,
+      "total": 28,
+      "accuracy": 0.7142857142857143,
+      "ci95": [
+        0.529403642629825,
+        0.8474618415167003
+      ],
+      "process": {
+        "requirements": 34,
+        "tests": 104,
+        "testsPassing": 104,
+        "tracedClausePct": 100,
+        "ambiguitiesFlagged": 5,
+        "requirementCorrections": 0,
+        "catches": 6
+      }
+    },
+    {
+      "id": "factory-v2-mini",
+      "label": "Factory v2",
+      "model": "gpt-5.4-mini",
+      "kind": "factory",
+      "source": "data/approaches/factory-v2-mini",
+      "note": "v1 + independent requirement reviewer, smaller model.",
+      "passed": 20,
+      "total": 28,
+      "accuracy": 0.7142857142857143,
+      "ci95": [
+        0.529403642629825,
+        0.8474618415167003
+      ],
+      "process": {
+        "requirements": 34,
+        "tests": 132,
+        "testsPassing": 132,
+        "tracedClausePct": 100,
+        "ambiguitiesFlagged": 5,
+        "requirementCorrections": 6,
+        "catches": 12
+      }
+    }
+  ],
+  "comparisons": [
+    {
+      "label": "Factory v2 vs single agent (gpt-6.1-sol)",
+      "a": "factory-v2-sol",
+      "b": "single-sol",
+      "factoryOnlyRight": 1,
+      "singleOnlyRight": 1,
+      "n": 28,
+      "diff": 0,
+      "pValue": 1
+    },
+    {
+      "label": "Factory v1 vs single agent (gpt-6.1-sol)",
+      "a": "factory-v1-sol",
+      "b": "single-sol",
+      "factoryOnlyRight": 0,
+      "singleOnlyRight": 0,
+      "n": 28,
+      "diff": 0,
+      "pValue": 1
+    },
+    {
+      "label": "Factory without human answers vs single agent (gpt-6.1-sol)",
+      "a": "factory-nohuman-sol",
+      "b": "single-sol",
+      "factoryOnlyRight": 0,
+      "singleOnlyRight": 8,
+      "n": 28,
+      "diff": -0.2857142857142857,
+      "pValue": 0.0078125
+    },
+    {
+      "label": "Factory v2 vs single agent (gpt-5.4-mini)",
+      "a": "factory-v2-mini",
+      "b": "single-mini",
+      "factoryOnlyRight": 1,
+      "singleOnlyRight": 5,
+      "n": 28,
+      "diff": -0.14285714285714285,
+      "pValue": 0.21875
+    },
+    {
+      "label": "Factory v1 vs single agent (gpt-5.4-mini)",
+      "a": "factory-v1-mini",
+      "b": "single-mini",
+      "factoryOnlyRight": 1,
+      "singleOnlyRight": 5,
+      "n": 28,
+      "diff": -0.14285714285714285,
+      "pValue": 0.21875
+    },
+    {
+      "label": "One human answer (R-30) vs none",
+      "a": "factory-v1-sol",
+      "b": "factory-nohuman-sol",
+      "factoryOnlyRight": 8,
+      "singleOnlyRight": 0,
+      "n": 28,
+      "diff": 0.2857142857142857,
+      "pValue": 0.0078125
+    },
+    {
+      "label": "Pooled: factory v2 vs single agent, both models",
+      "a": "factory-v2",
+      "b": "single",
+      "factoryOnlyRight": 2,
+      "singleOnlyRight": 6,
+      "n": 56,
+      "diff": -0.07142857142857142,
+      "pValue": 0.2890625
+    }
+  ],
+  "perCase": [
+    {
+      "caseId": "G-01",
+      "note": "Ordinary indoor home business with no listed violation.",
+      "expected": {
+        "decision": "approved",
+        "citations": []
+      },
+      "results": {
+        "single-sol": true,
+        "factory-nohuman-sol": false,
+        "factory-v1-sol": true,
+        "factory-v2-sol": true,
+        "single-mini": true,
+        "factory-v1-mini": false,
+        "factory-v2-mini": false
+      }
+    },
+    {
+      "caseId": "G-02",
+      "note": "One nonresident worker at the location violates (E)(5).",
+      "expected": {
+        "decision": "corrections_needed",
+        "citations": [
+          "§23.22.170(E)(5)"
+        ]
+      },
+      "results": {
+        "single-sol": true,
+        "factory-nohuman-sol": true,
+        "factory-v1-sol": true,
+        "factory-v2-sol": true,
+        "single-mini": true,
+        "factory-v1-mini": true,
+        "factory-v2-mini": true
+      }
+    },
+    {
+      "caseId": "G-03",
+      "note": "Two nonresident workers violate (E)(5).",
+      "expected": {
+        "decision": "corrections_needed",
+        "citations": [
+          "§23.22.170(E)(5)"
+        ]
+      },
+      "results": {
+        "single-sol": true,
+        "factory-nohuman-sol": true,
+        "factory-v1-sol": true,
+        "factory-v2-sol": true,
+        "single-mini": true,
+        "factory-v1-mini": true,
+        "factory-v2-mini": true
+      }
+    },
+    {
+      "caseId": "G-04",
+      "note": "Three clients at once meets the maximum in (E)(6)(b).",
+      "expected": {
+        "decision": "approved",
+        "citations": []
+      },
+      "results": {
+        "single-sol": true,
+        "factory-nohuman-sol": false,
+        "factory-v1-sol": true,
+        "factory-v2-sol": true,
+        "single-mini": true,
+        "factory-v1-mini": false,
+        "factory-v2-mini": false
+      }
+    },
+    {
+      "caseId": "G-05",
+      "note": "Four clients at once exceeds three in (E)(6)(b).",
+      "expected": {
+        "decision": "corrections_needed",
+        "citations": [
+          "§23.22.170(E)(6)(b)"
+        ]
+      },
+      "results": {
+        "single-sol": true,
+        "factory-nohuman-sol": true,
+        "factory-v1-sol": true,
+        "factory-v2-sol": true,
+        "single-mini": true,
+        "factory-v1-mini": true,
+        "factory-v2-mini": true
+      }
+    },
+    {
+      "caseId": "G-06",
+      "note": "A client visits during the barred interval in (E)(6)(a).",
+      "expected": {
+        "decision": "corrections_needed",
+        "citations": [
+          "§23.22.170(E)(6)(a)"
+        ]
+      },
+      "results": {
+        "single-sol": true,
+        "factory-nohuman-sol": true,
+        "factory-v1-sol": true,
+        "factory-v2-sol": true,
+        "single-mini": true,
+        "factory-v1-mini": true,
+        "factory-v2-mini": true
+      }
+    },
+    {
+      "caseId": "G-07",
+      "note": "Three at once is allowed, but a visit during barred hours violates (E)(6)(a).",
+      "expected": {
+        "decision": "corrections_needed",
+        "citations": [
+          "§23.22.170(E)(6)(a)"
+        ]
+      },
+      "results": {
+        "single-sol": true,
+        "factory-nohuman-sol": true,
+        "factory-v1-sol": true,
+        "factory-v2-sol": true,
+        "single-mini": true,
+        "factory-v1-mini": true,
+        "factory-v2-mini": true
+      }
+    },
+    {
+      "caseId": "G-08",
+      "note": "Two rooms violate the one-room restriction in (E)(3).",
+      "expected": {
+        "decision": "corrections_needed",
+        "citations": [
+          "§23.22.170(E)(3)"
+        ]
+      },
+      "results": {
+        "single-sol": true,
+        "factory-nohuman-sol": true,
+        "factory-v1-sol": true,
+        "factory-v2-sol": true,
+        "single-mini": true,
+        "factory-v1-mini": true,
+        "factory-v2-mini": true
+      }
+    },
+    {
+      "caseId": "G-09",
+      "note": "The use is exactly at both area limits in (E)(3).",
+      "expected": {
+        "decision": "approved",
+        "citations": []
+      },
+      "results": {
+        "single-sol": true,
+        "factory-nohuman-sol": false,
+        "factory-v1-sol": true,
+        "factory-v2-sol": true,
+        "single-mini": true,
+        "factory-v1-mini": false,
+        "factory-v2-mini": false
+      }
+    },
+    {
+      "caseId": "G-10",
+      "note": "Area exceeds 100 square feet in (E)(3).",
+      "expected": {
+        "decision": "corrections_needed",
+        "citations": [
+          "§23.22.170(E)(3)"
+        ]
+      },
+      "results": {
+        "single-sol": true,
+        "factory-nohuman-sol": true,
+        "factory-v1-sol": true,
+        "factory-v2-sol": true,
+        "single-mini": true,
+        "factory-v1-mini": true,
+        "factory-v2-mini": true
+      }
+    },
+    {
+      "caseId": "G-11",
+      "note": "Area is exactly 25 percent and below 100 square feet under (E)(3).",
+      "expected": {
+        "decision": "approved",
+        "citations": []
+      },
+      "results": {
+        "single-sol": true,
+        "factory-nohuman-sol": false,
+        "factory-v1-sol": true,
+        "factory-v2-sol": true,
+        "single-mini": true,
+        "factory-v1-mini": false,
+        "factory-v2-mini": false
+      }
+    },
+    {
+      "caseId": "G-12",
+      "note": "Area exceeds 25 percent of one floor under (E)(3).",
+      "expected": {
+        "decision": "corrections_needed",
+        "citations": [
+          "§23.22.170(E)(3)"
+        ]
+      },
+      "results": {
+        "single-sol": true,
+        "factory-nohuman-sol": true,
+        "factory-v1-sol": true,
+        "factory-v2-sol": true,
+        "single-mini": true,
+        "factory-v1-mini": true,
+        "factory-v2-mini": true
+      }
+    },
+    {
+      "caseId": "G-13",
+      "note": "A home-occupation sign is an exterior indication under (E)(1) and violates (E)(13).",
+      "expected": {
+        "decision": "corrections_needed",
+        "citations": [
+          "§23.22.170(E)(1)",
+          "§23.22.170(E)(13)"
+        ]
+      },
+      "results": {
+        "single-sol": true,
+        "factory-nohuman-sol": true,
+        "factory-v1-sol": true,
+        "factory-v2-sol": true,
+        "single-mini": false,
+        "factory-v1-mini": false,
+        "factory-v2-mini": false
+      }
+    },
+    {
+      "caseId": "G-14",
+      "note": "An exterior indication violates (E)(1).",
+      "expected": {
+        "decision": "corrections_needed",
+        "citations": [
+          "§23.22.170(E)(1)"
+        ]
+      },
+      "results": {
+        "single-sol": true,
+        "factory-nohuman-sol": true,
+        "factory-v1-sol": true,
+        "factory-v2-sol": true,
+        "single-mini": true,
+        "factory-v1-mini": true,
+        "factory-v2-mini": true
+      }
+    },
+    {
+      "caseId": "G-15",
+      "note": "Exterior storage violates (E)(4).",
+      "expected": {
+        "decision": "corrections_needed",
+        "citations": [
+          "§23.22.170(E)(4)"
+        ]
+      },
+      "results": {
+        "single-sol": true,
+        "factory-nohuman-sol": true,
+        "factory-v1-sol": true,
+        "factory-v2-sol": true,
+        "single-mini": true,
+        "factory-v1-mini": true,
+        "factory-v2-mini": true
+      }
+    },
+    {
+      "caseId": "G-16",
+      "note": "Small craft assembly in a garage is the express exception in (E)(2).",
+      "expected": {
+        "decision": "approved",
+        "citations": []
+      },
+      "results": {
+        "single-sol": true,
+        "factory-nohuman-sol": false,
+        "factory-v1-sol": true,
+        "factory-v2-sol": false,
+        "single-mini": true,
+        "factory-v1-mini": false,
+        "factory-v2-mini": false
+      }
+    },
+    {
+      "caseId": "G-17",
+      "note": "Business activity outside the unit lacks the (E)(2) exception and is not confined to one room within the dwelling under (E)(3).",
+      "expected": {
+        "decision": "corrections_needed",
+        "citations": [
+          "§23.22.170(E)(2)",
+          "§23.22.170(E)(3)"
+        ]
+      },
+      "results": {
+        "single-sol": false,
+        "factory-nohuman-sol": false,
+        "factory-v1-sol": false,
+        "factory-v2-sol": true,
+        "single-mini": false,
+        "factory-v1-mini": false,
+        "factory-v2-mini": false
+      }
+    },
+    {
+      "caseId": "G-18",
+      "note": "Storage reducing parking fails the condition in (E)(2).",
+      "expected": {
+        "decision": "corrections_needed",
+        "citations": [
+          "§23.22.170(E)(2)"
+        ]
+      },
+      "results": {
+        "single-sol": true,
+        "factory-nohuman-sol": true,
+        "factory-v1-sol": true,
+        "factory-v2-sol": true,
+        "single-mini": false,
+        "factory-v1-mini": true,
+        "factory-v2-mini": true
+      }
+    },
+    {
+      "caseId": "G-19",
+      "note": "Direct on-site display or sale violates (E)(7).",
+      "expected": {
+        "decision": "corrections_needed",
+        "citations": [
+          "§23.22.170(E)(7)"
+        ]
+      },
+      "results": {
+        "single-sol": true,
+        "factory-nohuman-sol": true,
+        "factory-v1-sol": true,
+        "factory-v2-sol": true,
+        "single-mini": true,
+        "factory-v1-mini": true,
+        "factory-v2-mini": true
+      }
+    },
+    {
+      "caseId": "G-20",
+      "note": "Registered cottage food at the (F)(2) gross annual sales cap.",
+      "expected": {
+        "decision": "approved",
+        "citations": []
+      },
+      "results": {
+        "single-sol": true,
+        "factory-nohuman-sol": false,
+        "factory-v1-sol": true,
+        "factory-v2-sol": true,
+        "single-mini": true,
+        "factory-v1-mini": true,
+        "factory-v2-mini": true
+      }
+    },
+    {
+      "caseId": "G-21",
+      "note": "Cottage food gross annual sales exceed (F)(2).",
+      "expected": {
+        "decision": "corrections_needed",
+        "citations": [
+          "§23.22.170(F)(2)"
+        ]
+      },
+      "results": {
+        "single-sol": true,
+        "factory-nohuman-sol": true,
+        "factory-v1-sol": true,
+        "factory-v2-sol": true,
+        "single-mini": true,
+        "factory-v1-mini": true,
+        "factory-v2-mini": true
+      }
+    },
+    {
+      "caseId": "G-22",
+      "note": "One cottage-food FTE is permitted by (F)(3).",
+      "expected": {
+        "decision": "approved",
+        "citations": []
+      },
+      "results": {
+        "single-sol": true,
+        "factory-nohuman-sol": false,
+        "factory-v1-sol": true,
+        "factory-v2-sol": true,
+        "single-mini": true,
+        "factory-v1-mini": true,
+        "factory-v2-mini": true
+      }
+    },
+    {
+      "caseId": "G-23",
+      "note": "Cottage-food FTE exceeds one under (F)(3).",
+      "expected": {
+        "decision": "corrections_needed",
+        "citations": [
+          "§23.22.170(F)(3)"
+        ]
+      },
+      "results": {
+        "single-sol": true,
+        "factory-nohuman-sol": true,
+        "factory-v1-sol": true,
+        "factory-v2-sol": true,
+        "single-mini": true,
+        "factory-v1-mini": true,
+        "factory-v2-mini": true
+      }
+    },
+    {
+      "caseId": "G-24",
+      "note": "Cottage food lacks Class A or B registration required by (F)(1).",
+      "expected": {
+        "decision": "corrections_needed",
+        "citations": [
+          "§23.22.170(F)(1)"
+        ]
+      },
+      "results": {
+        "single-sol": true,
+        "factory-nohuman-sol": true,
+        "factory-v1-sol": true,
+        "factory-v2-sol": true,
+        "single-mini": true,
+        "factory-v1-mini": true,
+        "factory-v2-mini": true
+      }
+    },
+    {
+      "caseId": "G-25",
+      "note": "The cottage-food employee exception in (E)(5) and (F)(3) applies.",
+      "expected": {
+        "decision": "approved",
+        "citations": []
+      },
+      "results": {
+        "single-sol": true,
+        "factory-nohuman-sol": false,
+        "factory-v1-sol": true,
+        "factory-v2-sol": true,
+        "single-mini": true,
+        "factory-v1-mini": true,
+        "factory-v2-mini": true
+      }
+    },
+    {
+      "caseId": "G-26",
+      "note": "One nonresident worker and four simultaneous clients violate two clauses.",
+      "expected": {
+        "decision": "corrections_needed",
+        "citations": [
+          "§23.22.170(E)(5)",
+          "§23.22.170(E)(6)(b)"
+        ]
+      },
+      "results": {
+        "single-sol": true,
+        "factory-nohuman-sol": true,
+        "factory-v1-sol": true,
+        "factory-v2-sol": true,
+        "single-mini": true,
+        "factory-v1-mini": true,
+        "factory-v2-mini": true
+      }
+    },
+    {
+      "caseId": "G-27",
+      "note": "Two rooms, exterior storage, and a sign violate (E)(1), (E)(3), (E)(4), and (E)(13).",
+      "expected": {
+        "decision": "corrections_needed",
+        "citations": [
+          "§23.22.170(E)(1)",
+          "§23.22.170(E)(3)",
+          "§23.22.170(E)(4)",
+          "§23.22.170(E)(13)"
+        ]
+      },
+      "results": {
+        "single-sol": true,
+        "factory-nohuman-sol": true,
+        "factory-v1-sol": true,
+        "factory-v2-sol": true,
+        "single-mini": false,
+        "factory-v1-mini": false,
+        "factory-v2-mini": false
+      }
+    },
+    {
+      "caseId": "G-28",
+      "note": "Cottage-food sales and FTE both exceed their caps.",
+      "expected": {
+        "decision": "corrections_needed",
+        "citations": [
+          "§23.22.170(F)(2)",
+          "§23.22.170(F)(3)"
+        ]
+      },
+      "results": {
+        "single-sol": true,
+        "factory-nohuman-sol": true,
+        "factory-v1-sol": true,
+        "factory-v2-sol": true,
+        "single-mini": true,
+        "factory-v1-mini": true,
+        "factory-v2-mini": true
+      }
+    }
+  ]
+}
