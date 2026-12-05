@@ -68,18 +68,18 @@ Strict scoring also fails a case if any unrelated issue is raised. Factory v3 vs
 
 28 real catches in the latest run (nothing staged; each one is in `data/latest/catches.json` with evidence and before/after):
 
-- **17 undefined terms flagged** instead of guessed (e.g. "customary", "objectionable", "similar repair services"). One was answered by a human (R-30); the rest use recorded default assumptions.
-- **10 requirements corrected by the independent reviewer.** The extractor mis-stated the logic of a clause; a second agent caught it (logic before → after):
-  - §23.22.170(C): `useCategory == 'microenterprise_home_kitchen'` → `false`
-  - §23.22.170(C)(3)(b): `useCategory != 'microenterprise_home_kitchen' || !exteriorSigns` → `useCategory != 'microenterprise_home_kitchen' || (!exteriorSigns && !otherExteri`
-  - §23.22.170(E)(3): `roomsUsed <= 1` → `roomsUsed <= 1 && !activitiesOutsideUnit && floorAreaPercentOfFloor <= 25 && flo`
-  - §23.22.170(E)(3): `floorAreaSqFt <= 100` → `floorAreaSqFt <= 100 && floorAreaPercentOfFloor <= 25`
-  - §23.22.170(E)(3): `floorAreaPercentOfFloor <= 25` → `floorAreaPercentOfFloor <= 25 && floorAreaSqFt <= 100`
-  - §23.22.170(E)(5): `nonResidentWorkers == 0 && cottageFoodFteEmployees == 0` → `nonResidentWorkers == 0`
-  - §23.22.170(E)(5): `useCategory == 'cottage_food' && nonResidentWorkers == 0 && cottageFoodFteEmploy` → `useCategory == 'cottage_food'`
+- **17 undefined terms flagged** instead of guessed (e.g. "customary", "objectionable", "similar repair services"). One was answered by a human (R-30), and that answer rewrote the requirement to `!storesHazardousMaterials`; the rest use recorded default assumptions.
+- **11 requirements corrected by the independent reviewer.** The extractor mis-stated the logic of a clause; a second agent caught it (logic before → after):
+  - §23.22.170(E)(2): `!activitiesOutsideUnit` → `!activitiesOutsideUnit || outsideActivityIsCraftOrLimitedStorage`
+  - §23.22.170(E)(3): `roomsUsed <= 1` → `(roomsUsed <= 1 || (activitiesOutsideUnit && outsideActivityIsCraftOrLimitedStorage)) && (…`
+  - §23.22.170(E)(3): `floorAreaSqFt <= 100` → `roomsUsed <= 1 && floorAreaSqFt <= 100 && floorAreaPercentOfFloor <= 25 && (!activitiesOut…`
+  - §23.22.170(E)(3): `floorAreaPercentOfFloor <= 25` → `roomsUsed <= 1 && floorAreaPercentOfFloor <= 25 && floorAreaSqFt <= 100 && (!activitiesOut…`
+  - §23.22.170(E)(5): `nonResidentWorkers == 0 && cottageFoodFteEmployees == 0` → `useCategory == 'cottage_food' || nonResidentWorkers == 0`
+  - §23.22.170(E)(5): `useCategory == 'cottage_food' && nonResidentWorkers == 0 && cottageFoodFteEmployees <= 1` → `useCategory == 'cottage_food'`
+  - §23.22.170(E)(7): `!productSalesOrDisplayOnSite` → `!productSalesOrDisplayOnSite || useCategory == 'cottage_food'`
+  - §23.22.170(E)(12): `!usesNonHouseholdEquipment` → `!usesNonHouseholdEquipment || useCategory == 'cottage_food'`
   - §23.22.170(F)(3): `useCategory != 'cottage_food' || nonResidentWorkers == 0` → `useCategory != 'cottage_food' || cottageFoodFteEmployees <= 1`
-  - §23.22.170(G)(1)(b): `useCategory != 'eating_or_drinking_establishment' && useCategory != 'microenterp` → `useCategory != 'eating_or_drinking_establishment'`
+  - §23.22.170(G)(1)(b): `useCategory != 'eating_or_drinking_establishment' && useCategory != 'microenterprise_home_…` → `useCategory != 'eating_or_drinking_establishment'`
   - §23.22.170(G)(1)(c): `useCategory != 'hotel_or_motel' && useCategory != 'short_term_rental'` → `useCategory != 'hotel_or_motel'`
-- **1 invalid model output** retried (schema gate).
 
-Honest limits: tests and code both inherit the requirement, so a wrong requirement passes every gate unless the reviewer or a human catches it. The human-written golden set is the final check, and one reviewer correction (§23.22.170(E)(3)) fixed one golden case while breaking another.
+Honest limits: tests and code both inherit the requirement, so a wrong requirement passes every gate unless the reviewer or a human catches it. The human-written golden set is the final check. In v2 one reviewer correction on §23.22.170(E)(3) fixed one golden case and broke another (G-16); v3 fixed that by showing the reviewer every exception in the law.
