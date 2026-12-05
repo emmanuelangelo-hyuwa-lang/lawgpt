@@ -1,11 +1,25 @@
 {
   "goldenTotal": 28,
   "baseline": {
-    "passed": 28,
-    "failures": []
+    "passed": 27,
+    "failures": [
+      {
+        "caseId": "G-17",
+        "expected": "corrections_needed [§23.22.170(E)(2), §23.22.170(E)(3)]",
+        "got": "corrections_needed [§23.22.170(E)(2)]",
+        "note": "Missed: §23.22.170(E)(3). Case: Business activity outside the unit lacks the (E)(2) exception and is not confined to one room within the dwelling under (E)(3)."
+      }
+    ]
   },
   "factory": {
-    "passed": 28,
-    "failures": []
+    "passed": 27,
+    "failures": [
+      {
+        "caseId": "G-17",
+        "expected": "corrections_needed [§23.22.170(E)(2), §23.22.170(E)(3)]",
+        "got": "corrections_needed [§23.22.170(E)(2)]",
+        "note": "Missed: §23.22.170(E)(3). Case: Business activity outside the unit lacks the (E)(2) exception and is not confined to one room within the dwelling under (E)(3)."
+      }
+    ]
   }
 }
