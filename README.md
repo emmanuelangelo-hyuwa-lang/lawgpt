@@ -52,7 +52,9 @@ Every model response is cached in `.cache/`, so reruns are instant and free.
 
 **Latest run** (law: Alhambra, CA Municipal Code §23.22.170, model `gpt-6.1-sol`): 43 clauses, 57 requirements, 172 tests (172 passing), 100% of operative clauses traced to code and tests, 28 catches.
 
-**Scoreboard** on 28 human-written golden cases (same model for both): single agent **27/28**, factory **27/28**. On this model the factory matches the single agent on accuracy (they miss different cases); what it adds is traceability, flagged ambiguities and the catches below. On a smaller model the factory did not win; see `docs/experiment-small-model.md`.
+**Scoreboard** on 28 human-written golden cases (same model for both, `npm run compare`): single agent **27/28**, factory **27/28** (exact McNemar p = 1.00). Strict scoring, which also fails a case if any unrelated issue is raised: single **27/28**, factory **26/28** (p = 1.00). The factory does not beat the single agent on accuracy; what it adds is traceability, flagged ambiguities and the catches below. On a smaller model (`gpt-5.4-mini`) the factory is significantly worse under strict scoring (7/28 vs 24/28, p < 0.001) because one wrongly extracted requirement raises a spurious issue on most applications; see `docs/experiment-small-model.md`. The one significant improvement we measured: a single human answer to a flagged ambiguity (R-30) moved the factory from 19/28 to 27/28 (p = 0.008).
+
+**Known gaps.** 17 requirements have the literal logic `true`: 16 cannot fail on any application (they point to another law, or the form has no field for them) and the review page lists them under "Staff must verify" instead of counting them as met; R-30's code implements the staff answer while its requirement record still says `true`. The shipped checker still rejects golden case G-16 (a requirement-review correction on §(E)(3) fixed G-17 and broke G-16). No saved cases, staff sign-off or server-side input validation yet.
 
 ## What the factory caught
 
