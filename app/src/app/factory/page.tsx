@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { getCatches, getComparison, getSummary, type Catch } from "@/lib/data";
@@ -79,6 +80,7 @@ export default async function FactoryPage() {
           <div className="rounded bg-red-50 px-3 py-2 text-red-900"><span className="select-none text-red-400">− </span>{c.before}</div>
           <div className="rounded bg-teal-50 px-3 py-2 text-teal-900"><span className="select-none text-teal-500">+ </span>{c.after}</div>
         </div>
+        {c.clauseId && <Link className="next-link" href={`/trace?clause=${encodeURIComponent(c.clauseId)}`}>Trace clause {c.clauseId.replace("C-", "§")} →</Link>}
       </details>)}</div>
     </section>
 
@@ -86,7 +88,8 @@ export default async function FactoryPage() {
       <p className="eyebrow">Shipped run · ambiguity gate</p>
       <h2 className="h2 mt-2">{flags.length} terms the law never defines</h2>
       <p className="mt-2 max-w-3xl text-stone-600">A single agent decides these silently. Here each one is a question for staff, with the default the factory used until someone answers.</p>
-      <ul className="mt-6 grid gap-3 md:grid-cols-2">{flags.map((c) => <li key={c.id} className="card p-4 text-sm"><span className="mono text-xs text-stone-400">{c.requirementId}</span><p className="mt-1 text-stone-700">{c.summary}</p></li>)}</ul>
+      <ul className="mt-6 grid gap-3 md:grid-cols-2">{flags.map((c) => <li key={c.id} className="card p-4 text-sm"><span className="mono text-xs text-stone-400">{c.requirementId}</span><p className="mt-1 text-stone-700">{c.summary}</p>{c.requirementId && <Link className="next-link" href={`/trace?req=${encodeURIComponent(c.requirementId)}`}>Trace {c.requirementId} →</Link>}</li>)}</ul>
     </section>
+    <Link className="next-link" href="/feedback">Review staff feedback →</Link>
   </div>;
 }

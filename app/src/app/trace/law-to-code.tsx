@@ -1,5 +1,5 @@
-"use client";
-import { useState, type ReactNode } from "react";
+import type { ReactNode } from "react";
+import Link from "next/link";
 
 type T = { id: string; kind: string; input: Record<string, unknown>; expectedPass: boolean; rationale: string; pass: boolean };
 type R = {
@@ -30,23 +30,19 @@ function Code({ content, fields, id }: { content: string; fields: string[]; id: 
 
 const fmt = (v: unknown) => (typeof v === "string" ? `"${v}"` : String(v));
 
-export default function LawToCode({ clauses }: { clauses: ClauseView[] }) {
-  const start = clauses.findIndex((c) => c.reqs.some((r) => r.ambiguity.resolvedBy === "human")) ;
-  const [sel, setSel] = useState(start >= 0 ? start : clauses.findIndex((c) => c.reqs.some((r) => r.kind === "threshold")));
-  const [ri, setRi] = useState(start >= 0 ? Math.max(0, clauses[start].reqs.findIndex((r) => r.ambiguity.resolvedBy === "human")) : 0);
-  const c = clauses[Math.max(0, sel)];
-  const r = c.reqs[Math.min(ri, c.reqs.length - 1)];
+export default function LawToCode({ clauses, selected: c, requirement }: { clauses: ClauseView[]; selected: ClauseView; requirement?: string }) {
+  const r = c.reqs.find(item => item.id === requirement) ?? c.reqs[0];
   const passing = r.tests.filter((t) => t.pass).length;
 
   return <div className="mt-10 grid gap-8 lg:grid-cols-[220px_1fr]">
     <nav className="lg:sticky lg:top-20 lg:max-h-[calc(100vh-6rem)] lg:overflow-y-auto">
       <p className="eyebrow mb-2">Clauses</p>
-      <ul className="space-y-0.5">{clauses.map((x, i) => {
+      <ul className="space-y-0.5">{clauses.map((x) => {
         const flag = x.reqs.some((y) => y.ambiguity.flagged);
-        return <li key={x.id}><button onClick={() => { setSel(i); setRi(0); }} className={`flex w-full items-center justify-between rounded-md px-2.5 py-1.5 text-left text-sm ${i === sel ? "bg-teal-800 text-white" : "text-stone-700 hover:bg-stone-100"}`}>
+        return <li key={x.id}><Link prefetch={false} href={`/trace?clause=${encodeURIComponent(x.id)}`} scroll={false} aria-current={x.id === c.id ? "true" : undefined} className={`flex w-full items-center justify-between rounded-md px-2.5 py-1.5 text-left text-sm ${x.id === c.id ? "bg-teal-800 text-white" : "text-stone-700 hover:bg-stone-100"}`}>
           <span className="mono">{x.citation.replace("§23.22.170", "")}</span>
-          <span className={`text-xs ${i === sel ? "text-teal-100" : "text-stone-400"}`}>{flag ? "? " : ""}{x.reqs.length}R</span>
-        </button></li>;
+          <span className={`text-xs ${x.id === c.id ? "text-teal-100" : "text-stone-400"}`}>{flag ? "? " : ""}{x.reqs.length}R</span>
+        </Link></li>;
       })}</ul>
       <p className="mt-3 text-xs text-stone-500">? = contains a term the law never defines</p>
     </nav>
@@ -55,7 +51,7 @@ export default function LawToCode({ clauses }: { clauses: ClauseView[] }) {
       <section className="card p-6">
         <p className="eyebrow">1 · The law <span className="mono normal-case tracking-normal text-stone-500">{c.citation}</span></p>
         <div className="mt-3"><Quote text={c.text} quotes={c.reqs.map((y) => y.sourceQuote)} /></div>
-        {c.reqs.length > 1 && <div className="mt-5 flex flex-wrap gap-2">{c.reqs.map((y, i) => <button key={y.id} onClick={() => setRi(i)} className={`rounded-full border px-3 py-1 text-sm ${y.id === r.id ? "border-teal-700 bg-teal-50 text-teal-900" : "border-stone-200 text-stone-600 hover:border-stone-400"}`}><span className="mono">{y.id}</span> · {y.kind}</button>)}</div>}
+        {c.reqs.length > 1 && <div className="mt-5 flex flex-wrap gap-2">{c.reqs.map(y => <Link key={y.id} prefetch={false} href={`/trace?clause=${encodeURIComponent(c.id)}&req=${encodeURIComponent(y.id)}`} scroll={false} aria-current={y.id === r.id ? "true" : undefined} className={`rounded-full border px-3 py-1 text-sm ${y.id === r.id ? "border-teal-700 bg-teal-50 text-teal-900" : "border-stone-200 text-stone-600 hover:border-stone-400"}`}><span className="mono">{y.id}</span> · {y.kind}</Link>)}</div>}
       </section>
 
       <section className="card p-6">
