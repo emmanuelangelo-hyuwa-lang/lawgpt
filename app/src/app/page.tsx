@@ -3,7 +3,7 @@ import { fmtP, getComparison, getSummary, pct, type Approach } from "@/lib/data"
 
 function AccuracyChart({ approaches }: { approaches: Approach[] }) {
   const models = [...new Set(approaches.map((a) => a.model))];
-  const rowH = 34, gap = 22, left = 230, width = 760, plotW = width - left - 70;
+  const rowH = 34, gap = 22, left = 230, width = 760, plotW = width - left - 140;
   const rows: ({ type: "model"; model: string } | { type: "bar"; a: Approach })[] = [];
   for (const m of models) { rows.push({ type: "model", model: m }); approaches.filter((a) => a.model === m).forEach((a) => rows.push({ type: "bar", a })); }
   let y = 10;
@@ -19,7 +19,7 @@ function AccuracyChart({ approaches }: { approaches: Approach[] }) {
           <line x1={x(r.a.ci95[0])} x2={x(r.a.ci95[1])} y1={at + 16} y2={at + 16} stroke="#1c1917" strokeWidth={1.5} />
           <line x1={x(r.a.ci95[0])} x2={x(r.a.ci95[0])} y1={at + 11} y2={at + 21} stroke="#1c1917" strokeWidth={1.5} />
           <line x1={x(r.a.ci95[1])} x2={x(r.a.ci95[1])} y1={at + 11} y2={at + 21} stroke="#1c1917" strokeWidth={1.5} />
-          <text x={x(1) + 10} y={at + 20} fontSize="13" fontWeight="600" fill="#1c1917">{r.a.passed}/{r.a.total}</text>
+          <text x={x(1) + 10} y={at + 20} fontSize="13" fontWeight="600" fill="#1c1917">{r.a.passed}/{r.a.total}<tspan fontWeight="400" fill="#78716c"> · strict {r.a.strictPassed}</tspan></text>
         </g>)}
   </svg>;
 }
@@ -30,11 +30,14 @@ export default async function Results() {
   const single = get("single-sol"), factory = get("factory-v2-sol"), noHuman = get("factory-nohuman-sol"), v1 = get("factory-v1-sol");
   const main = cmp.comparisons[0];
   const human = cmp.comparisons.find((c) => c.a === "factory-v1-sol" && c.b === "factory-nohuman-sol")!;
-  const pooled = cmp.comparisons.find((c) => c.label.startsWith("Pooled"))!;
+  const strictSol = cmp.comparisons.find((c) => c.label.startsWith("Strict scoring") && c.a === "factory-v2-sol")!;
+  const strictMini = cmp.comparisons.find((c) => c.label.startsWith("Strict scoring") && c.a === "factory-v2-mini")!;
+  const singleMini = get("single-mini"), factoryMini = get("factory-v2-mini");
   const differing = cmp.perCase.filter((c) => new Set(Object.values(c.results)).size > 1);
 
   const rows: [string, string, string, boolean][] = [
     ["Golden cases correct (human-written)", `${single.passed}/${single.total}`, `${factory.passed}/${factory.total}`, false],
+    ["…strict: and no unrelated issue raised", `${single.strictPassed}/${single.total}`, `${factory.strictPassed}/${factory.total}`, false],
     ["Tests that check the code", "0", `${factory.process.testsPassing}/${factory.process.tests}`, true],
     ["Operative clauses traced to code + tests", "0%", `${factory.process.tracedClausePct}%`, true],
     ["Undefined legal terms surfaced to a human", "0 (decided silently)", String(factory.process.ambiguitiesFlagged), true],
@@ -66,7 +69,7 @@ export default async function Results() {
           </tbody>
         </table>
       </div>
-      <p className="mt-4 text-stone-600"><strong className="text-stone-900">Accuracy is a tie</strong>: each gets {main.factoryOnlyRight} case the other misses (exact McNemar p = {fmtP(main.pValue)}). The factory does not make the model smarter. It makes every decision the model took visible, tested and correctable.</p>
+      <p className="mt-4 text-stone-600"><strong className="text-stone-900">Accuracy is a tie</strong>: each gets {main.factoryOnlyRight} case the other misses (exact McNemar p = {fmtP(main.pValue)}; strict scoring p = {fmtP(strictSol.pValue)}). The factory does not make the model smarter. It makes every decision the model took visible, tested and correctable.</p>
     </section>
 
     <section className="grid gap-8 md:grid-cols-[1fr_1.1fr] md:items-center">
@@ -100,8 +103,9 @@ export default async function Results() {
         </div>
         <div className="space-y-3 text-sm leading-relaxed text-stone-600">
           <p><strong className="text-stone-900">How to read this.</strong> {cmp.method}</p>
-          <p>With {cmp.goldenTotal} cases, a real difference needs at least {cmp.minDiscordantForSignificance} cases going one way to reach p &lt; 0.05. Factory and single agent never got there (pooled over both models: {pooled.factoryOnlyRight} vs {pooled.singleOnlyRight}, p = {fmtP(pooled.pValue)}).</p>
-          <p>On the smaller model the factory did worse: one requirement was extracted wrong, and tests and code both inherited it. That is the failure the requirement reviewer was added for, and why the human-written golden set stays the final check.</p>
+          <p>With {cmp.goldenTotal} cases, a real difference needs at least {cmp.minDiscordantForSignificance} cases going one way to reach p &lt; 0.05. On the strong model factory and single agent never get there.</p>
+          <p><strong className="text-stone-900">On the smaller model the factory is significantly worse.</strong> One requirement was extracted wrong and tests and code both inherited it, so the letter raises a spurious issue on most applications. Strict scoring: {factoryMini.strictPassed}/28 vs {singleMini.strictPassed}/28, p = {fmtP(strictMini.pValue)}. The requirement reviewer, the same small model, did not catch it; only the human golden set did.</p>
+          <p className="text-stone-500">“Both models together” reuses the same 28 applications twice, so it is shown for completeness, not as 56 independent cases.</p>
         </div>
       </div>
     </section>
@@ -118,7 +122,7 @@ export default async function Results() {
           </tr>)}</tbody>
         </table>
       </div>
-      <p className="mt-3 text-sm text-stone-500">● correct decision and every expected citation · ○ wrong. Cases not shown were answered correctly by every approach.</p>
+      <p className="mt-3 text-sm text-stone-500">Lenient scoring. ● correct decision and every expected citation · ○ wrong. Cases not shown were answered correctly by every approach.</p>
     </section>
 
     <section className="grid gap-4 md:grid-cols-3">

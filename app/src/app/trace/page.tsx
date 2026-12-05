@@ -23,10 +23,11 @@ export default async function TracePage() {
     };
   });
   const total = rows.filter((r) => r.status !== "non-operative").length;
+  const covered = rows.filter((r) => r.status === "covered").length;
   return <div>
     <p className="eyebrow">Every line of code answers to a line of law</p>
     <h1 className="h1 mt-2">Law → Requirement → Tests → Code</h1>
-    <p className="lede mt-3 max-w-3xl">{views.length} of {total} operative clauses are implemented. Pick a clause: the exact words it was read from, the logic the agents extracted, the tests a separate agent wrote without seeing code, and the code that passes them.</p>
+    <p className="lede mt-3 max-w-3xl">{covered} of {total} operative clauses are implemented. Pick a clause: the exact words it was read from, the logic the agents extracted, the tests a separate agent wrote without seeing code, and the code that passes them.</p>
     <LawToCode clauses={views} />
   </div>;
 }

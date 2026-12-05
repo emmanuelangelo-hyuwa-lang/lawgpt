@@ -63,16 +63,28 @@ const golden: GoldenCase[] = readJson("golden/cases.json");
 const results: Record<string, boolean[]> = {};
 const approaches = [];
 
+const strictResults: Record<string, boolean[]> = {};
+// Strict: right decision, every expected citation raised, AND no unrelated citation raised.
+const related = (got: string, exp: string[]) => exp.some((e) => { const g = norm(got), x = norm(e); return g === x || g.startsWith(x + "/") || x.startsWith(g + "/"); });
+
 for (const a of A) {
-  if (!existsSync(a.source)) { console.warn(`skip ${a.id}: ${a.source} missing`); continue; }
+  // Historical run folders are gitignored; a fresh checkout uses the committed snapshot instead.
+  const snapshot = `data/approaches/${a.id}`;
+  if (a.kind === "factory" && !existsSync(a.source) && existsSync(snapshot)) a.source = snapshot;
+  if (!existsSync(a.source)) throw new Error(`${a.id}: input ${a.source} is missing`);
   const run = await runner(a);
-  results[a.id] = golden.map((g) => {
+  results[a.id] = []; strictResults[a.id] = [];
+  for (const g of golden) {
+    let lenient = false, strict = false;
     try {
       const o = run(g.input);
-      return o.decision === g.expected.decision && g.expected.citations.every((c) => raised(c, o.citations));
-    } catch { return false; }
-  });
+      lenient = o.decision === g.expected.decision && g.expected.citations.every((c) => raised(c, o.citations));
+      strict = lenient && o.citations.every((c) => related(c, g.expected.citations));
+    } catch { /* a crash counts as wrong */ }
+    results[a.id].push(lenient); strictResults[a.id].push(strict);
+  }
   const passed = results[a.id].filter(Boolean).length;
+  const strictPassed = strictResults[a.id].filter(Boolean).length;
   let process: Record<string, number> = { requirements: 0, tests: 0, testsPassing: 0, tracedClausePct: 0, ambiguitiesFlagged: 0, requirementCorrections: 0, catches: 0 };
   if (a.kind === "factory") {
     const s = readJson(`${a.source}/summary.json`);
@@ -83,17 +95,19 @@ for (const a of A) {
       requirementCorrections: c.filter((x) => x.type === "uncovered_clause").length, catches: c.length,
     };
     // Snapshot the evaluated code so the comparison is reproducible from the repo.
-    const dst = `data/approaches/${a.id}`;
-    rmSync(dst, { recursive: true, force: true });
-    mkdirSync(dst, { recursive: true });
-    for (const f of ["summary.json", "catches.json", "requirements.json", "tests.json", "rules"]) cpSync(`${a.source}/${f}`, `${dst}/${f}`, { recursive: true });
+    const dst = snapshot;
+    if (a.source !== dst) {
+      rmSync(dst, { recursive: true, force: true });
+      mkdirSync(dst, { recursive: true });
+      for (const f of ["summary.json", "catches.json", "requirements.json", "tests.json", "rules"]) cpSync(`${a.source}/${f}`, `${dst}/${f}`, { recursive: true });
+    }
   }
-  approaches.push({ ...a, source: a.kind === "factory" ? `data/approaches/${a.id}` : a.source, passed, total: golden.length, accuracy: passed / golden.length, ci95: wilson(passed, golden.length), process });
+  approaches.push({ ...a, source: a.kind === "factory" ? `data/approaches/${a.id}` : a.source, passed, total: golden.length, accuracy: passed / golden.length, ci95: wilson(passed, golden.length), strictPassed, strictCi95: wilson(strictPassed, golden.length), process });
 }
 
 // Paired comparisons: every factory variant vs the single agent on the same model, plus pooled across models.
-const pair = (x: string, y: string, label: string) => {
-  const X = results[x], Y = results[y];
+const pair = (x: string, y: string, label: string, R: Record<string, boolean[]> = results) => {
+  const X = R[x], Y = R[y];
   let b = 0, c = 0;
   X.forEach((v, i) => { if (v && !Y[i]) b++; if (!v && Y[i]) c++; });
   return { label, a: x, b: y, factoryOnlyRight: b, singleOnlyRight: c, n: X.length, diff: (X.filter(Boolean).length - Y.filter(Boolean).length) / X.length, pValue: mcnemar(b, c) };
@@ -105,25 +119,27 @@ const comparisons = [
   pair("factory-v2-mini", "single-mini", "Factory v2 vs single agent (gpt-5.4-mini)"),
   pair("factory-v1-mini", "single-mini", "Factory v1 vs single agent (gpt-5.4-mini)"),
   pair("factory-v1-sol", "factory-nohuman-sol", "One human answer (R-30) vs none"),
+  pair("factory-v2-sol", "single-sol", "Strict scoring: factory v2 vs single agent (gpt-6.1-sol)", strictResults),
+  pair("factory-v2-mini", "single-mini", "Strict scoring: factory v2 vs single agent (gpt-5.4-mini)", strictResults),
 ];
-{ // pooled: v2 vs single across both models (56 paired cases)
+{ // pooled: the same 28 applications under two models. 56 pairs, but NOT 56 independent applications.
   const X = [...results["factory-v2-sol"], ...results["factory-v2-mini"]], Y = [...results["single-sol"], ...results["single-mini"]];
   let b = 0, c = 0; X.forEach((v, i) => { if (v && !Y[i]) b++; if (!v && Y[i]) c++; });
-  comparisons.push({ label: "Pooled: factory v2 vs single agent, both models", a: "factory-v2", b: "single", factoryOnlyRight: b, singleOnlyRight: c, n: X.length, diff: (X.filter(Boolean).length - Y.filter(Boolean).length) / X.length, pValue: mcnemar(b, c) });
+  comparisons.push({ label: "Both models together (same 28 applications twice, not independent)", a: "factory-v2", b: "single", factoryOnlyRight: b, singleOnlyRight: c, n: X.length, diff: (X.filter(Boolean).length - Y.filter(Boolean).length) / X.length, pValue: mcnemar(b, c) });
 }
 
 const out = {
   goldenTotal: golden.length,
-  method: "Exact two-sided McNemar test on paired golden cases (same case, two approaches). 95% intervals are Wilson intervals.",
+  method: "Exact two-sided McNemar test on paired golden cases (same case, two approaches). 95% intervals are Wilson intervals. Lenient scoring: right decision and every expected citation raised. Strict scoring also fails a case if any unrelated citation is raised.",
   minDiscordantForSignificance: minDiscordant(),
   approaches,
   comparisons,
-  perCase: golden.map((g, i) => ({ caseId: g.id, note: g.note, expected: g.expected, results: Object.fromEntries(Object.keys(results).map((k) => [k, results[k][i]])) })),
+  perCase: golden.map((g, i) => ({ caseId: g.id, note: g.note, expected: g.expected, results: Object.fromEntries(Object.keys(results).map((k) => [k, results[k][i]])), strict: Object.fromEntries(Object.keys(strictResults).map((k) => [k, strictResults[k][i]])) })),
 };
 for (const dst of ["data/latest", "app/src/data/latest"]) writeFileSync(`${dst}/comparison.json`, JSON.stringify(out, null, 2) + "\n");
 
-console.log(`\n${"approach".padEnd(34)} model          golden   95% CI`);
-for (const a of approaches) console.log(`${a.label.padEnd(34)} ${a.model.padEnd(14)} ${String(a.passed).padStart(2)}/${a.total}   ${(a.ci95[0] * 100).toFixed(0)}–${(a.ci95[1] * 100).toFixed(0)}%`);
+console.log(`\n${"approach".padEnd(34)} model          golden  strict   95% CI`);
+for (const a of approaches) console.log(`${a.label.padEnd(34)} ${a.model.padEnd(14)} ${String(a.passed).padStart(2)}/${a.total}   ${String(a.strictPassed).padStart(2)}/${a.total}   ${(a.ci95[0] * 100).toFixed(0)}–${(a.ci95[1] * 100).toFixed(0)}%`);
 console.log("");
 for (const c of comparisons) console.log(`${c.label.padEnd(62)} only-factory ${c.factoryOnlyRight}  only-single ${c.singleOnlyRight}  p = ${c.pValue.toFixed(3)}`);
 console.log(`\nA difference needs at least ${out.minDiscordantForSignificance} one-sided discordant cases to reach p < 0.05.`);

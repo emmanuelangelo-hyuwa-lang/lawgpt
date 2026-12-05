@@ -17,13 +17,13 @@ type Failure = { caseId: string; expected: string; got: string; note: string };
 export type Scoreboard = { goldenTotal: number; baseline: { passed: number; failures: Failure[] }; factory: { passed: number; failures: Failure[] } };
 export type CodeFile = { file: string; content: string };
 export type Approach = {
-  id: string; label: string; model: string; kind: "single" | "factory"; note: string; passed: number; total: number; accuracy: number; ci95: [number, number];
+  id: string; label: string; model: string; kind: "single" | "factory"; note: string; passed: number; total: number; accuracy: number; ci95: [number, number]; strictPassed: number; strictCi95: [number, number];
   process: { requirements: number; tests: number; testsPassing: number; tracedClausePct: number; ambiguitiesFlagged: number; requirementCorrections: number; catches: number };
 };
 export type Comparison = { label: string; a: string; b: string; factoryOnlyRight: number; singleOnlyRight: number; n: number; diff: number; pValue: number };
 export type ComparisonData = {
   goldenTotal: number; method: string; minDiscordantForSignificance: number; approaches: Approach[]; comparisons: Comparison[];
-  perCase: { caseId: string; note: string; expected: { decision: string; citations: string[] }; results: Record<string, boolean> }[];
+  perCase: { caseId: string; note: string; expected: { decision: string; citations: string[] }; results: Record<string, boolean>; strict: Record<string, boolean> }[];
 };
 
 async function latest<T>(file: string): Promise<T> {
