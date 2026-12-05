@@ -69,6 +69,6 @@ export function review(app: Application) {
   const decision = issues.length === 0 ? "approved" : "corrections_needed";
   const head = decision === "approved" ? "Decision: Approved" : `Decision: Corrections needed (${issues.length} issue${issues.length > 1 ? "s" : ""})`;
   const body = issues.map((r, i) => `${i + 1}. ${r.reason} (${r.citation})`).join("\n");
-  const letter = [head, body, `Checked against Alhambra Municipal Code §23.22.170 Home Occupations, version v1. ${RULES.length} requirements, all verified by 167 tests.`].filter(Boolean).join("\n");
+  const letter = [head, body, `Checked against Alhambra Municipal Code §23.22.170 Home Occupations, version v1. ${RULES.length} requirements, all verified by 168 tests.`].filter(Boolean).join("\n");
   return { decision, results, issues, letter };
 }

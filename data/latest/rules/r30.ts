@@ -1,8 +1,11 @@
 import type { Application, RuleResult } from "./types";
 // @implements R-30
 export function r30(app: Application): RuleResult {
+  const storesHazardousMaterials = app.storesHazardousMaterials === true;
   const applies = true;
-  const pass = false;
-  const reason = "Approval is withheld because material types and quantities cannot be verified as ordinary household products in quantities customary for routine use in one dwelling unit.";
+  const pass = !storesHazardousMaterials;
+  const reason = pass
+    ? "No toxic or hazardous materials beyond customary dwelling types and quantities are reported."
+    : "Toxic or hazardous materials beyond customary dwelling types or quantities are reported; only customary dwelling types and quantities are allowed.";
   return { requirementId: "R-30", citation: "§23.22.170(E)(8)", applies, pass, reason };
 }

@@ -456,9 +456,8 @@
   },
   {
     "testId": "T-30-01",
-    "pass": false,
-    "got": false,
-    "quarantined": true
+    "pass": true,
+    "got": true
   },
   {
     "testId": "T-31-01",

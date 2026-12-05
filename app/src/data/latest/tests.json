@@ -933,7 +933,7 @@
     "kind": "positive",
     "input": {},
     "expectedPass": true,
-    "rationale": "The supplied logic is true; no available fields distinguish whether materials meet the requirement for “types and quantities customarily found in connection with a dwelling unit.”"
+    "rationale": "The supplied logic is true, and no available field can establish storage or use beyond the “types and quantities customarily found in connection with a dwelling unit.”"
   },
   {
     "id": "T-31-01",

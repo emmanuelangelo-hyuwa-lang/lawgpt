@@ -1,7 +1,7 @@
 [
   {
     "id": "K-001",
-    "at": "2026-12-05T08:21:10.602Z",
+    "at": "2026-12-05T08:22:14.912Z",
     "station": "3-ambiguity",
     "type": "ambiguity_flagged",
     "requirementId": "R-11",
@@ -13,7 +13,7 @@
   },
   {
     "id": "K-002",
-    "at": "2026-12-05T08:21:10.602Z",
+    "at": "2026-12-05T08:22:14.912Z",
     "station": "3-ambiguity",
     "type": "ambiguity_flagged",
     "requirementId": "R-12",
@@ -25,7 +25,7 @@
   },
   {
     "id": "K-003",
-    "at": "2026-12-05T08:21:10.603Z",
+    "at": "2026-12-05T08:22:14.912Z",
     "station": "3-ambiguity",
     "type": "ambiguity_flagged",
     "requirementId": "R-15",
@@ -37,7 +37,7 @@
   },
   {
     "id": "K-004",
-    "at": "2026-12-05T08:21:10.603Z",
+    "at": "2026-12-05T08:22:14.913Z",
     "station": "3-ambiguity",
     "type": "ambiguity_flagged",
     "requirementId": "R-16",
@@ -49,7 +49,7 @@
   },
   {
     "id": "K-005",
-    "at": "2026-12-05T08:21:10.603Z",
+    "at": "2026-12-05T08:22:14.913Z",
     "station": "3-ambiguity",
     "type": "ambiguity_flagged",
     "requirementId": "R-29",
@@ -61,7 +61,7 @@
   },
   {
     "id": "K-006",
-    "at": "2026-12-05T08:21:10.604Z",
+    "at": "2026-12-05T08:22:14.913Z",
     "station": "3-ambiguity",
     "type": "ambiguity_flagged",
     "requirementId": "R-30",
@@ -73,7 +73,7 @@
   },
   {
     "id": "K-007",
-    "at": "2026-12-05T08:21:10.604Z",
+    "at": "2026-12-05T08:22:14.913Z",
     "station": "3-ambiguity",
     "type": "ambiguity_flagged",
     "requirementId": "R-31",
@@ -85,7 +85,7 @@
   },
   {
     "id": "K-008",
-    "at": "2026-12-05T08:21:10.604Z",
+    "at": "2026-12-05T08:22:14.914Z",
     "station": "3-ambiguity",
     "type": "ambiguity_flagged",
     "requirementId": "R-32",
@@ -97,7 +97,7 @@
   },
   {
     "id": "K-009",
-    "at": "2026-12-05T08:21:10.605Z",
+    "at": "2026-12-05T08:22:14.914Z",
     "station": "3-ambiguity",
     "type": "ambiguity_flagged",
     "requirementId": "R-34",
@@ -109,7 +109,7 @@
   },
   {
     "id": "K-010",
-    "at": "2026-12-05T08:21:10.605Z",
+    "at": "2026-12-05T08:22:14.915Z",
     "station": "3-ambiguity",
     "type": "ambiguity_flagged",
     "requirementId": "R-35",
@@ -121,7 +121,7 @@
   },
   {
     "id": "K-011",
-    "at": "2026-12-05T08:21:10.605Z",
+    "at": "2026-12-05T08:22:14.915Z",
     "station": "3-ambiguity",
     "type": "ambiguity_flagged",
     "requirementId": "R-36",
@@ -133,7 +133,7 @@
   },
   {
     "id": "K-012",
-    "at": "2026-12-05T08:21:10.606Z",
+    "at": "2026-12-05T08:22:14.915Z",
     "station": "3-ambiguity",
     "type": "ambiguity_flagged",
     "requirementId": "R-37",
@@ -145,7 +145,7 @@
   },
   {
     "id": "K-013",
-    "at": "2026-12-05T08:21:10.606Z",
+    "at": "2026-12-05T08:22:14.915Z",
     "station": "3-ambiguity",
     "type": "ambiguity_flagged",
     "requirementId": "R-38",
@@ -157,7 +157,7 @@
   },
   {
     "id": "K-014",
-    "at": "2026-12-05T08:21:10.606Z",
+    "at": "2026-12-05T08:22:14.916Z",
     "station": "3-ambiguity",
     "type": "ambiguity_flagged",
     "requirementId": "R-47",
@@ -169,7 +169,7 @@
   },
   {
     "id": "K-015",
-    "at": "2026-12-05T08:21:10.607Z",
+    "at": "2026-12-05T08:22:14.916Z",
     "station": "3-ambiguity",
     "type": "ambiguity_flagged",
     "requirementId": "R-54",
@@ -181,7 +181,7 @@
   },
   {
     "id": "K-016",
-    "at": "2026-12-05T08:21:10.607Z",
+    "at": "2026-12-05T08:22:14.917Z",
     "station": "3-ambiguity",
     "type": "ambiguity_flagged",
     "requirementId": "R-55",
@@ -193,25 +193,13 @@
   },
   {
     "id": "K-017",
-    "at": "2026-12-05T08:21:10.607Z",
+    "at": "2026-12-05T08:22:14.917Z",
     "station": "3-ambiguity",
     "type": "ambiguity_flagged",
     "requirementId": "R-57",
     "clauseId": "C-23.22.170.G.2.b",
     "summary": "The law does not define a term in §23.22.170(G)(2)(b); the agent flagged it instead of guessing.",
     "evidence": "Which activities are associated with the prohibited use's primary function rather than ancillary administration?",
-    "before": null,
-    "after": null
-  },
-  {
-    "id": "K-018",
-    "at": "2026-12-05T08:21:10.934Z",
-    "station": "6-run-and-repair",
-    "type": "test_disputed",
-    "requirementId": "R-30",
-    "clauseId": "C-23.22.170.E.8",
-    "summary": "The test T-30-01 for §23.22.170(E)(8) expected the wrong answer; the code agent disputed it and an independent check agreed.",
-    "evidence": "Test: {\"input\":{},\"expectedPass\":true,\"rationale\":\"The supplied logic is true; no available fields distinguish whether materials meet the requirement for “types and quantities customarily found in connection with a dwelling unit.”\"}\nCode agent: The requirement explicitly directs withholding approval when either material type or quantity cannot be verified as customary. An empty input verifies neither, so withholding approval is correct. The test's reliance on `logic: true` contradicts that explicit ambiguity resolution.\nAdjudicator: The empty input does not verify that material types and quantities are “customarily found in connection with a dwelling unit,” so the ambiguity resolution requires withholding approval.",
     "before": null,
     "after": null
   }

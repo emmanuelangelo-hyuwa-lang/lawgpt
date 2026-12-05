@@ -747,8 +747,8 @@
     "ambiguity": {
       "flagged": true,
       "question": "Which types and quantities of toxic or hazardous materials are customary for a dwelling unit?",
-      "resolution": "Allow only ordinary household products in quantities customary for routine use in one dwelling unit, and withhold approval when either the material type or quantity cannot be verified as customary.",
-      "resolvedBy": "default-assumption"
+      "resolution": "Only an application that reports storing or using toxic or hazardous materials beyond what a dwelling customarily has (storesHazardousMaterials is true) violates this. If storesHazardousMaterials is false the requirement is met; staff do not need separate verification.",
+      "resolvedBy": "human"
     }
   },
   {
