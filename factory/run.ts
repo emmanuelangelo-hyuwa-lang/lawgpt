@@ -12,6 +12,9 @@ import { extractStation } from "./stations/02-extract.js";
 import { ambiguityStation } from "./stations/03-ambiguity.js";
 import { testsStation } from "./stations/04-tests.js";
 import { codegenStation } from "./stations/05-codegen.js";
+import { runAndRepairStation } from "./stations/06-run-and-repair.js";
+import { traceStation } from "./stations/07-trace.js";
+import { publishStation } from "./stations/08-publish.js";
 
 // All 8 stations in order. Later prompts fill in the implementations; unimplemented ones stay "pending".
 const ALL: { id: string; name: string }[] = [
@@ -24,7 +27,7 @@ const ALL: { id: string; name: string }[] = [
   { id: "7-trace", name: "Trace Auditor" },
   { id: "8-publish", name: "Publish" },
 ];
-const IMPLEMENTED: Station[] = [parseStation, extractStation, ambiguityStation, testsStation, codegenStation];
+const IMPLEMENTED: Station[] = [parseStation, extractStation, ambiguityStation, testsStation, codegenStation, runAndRepairStation, traceStation, publishStation];
 
 function arg(name: string): string | undefined {
   const i = process.argv.indexOf(`--${name}`);
@@ -104,6 +107,7 @@ async function main() {
       process.exitCode = 1;
       return;
     }
+    await impl.post?.(ctx);
   }
   console.log(`output: ${runDir}`);
 }

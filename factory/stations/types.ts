@@ -16,4 +16,6 @@ export interface Station {
   id: string;
   name: string;
   run(ctx: Ctx): Promise<StationResult>;
+  /** Called by the orchestrator after the station passed and summary.json was written. */
+  post?(ctx: Ctx): void | Promise<void>;
 }

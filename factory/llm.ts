@@ -5,7 +5,7 @@ import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import type { ZodType } from "zod";
-import { logCatch } from "./catches.js";
+import { logCatch, type CatchInput } from "./catches.js";
 
 const CACHE_DIR = ".cache";
 
@@ -47,7 +47,16 @@ function cachePath(model: string, system: string, user: string): string {
 export async function callJSON<T>(schema: ZodType<T>, system: string, user: string, opts: CallOpts = {}): Promise<T> {
   const model = modelName();
   const file = cachePath(model, system, user);
-  if (existsSync(file)) return schema.parse(JSON.parse(readFileSync(file, "utf8")));
+  if (existsSync(file)) {
+    const raw = JSON.parse(readFileSync(file, "utf8"));
+    if (raw && raw.__v === 2) {
+      // Replay the retries that really happened when this response was first produced, so reruns keep the honest catch log.
+      for (const c of raw.retries as CatchInput[]) logCatch(c);
+      return schema.parse(raw.value);
+    }
+    return schema.parse(raw);
+  }
+  const retriesLog: CatchInput[] = [];
 
   const retries = opts.retries ?? 2;
   const sys = `${system}\n\nRespond with a single JSON object and nothing else.`;
@@ -67,19 +76,21 @@ export async function callJSON<T>(schema: ZodType<T>, system: string, user: stri
     try {
       const value = schema.parse(JSON.parse(text));
       mkdirSync(CACHE_DIR, { recursive: true });
-      writeFileSync(file, JSON.stringify(value));
+      writeFileSync(file, JSON.stringify({ __v: 2, value, retries: retriesLog }));
       return value;
     } catch (e) {
       lastErr = e instanceof Error ? e.message : String(e);
       if (attempt < retries) {
-        logCatch({
+        const entry: CatchInput = {
           station: opts.station ?? "llm",
           type: "schema_retry",
           requirementId: opts.requirementId ?? null,
           clauseId: opts.clauseId ?? null,
           summary: `Model returned invalid JSON output (attempt ${attempt + 1}), asked again.`,
           evidence: `${lastErr.slice(0, 600)}\n--- raw output ---\n${text.slice(0, 600)}`,
-        });
+        };
+        retriesLog.push(entry);
+        logCatch(entry);
         prompt = `${user}\n\nYour previous reply was invalid: ${lastErr.slice(0, 600)}\nReturn corrected JSON only.`;
       }
     }

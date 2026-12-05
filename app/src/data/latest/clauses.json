@@ -1,0 +1,303 @@
+[
+  {
+    "id": "C-23.22.170",
+    "citation": "§23.22.170",
+    "text": "HOME OCCUPATIONS. Home occupations shall be located, developed, and operated in compliance with the following.",
+    "parent": null,
+    "operative": false
+  },
+  {
+    "id": "C-23.22.170.A",
+    "citation": "§23.22.170(A)",
+    "text": "Purpose. The provisions of this section are intended to allow the conduct of home enterprises which are incidental to and compatible with surrounding residential uses.",
+    "parent": "C-23.22.170",
+    "operative": false
+  },
+  {
+    "id": "C-23.22.170.B",
+    "citation": "§23.22.170(B)",
+    "text": "Applicability. This section applies to home occupations in any residential unit in the city regardless of the zoning designation.",
+    "parent": "C-23.22.170",
+    "operative": true
+  },
+  {
+    "id": "C-23.22.170.C",
+    "citation": "§23.22.170(C)",
+    "text": "Exemptions. The following uses are exempt from the provisions of this section:",
+    "parent": "C-23.22.170",
+    "operative": false
+  },
+  {
+    "id": "C-23.22.170.C.1",
+    "citation": "§23.22.170(C)(1)",
+    "text": "Family day care. Family day care operations shall be operated in compliance with § 23.22.140.",
+    "parent": "C-23.22.170.C",
+    "operative": true
+  },
+  {
+    "id": "C-23.22.170.C.2",
+    "citation": "§23.22.170(C)(2)",
+    "text": "Short-term rentals. Short-term rental operations shall be operated in compliance with Chapter 5.92.",
+    "parent": "C-23.22.170.C",
+    "operative": true
+  },
+  {
+    "id": "C-23.22.170.C.3",
+    "citation": "§23.22.170(C)(3)",
+    "text": "Microenterprise home kitchen operations. A microenterprise home kitchen operation, as defined in Cal. Health and Safety Code § 114367.4, is a permitted use of residential property in any residential dwelling, which shall not require a permit to operate from the city, but shall be subject to the following standards:",
+    "parent": "C-23.22.170.C",
+    "operative": false
+  },
+  {
+    "id": "C-23.22.170.C.3.a",
+    "citation": "§23.22.170(C)(3)(a)",
+    "text": "Permit from the Los Angeles County Department of Public Health. A microenterprise home kitchen operation shall not be open for business unless it has obtained a permit issued from the Los Angeles County Department of Public Health.",
+    "parent": "C-23.22.170.C.3",
+    "operative": true
+  },
+  {
+    "id": "C-23.22.170.C.3.b",
+    "citation": "§23.22.170(C)(3)(b)",
+    "text": "Signage. A microenterprise home kitchen operation shall abstain from posting signage or other outdoor displays advertising the microenterprise home kitchen operation.",
+    "parent": "C-23.22.170.C.3",
+    "operative": true
+  },
+  {
+    "id": "C-23.22.170.C.3.c",
+    "citation": "§23.22.170(C)(3)(c)",
+    "text": "Noise. A microenterprise home kitchen operation shall be in compliance with Chapter 18.02.",
+    "parent": "C-23.22.170.C.3",
+    "operative": true
+  },
+  {
+    "id": "C-23.22.170.D",
+    "citation": "§23.22.170(D)",
+    "text": "Business license required. Where applicable, a separate City of Alhambra business license is required for each home occupation.",
+    "parent": "C-23.22.170",
+    "operative": true
+  },
+  {
+    "id": "C-23.22.170.E",
+    "citation": "§23.22.170(E)",
+    "text": "Operational standards. Home occupations shall comply with the following operating standards:",
+    "parent": "C-23.22.170",
+    "operative": false
+  },
+  {
+    "id": "C-23.22.170.E.1",
+    "citation": "§23.22.170(E)(1)",
+    "text": "Residential appearance. The residential appearance of the unit within which the home occupation is conducted shall be maintained, and no exterior indication of a home occupation is permitted.",
+    "parent": "C-23.22.170.E",
+    "operative": true
+  },
+  {
+    "id": "C-23.22.170.E.2",
+    "citation": "§23.22.170(E)(2)",
+    "text": "Location. All home occupation activities shall be conducted entirely within the residential unit except the assembly of small craft items or limited storage of materials may occur within a garage or accessory building. Storage shall not interfere with nor reduce the number of available parking spaces.",
+    "parent": "C-23.22.170.E",
+    "operative": true
+  },
+  {
+    "id": "C-23.22.170.E.3",
+    "citation": "§23.22.170(E)(3)",
+    "text": "Floor area limitation. The home occupation shall be confined completely to one room located within the dwelling which space shall not occupy an area equivalent to more than 25% of the gross area of one floor thereof, or 100 square feet, whichever is less.",
+    "parent": "C-23.22.170.E",
+    "operative": true
+  },
+  {
+    "id": "C-23.22.170.E.4",
+    "citation": "§23.22.170(E)(4)",
+    "text": "Storage. There shall be no exterior storage of materials, supplies, and/or equipment for the home occupation.",
+    "parent": "C-23.22.170.E",
+    "operative": true
+  },
+  {
+    "id": "C-23.22.170.E.5",
+    "citation": "§23.22.170(E)(5)",
+    "text": "Employees. No employees or independent contractors other than residents of the dwelling unit shall be permitted to work at the location of a home occupation except as otherwise allowed for cottage food operations.",
+    "parent": "C-23.22.170.E",
+    "operative": true
+  },
+  {
+    "id": "C-23.22.170.E.6",
+    "citation": "§23.22.170(E)(6)",
+    "text": "Client visits.",
+    "parent": "C-23.22.170.E",
+    "operative": false
+  },
+  {
+    "id": "C-23.22.170.E.6.a",
+    "citation": "§23.22.170(E)(6)(a)",
+    "text": "Clients or customers shall not visit the home occupation between the hours of 10:00 p.m. and 7:00 a.m.",
+    "parent": "C-23.22.170.E.6",
+    "operative": true
+  },
+  {
+    "id": "C-23.22.170.E.6.b",
+    "citation": "§23.22.170(E)(6)(b)",
+    "text": "There shall be no more than three clients or customers on the premises at any one time.",
+    "parent": "C-23.22.170.E.6",
+    "operative": true
+  },
+  {
+    "id": "C-23.22.170.E.7",
+    "citation": "§23.22.170(E)(7)",
+    "text": "Direct sales prohibition. Home occupations involving the display or sale of products or merchandise are not permitted from the site except by mail, telephone, internet, or other mode of electronic communication or except as otherwise allowed for cottage food operations.",
+    "parent": "C-23.22.170.E",
+    "operative": true
+  },
+  {
+    "id": "C-23.22.170.E.8",
+    "citation": "§23.22.170(E)(8)",
+    "text": "Hazardous materials. Activities conducted and equipment or materials used shall not change the fire safety or occupancy classifications of the premises, nor use utilities different from those normally provided for residential use. There shall be no storage or use of toxic or hazardous materials other than the types and quantities customarily found in connection with a dwelling unit.",
+    "parent": "C-23.22.170.E",
+    "operative": true
+  },
+  {
+    "id": "C-23.22.170.E.9",
+    "citation": "§23.22.170(E)(9)",
+    "text": "Nuisances. A home occupation shall be conducted such that no offensive or objectionable noise, dust, vibration, smell, smoke, heat, humidity, glare, refuse, radiation, electrical disturbance, interference with the transmission of communications, interference with radio or television reception, or other hazard or nuisance is perceptible at or beyond any lot line of the unit or structure within which the home occupation is conducted, or outside the dwelling unit if conducted in other than a detached single-unit dwelling.",
+    "parent": "C-23.22.170.E",
+    "operative": true
+  },
+  {
+    "id": "C-23.22.170.E.10",
+    "citation": "§23.22.170(E)(10)",
+    "text": "Vehicles. No vehicle larger than a three-fourths-ton truck may be used in connection with a home occupation.",
+    "parent": "C-23.22.170.E",
+    "operative": true
+  },
+  {
+    "id": "C-23.22.170.E.11",
+    "citation": "§23.22.170(E)(11)",
+    "text": "Traffic and parking generation. Home occupations shall not generate a volume of pedestrian, automobile, or truck traffic that is inconsistent with the normal level of traffic in the vicinity or on the street on which the dwelling is located or which creates the need for additional parking spaces, or involve deliveries to or from the premises in excess of that which is customary for a dwelling unit.",
+    "parent": "C-23.22.170.E",
+    "operative": true
+  },
+  {
+    "id": "C-23.22.170.E.12",
+    "citation": "§23.22.170(E)(12)",
+    "text": "Equipment. There shall be no use of material or mechanical equipment not recognized as being part of the normal household or hobby use except as otherwise allowed for cottage food operations.",
+    "parent": "C-23.22.170.E",
+    "operative": true
+  },
+  {
+    "id": "C-23.22.170.E.13",
+    "citation": "§23.22.170(E)(13)",
+    "text": "Signs. No signs shall be permitted for a home occupation.",
+    "parent": "C-23.22.170.E",
+    "operative": true
+  },
+  {
+    "id": "C-23.22.170.F",
+    "citation": "§23.22.170(F)",
+    "text": "Cottage food operations. A cottage food operation is allowed as a home occupation and an accessory use to any legally established residential unit subject to the following standards:",
+    "parent": "C-23.22.170",
+    "operative": false
+  },
+  {
+    "id": "C-23.22.170.F.1",
+    "citation": "§23.22.170(F)(1)",
+    "text": "Registration. Cottage food operations shall be registered as \"Class A\" or \"Class B\" cottage food operations and shall meet the respective health and safety standards set forth in Cal. Health and Safety Code §§ 114365 et seq.",
+    "parent": "C-23.22.170.F",
+    "operative": true
+  },
+  {
+    "id": "C-23.22.170.F.2",
+    "citation": "§23.22.170(F)(2)",
+    "text": "Sales. Sales directly from a cottage food operation are limited to the sale of cottage food products. A cottage food operation shall not have more than $50,000 in gross annual sales in each calendar year.",
+    "parent": "C-23.22.170.F",
+    "operative": true
+  },
+  {
+    "id": "C-23.22.170.F.3",
+    "citation": "§23.22.170(F)(3)",
+    "text": "Operator and employee allowed. Only the cottage food operator and members of his or her household living in the unit, as well as one full-time equivalent cottage food employee, may participate in a cottage food operation.",
+    "parent": "C-23.22.170.F",
+    "operative": true
+  },
+  {
+    "id": "C-23.22.170.F.4",
+    "citation": "§23.22.170(F)(4)",
+    "text": "Equipment. Cottage food operations may employ kitchen equipment as needed to produce products for which the operation has received registration, provided that equipment would not change the residential character of the unit, result in safety hazards, or create smoke or steam noticeable at the lot line of an adjoining residential property. Venting of kitchen equipment shall not be directed toward neighboring residential uses.",
+    "parent": "C-23.22.170.F",
+    "operative": true
+  },
+  {
+    "id": "C-23.22.170.G",
+    "citation": "§23.22.170(G)",
+    "text": "Prohibited home occupations.",
+    "parent": "C-23.22.170",
+    "operative": false
+  },
+  {
+    "id": "C-23.22.170.G.1",
+    "citation": "§23.22.170(G)(1)",
+    "text": "The following specific uses, either by operation or nature, are not incidental to or compatible with residential activities and shall therefore not be permitted as home occupations:",
+    "parent": "C-23.22.170.G",
+    "operative": false
+  },
+  {
+    "id": "C-23.22.170.G.1.a",
+    "citation": "§23.22.170(G)(1)(a)",
+    "text": "Automobile/vehicle sales and services;",
+    "parent": "C-23.22.170.G.1",
+    "operative": true
+  },
+  {
+    "id": "C-23.22.170.G.1.b",
+    "citation": "§23.22.170(G)(1)(b)",
+    "text": "Eating and drinking establishments (except for microenterprise home kitchen operations);",
+    "parent": "C-23.22.170.G.1",
+    "operative": true
+  },
+  {
+    "id": "C-23.22.170.G.1.c",
+    "citation": "§23.22.170(G)(1)(c)",
+    "text": "Hotels and motels (except for short-term rentals;",
+    "parent": "C-23.22.170.G.1",
+    "operative": true
+  },
+  {
+    "id": "C-23.22.170.G.1.d",
+    "citation": "§23.22.170(G)(1)(d)",
+    "text": "Hospitals and clinics; and",
+    "parent": "C-23.22.170.G.1",
+    "operative": true
+  },
+  {
+    "id": "C-23.22.170.G.1.e",
+    "citation": "§23.22.170(G)(1)(e)",
+    "text": "Personal services, not including photographers; shoe and luggage repair; repair and fitting of clothes; and similar repair services.",
+    "parent": "C-23.22.170.G.1",
+    "operative": true
+  },
+  {
+    "id": "C-23.22.170.G.2",
+    "citation": "§23.22.170(G)(2)",
+    "text": "Administrative activities ancillary to any of the prohibited uses specified in division (G)(1) above, shall be permitted as home occupations, subject to conditions of approval, which include, but shall not be limited to, the following:",
+    "parent": "C-23.22.170.G",
+    "operative": false
+  },
+  {
+    "id": "C-23.22.170.G.2.a",
+    "citation": "§23.22.170(G)(2)(a)",
+    "text": "No client visits are permitted at the residence.",
+    "parent": "C-23.22.170.G.2",
+    "operative": true
+  },
+  {
+    "id": "C-23.22.170.G.2.b",
+    "citation": "§23.22.170(G)(2)(b)",
+    "text": "No services, operations, or activities associated with the primary function of the prohibited use, are permitted to occur at the residence.",
+    "parent": "C-23.22.170.G.2",
+    "operative": true
+  },
+  {
+    "id": "C-history",
+    "citation": "§history",
+    "text": "(Ord. 4823, passed 1-22-24; Ord. 4844, passed 4-28-25)",
+    "parent": null,
+    "operative": false
+  }
+]

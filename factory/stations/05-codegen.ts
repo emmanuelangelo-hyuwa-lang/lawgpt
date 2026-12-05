@@ -13,14 +13,14 @@ import { loadFields, loadPrompt, mapLimit, readJson, writeJson } from "../util.j
 import type { Ctx, Station, StationResult } from "./types.js";
 
 const TYPE_IMPORT = `import type { Application, RuleResult } from "./types";`;
-const fileOf = (r: Requirement) => `r${r.id.slice(2)}`;
+export const fileOf = (r: Requirement) => `r${r.id.slice(2)}`;
 
-function normalize(code: string, req: Requirement): string {
+export function normalize(code: string, req: Requirement): string {
   const body = code.split("\n").filter((l) => !/^\s*import\s/.test(l)).join("\n").trim();
   return `${TYPE_IMPORT}\n${body}\n`;
 }
 
-const Out = (req: Requirement) =>
+export const Out = (req: Requirement) =>
   z.object({ code: z.string() }).superRefine((o, ctx) => {
     const bad = (m: string) => ctx.addIssue({ code: "custom", message: m });
     if (!o.code.includes(`// @implements ${req.id}`)) bad(`missing "// @implements ${req.id}" comment`);
@@ -28,7 +28,7 @@ const Out = (req: Requirement) =>
     if (/\b(require|fetch|process|eval)\b/.test(o.code)) bad("forbidden global");
   });
 
-function compileErrors(dir: string, files: string[]): Map<string, string[]> {
+export function compileErrors(dir: string, files: string[]): Map<string, string[]> {
   const program = ts.createProgram(files.map((f) => join(dir, f)), {
     strict: true, noEmit: true, target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ESNext,
     moduleResolution: ts.ModuleResolutionKind.Bundler, skipLibCheck: true, types: [],

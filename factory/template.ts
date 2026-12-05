@@ -1,4 +1,6 @@
 // rules/index.ts is written from this template by the factory, never by the LLM.
+import { readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
 import type { Requirement } from "../contracts/types.js";
 
 export function generateIndex(opts: { reqs: Requirement[]; lawTitle: string; lawVersion: string; testsVerified?: number }): string {
@@ -34,3 +36,13 @@ export function review(app: Application) {
 export const TYPES_TS = `export type Application = Record<string, string | number | boolean>;
 export type RuleResult = { requirementId: string; citation: string; applies: boolean; pass: boolean; reason: string };
 `;
+
+/** Rebuild code.json (what the UI shows) from the rule files currently on disk. */
+export function writeCodeJson(runDir: string) {
+  const dir = join(runDir, "rules");
+  const files = readdirSync(dir).filter((f) => f.endsWith(".ts"));
+  const order = (f: string) => (f === "types.ts" ? 0 : f === "index.ts" ? 2 : 1);
+  files.sort((a, b) => order(a) - order(b) || a.localeCompare(b));
+  const out = files.map((f) => ({ file: `rules/${f}`, content: readFileSync(join(dir, f), "utf8") }));
+  writeFileSync(join(runDir, "code.json"), JSON.stringify(out, null, 2) + "\n");
+}

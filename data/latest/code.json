@@ -1,0 +1,238 @@
+[
+  {
+    "file": "rules/types.ts",
+    "content": "export type Application = Record<string, string | number | boolean>;\nexport type RuleResult = { requirementId: string; citation: string; applies: boolean; pass: boolean; reason: string };\n"
+  },
+  {
+    "file": "rules/r01.ts",
+    "content": "import type { Application, RuleResult } from \"./types\";\n// @implements R-01\nexport function r01(app: Application): RuleResult {\n  const applies = true;\n  const pass = true;\n  const reason = \"This section applies to home occupations in every residential unit, regardless of zoning.\";\n  return { requirementId: \"R-01\", citation: \"§23.22.170(B)\", applies, pass, reason };\n}\n"
+  },
+  {
+    "file": "rules/r02.ts",
+    "content": "import type { Application, RuleResult } from \"./types\";\n// @implements R-02\nexport function r02(app: Application): RuleResult {\n  const useCategory = String(app.useCategory ?? \"general\");\n  const applies = useCategory === \"family_day_care\";\n  const pass = true;\n  const reason = applies\n    ? \"Family day care operations are exempt from this section.\"\n    : \"The family day care exemption does not apply to this use.\";\n  return { requirementId: \"R-02\", citation: \"§23.22.170(C)\", applies, pass, reason };\n}\n"
+  },
+  {
+    "file": "rules/r03.ts",
+    "content": "import type { Application, RuleResult } from \"./types\";\n// @implements R-03\nexport function r03(app: Application): RuleResult {\n  const useCategory = String(app.useCategory ?? \"general\");\n  const applies = useCategory === \"short_term_rental\";\n  const pass = true;\n  const reason = applies\n    ? \"Short-term rentals are exempt from this section.\"\n    : \"The short-term rental exemption does not apply to this use.\";\n  return { requirementId: \"R-03\", citation: \"§23.22.170(C)\", applies, pass, reason };\n}\n"
+  },
+  {
+    "file": "rules/r04.ts",
+    "content": "import type { Application, RuleResult } from \"./types\";\n// @implements R-04\nexport function r04(app: Application): RuleResult {\n  const useCategory = String(app.useCategory ?? \"general\");\n  const applies = useCategory === \"microenterprise_home_kitchen\";\n  const pass = true;\n  const reason = applies\n    ? \"Your microenterprise home kitchen is exempt from general home occupation standards and city operating permit requirements, but must meet its specific standards.\"\n    : \"The microenterprise home kitchen exception does not apply to this use.\";\n  return { requirementId: \"R-04\", citation: \"§23.22.170(C)\", applies, pass, reason };\n}\n"
+  },
+  {
+    "file": "rules/r05.ts",
+    "content": "import type { Application, RuleResult } from \"./types\";\n// @implements R-05\nexport function r05(app: Application): RuleResult {\n  const applies = true;\n  const pass = true;\n  const reason = \"Family day care operations must comply with § 23.22.140.\";\n  return { requirementId: \"R-05\", citation: \"§23.22.170(C)(1)\", applies, pass, reason };\n}\n"
+  },
+  {
+    "file": "rules/r06.ts",
+    "content": "import type { Application, RuleResult } from \"./types\";\n// @implements R-06\nexport function r06(app: Application): RuleResult {\n  const applies = true;\n  const pass = true;\n  const reason = \"Short-term rental operations must comply with Chapter 5.92.\";\n  return { requirementId: \"R-06\", citation: \"§23.22.170(C)(2)\", applies, pass, reason };\n}\n"
+  },
+  {
+    "file": "rules/r07.ts",
+    "content": "import type { Application, RuleResult } from \"./types\";\n// @implements R-07\nexport function r07(app: Application): RuleResult {\n  const useCategory = String(app.useCategory ?? \"general\");\n  const hasCountyHealthPermit = app.hasCountyHealthPermit === true;\n  const applies = useCategory === \"microenterprise_home_kitchen\";\n  const pass = !applies || hasCountyHealthPermit;\n  const reason = !applies\n    ? \"This requirement applies only to microenterprise home kitchens.\"\n    : pass\n      ? \"The required county public health permit has been obtained.\"\n      : \"No Los Angeles County Department of Public Health permit has been obtained; one is required before opening for business.\";\n  return { requirementId: \"R-07\", citation: \"§23.22.170(C)(3)(a)\", applies, pass, reason };\n}\n"
+  },
+  {
+    "file": "rules/r08.ts",
+    "content": "import type { Application, RuleResult } from \"./types\";\n// @implements R-08\nexport function r08(app: Application): RuleResult {\n  const useCategory = String(app.useCategory ?? \"general\");\n  const exteriorSigns = app.exteriorSigns === true;\n  const applies = useCategory === \"microenterprise_home_kitchen\";\n  const pass = !applies || !exteriorSigns;\n  const reason = !applies\n    ? \"This signage restriction does not apply to your use category.\"\n    : pass\n      ? \"No exterior advertising signage is posted for the microenterprise home kitchen.\"\n      : \"Exterior advertising signage is posted. Microenterprise home kitchens must not post advertising signage or outdoor advertising displays.\";\n  return { requirementId: \"R-08\", citation: \"§23.22.170(C)(3)(b)\", applies, pass, reason };\n}\n"
+  },
+  {
+    "file": "rules/r09.ts",
+    "content": "import type { Application, RuleResult } from \"./types\";\n// @implements R-09\nexport function r09(app: Application): RuleResult {\n  const applies = true;\n  const pass = true;\n  const reason = \"Other outdoor advertising displays cannot be assessed from the available fields; no failure is recorded.\";\n  return { requirementId: \"R-09\", citation: \"§23.22.170(C)(3)(b)\", applies, pass, reason };\n}\n"
+  },
+  {
+    "file": "rules/r10.ts",
+    "content": "import type { Application, RuleResult } from \"./types\";\n// @implements R-10\nexport function r10(app: Application): RuleResult {\n  const applies = true;\n  const pass = true;\n  const reason = \"Microenterprise home kitchen operations must comply with Chapter 18.02.\";\n  return { requirementId: \"R-10\", citation: \"§23.22.170(C)(3)(c)\", applies, pass, reason };\n}\n"
+  },
+  {
+    "file": "rules/r11.ts",
+    "content": "import type { Application, RuleResult } from \"./types\";\n// @implements R-11\nexport function r11(app: Application): RuleResult {\n  const hasBusinessLicense = app.hasBusinessLicense === true;\n  const applies = true;\n  const pass = hasBusinessLicense;\n  const reason = pass\n    ? \"A separate City of Alhambra business license is provided for the home occupation.\"\n    : \"No separate City of Alhambra business license is provided. One is required for each home occupation unless staff verifies that no license is required.\";\n  return { requirementId: \"R-11\", citation: \"§23.22.170(D)\", applies, pass, reason };\n}\n"
+  },
+  {
+    "file": "rules/r12.ts",
+    "content": "import type { Application, RuleResult } from \"./types\";\n// @implements R-12\nexport function r12(app: Application): RuleResult {\n  const applies = true;\n  const pass = true;\n  const reason = \"No alteration reducing the unit's residential appearance is indicated by the available fields.\";\n  return { requirementId: \"R-12\", citation: \"§23.22.170(E)(1)\", applies, pass, reason };\n}\n"
+  },
+  {
+    "file": "rules/r13.ts",
+    "content": "import type { Application, RuleResult } from \"./types\";\n// @implements R-13\nexport function r13(app: Application): RuleResult {\n  const exteriorSigns = app.exteriorSigns === true;\n  const otherExteriorIndication = app.otherExteriorIndication === true;\n  const applies = true;\n  const pass = !exteriorSigns && !otherExteriorIndication;\n  const reason = pass\n    ? \"There is no exterior indication of the home occupation.\"\n    : `Exterior signs: ${exteriorSigns ? \"present\" : \"absent\"}; other exterior indication: ${otherExteriorIndication ? \"present\" : \"absent\"}. No exterior indication is permitted.`;\n  return { requirementId: \"R-13\", citation: \"§23.22.170(E)(1)\", applies, pass, reason };\n}\n"
+  },
+  {
+    "file": "rules/r14.ts",
+    "content": "import type { Application, RuleResult } from \"./types\";\n// @implements R-14\nexport function r14(app: Application): RuleResult {\n  const activitiesOutsideUnit = app.activitiesOutsideUnit === true;\n  const applies = true;\n  const pass = !activitiesOutsideUnit;\n  const reason = pass\n    ? \"All home occupation activities occur within the residential unit.\"\n    : \"Home occupation activities occur outside the residential unit. All activities must occur entirely within the unit.\";\n  return { requirementId: \"R-14\", citation: \"§23.22.170(E)(2)\", applies, pass, reason };\n}\n"
+  },
+  {
+    "file": "rules/r15.ts",
+    "content": "import type { Application, RuleResult } from \"./types\";\n// @implements R-15\nexport function r15(app: Application): RuleResult {\n  const activitiesOutsideUnit = app.activitiesOutsideUnit === true;\n  const outsideActivityIsCraftOrLimitedStorage = app.outsideActivityIsCraftOrLimitedStorage === true;\n  const applies = activitiesOutsideUnit && outsideActivityIsCraftOrLimitedStorage;\n  const pass = true;\n  const reason = applies\n    ? \"The exception allows demonstrably small craft assembly or limited materials storage entirely inside a garage or accessory building, confirmed by plans, photographs, or inspection.\"\n    : \"The garage or accessory-building exception does not apply to this activity.\";\n  return { requirementId: \"R-15\", citation: \"§23.22.170(E)(2)\", applies, pass, reason };\n}\n"
+  },
+  {
+    "file": "rules/r16.ts",
+    "content": "import type { Application, RuleResult } from \"./types\";\n// @implements R-16\nexport function r16(app: Application): RuleResult {\n  const storageReducesParking = app.storageReducesParking === true;\n  const applies = true;\n  const pass = !storageReducesParking;\n  const reason = pass\n    ? \"Storage does not interfere with or reduce available parking spaces.\"\n    : \"Storage interferes with or reduces available parking spaces. No interference or reduction is allowed.\";\n  return { requirementId: \"R-16\", citation: \"§23.22.170(E)(2)\", applies, pass, reason };\n}\n"
+  },
+  {
+    "file": "rules/r17.ts",
+    "content": "import type { Application, RuleResult } from \"./types\";\n// @implements R-17\nexport function r17(app: Application): RuleResult {\n  const roomsUsed = Number(app.roomsUsed ?? 0);\n  const applies = true;\n  const pass = roomsUsed <= 1;\n  const reason = pass\n    ? \"The home occupation uses no more than one room.\"\n    : `Rooms used: ${roomsUsed}. Limit is 1.`;\n  return { requirementId: \"R-17\", citation: \"§23.22.170(E)(3)\", applies, pass, reason };\n}\n"
+  },
+  {
+    "file": "rules/r18.ts",
+    "content": "import type { Application, RuleResult } from \"./types\";\n// @implements R-18\nexport function r18(app: Application): RuleResult {\n  const floorAreaSqFt = Number(app.floorAreaSqFt ?? 0);\n  const applies = true;\n  const pass = floorAreaSqFt <= 100;\n  const reason = pass\n    ? \"Home occupation area is within the 100-square-foot limit.\"\n    : `Home occupation area: ${floorAreaSqFt} square feet. Limit is 100 square feet.`;\n  return { requirementId: \"R-18\", citation: \"§23.22.170(E)(3)\", applies, pass, reason };\n}\n"
+  },
+  {
+    "file": "rules/r19.ts",
+    "content": "import type { Application, RuleResult } from \"./types\";\n// @implements R-19\nexport function r19(app: Application): RuleResult {\n  const floorAreaPercentOfFloor = Number(app.floorAreaPercentOfFloor ?? 0);\n  const applies = true;\n  const pass = floorAreaPercentOfFloor <= 25;\n  const reason = pass\n    ? \"The home occupation occupies no more than 25% of the gross area of one floor.\"\n    : `Home occupation area: ${floorAreaPercentOfFloor}% of one floor. Limit is 25%.`;\n  return { requirementId: \"R-19\", citation: \"§23.22.170(E)(3)\", applies, pass, reason };\n}\n"
+  },
+  {
+    "file": "rules/r20.ts",
+    "content": "import type { Application, RuleResult } from \"./types\";\n// @implements R-20\nexport function r20(app: Application): RuleResult {\n  const exteriorStorage = app.exteriorStorage === true;\n  const applies = true;\n  const pass = !exteriorStorage;\n  const reason = pass\n    ? \"No exterior storage of materials, supplies, or equipment.\"\n    : \"Materials, supplies, or equipment are stored outside. No exterior storage is allowed.\";\n  return { requirementId: \"R-20\", citation: \"§23.22.170(E)(4)\", applies, pass, reason };\n}\n"
+  },
+  {
+    "file": "rules/r21.ts",
+    "content": "import type { Application, RuleResult } from \"./types\";\n// @implements R-21\nexport function r21(app: Application): RuleResult {\n  const nonResidentWorkers = Number(app.nonResidentWorkers ?? 0);\n  const cottageFoodFteEmployees = Number(app.cottageFoodFteEmployees ?? 0);\n  const applies = true;\n  const pass = nonResidentWorkers === 0 && cottageFoodFteEmployees === 0;\n  const reason = pass\n    ? \"The worker residency requirement is satisfied.\"\n    : `Non-resident workers: ${nonResidentWorkers}; cottage food employees: ${cottageFoodFteEmployees} FTE. Both must be 0.`;\n  return { requirementId: \"R-21\", citation: \"§23.22.170(E)(5)\", applies, pass, reason };\n}\n"
+  },
+  {
+    "file": "rules/r22.ts",
+    "content": "import type { Application, RuleResult } from \"./types\";\n// @implements R-22\nexport function r22(app: Application): RuleResult {\n  const useCategory = String(app.useCategory ?? \"general\");\n  const nonResidentWorkers = Number(app.nonResidentWorkers ?? 0);\n  const cottageFoodFteEmployees = Number(app.cottageFoodFteEmployees ?? 0);\n  const applies = useCategory === \"cottage_food\" && nonResidentWorkers === 0 && cottageFoodFteEmployees <= 1;\n  const pass = true;\n  const reason = applies\n    ? \"The cottage food exception allows up to one full-time equivalent cottage food employee in addition to household participants.\"\n    : \"The cottage food employee exception does not apply.\";\n  return { requirementId: \"R-22\", citation: \"§23.22.170(E)(5)\", applies, pass, reason };\n}\n"
+  },
+  {
+    "file": "rules/r23.ts",
+    "content": "import type { Application, RuleResult } from \"./types\";\n// @implements R-23\nexport function r23(app: Application): RuleResult {\n  const visitsDuringProhibitedHours = app.clientVisitsBetween10pmAnd7am === true;\n  const applies = true;\n  const pass = !visitsDuringProhibitedHours;\n  const reason = pass\n    ? \"No client or customer visits occur between 10 p.m. and 7 a.m.\"\n    : \"Client or customer visits occur between 10 p.m. and 7 a.m., when visits are prohibited.\";\n  return { requirementId: \"R-23\", citation: \"§23.22.170(E)(6)(a)\", applies, pass, reason };\n}\n"
+  },
+  {
+    "file": "rules/r24.ts",
+    "content": "import type { Application, RuleResult } from \"./types\";\n// @implements R-24\nexport function r24(app: Application): RuleResult {\n  const maxClientsAtOneTime = Number(app.maxClientsAtOneTime ?? 0);\n  const applies = true;\n  const pass = maxClientsAtOneTime <= 3;\n  const reason = pass\n    ? \"No more than three clients or customers will be present at one time.\"\n    : `Clients or customers present at one time: ${maxClientsAtOneTime}. Limit is 3.`;\n  return { requirementId: \"R-24\", citation: \"§23.22.170(E)(6)(b)\", applies, pass, reason };\n}\n"
+  },
+  {
+    "file": "rules/r25.ts",
+    "content": "import type { Application, RuleResult } from \"./types\";\n// @implements R-25\nexport function r25(app: Application): RuleResult {\n  const productSalesOrDisplayOnSite = app.productSalesOrDisplayOnSite === true;\n  const applies = true;\n  const pass = !productSalesOrDisplayOnSite;\n  const reason = pass\n    ? \"No products or merchandise are displayed or sold on site.\"\n    : \"Products or merchandise are displayed or sold on site. No on-site display or sale is permitted.\";\n  return { requirementId: \"R-25\", citation: \"§23.22.170(E)(7)\", applies, pass, reason };\n}\n"
+  },
+  {
+    "file": "rules/r26.ts",
+    "content": "import type { Application, RuleResult } from \"./types\";\n// @implements R-26\nexport function r26(app: Application): RuleResult {\n  const applies = true;\n  const pass = true;\n  const reason = \"Sales by mail, telephone, internet, or other electronic communication are permitted; no sales channel is specified for assessment.\";\n  return { requirementId: \"R-26\", citation: \"§23.22.170(E)(7)\", applies, pass, reason };\n}\n"
+  },
+  {
+    "file": "rules/r27.ts",
+    "content": "import type { Application, RuleResult } from \"./types\";\n// @implements R-27\nexport function r27(app: Application): RuleResult {\n  const useCategory = String(app.useCategory ?? \"general\");\n  const applies = useCategory === \"cottage_food\";\n  const pass = true;\n  const reason = applies\n    ? \"The cottage food exception allows direct sales subject to the cottage-food-product restriction.\"\n    : \"The cottage food exception does not apply to this use.\";\n  return { requirementId: \"R-27\", citation: \"§23.22.170(E)(7)\", applies, pass, reason };\n}\n"
+  },
+  {
+    "file": "rules/r28.ts",
+    "content": "import type { Application, RuleResult } from \"./types\";\n// @implements R-28\nexport function r28(app: Application): RuleResult {\n  const changesFireOrOccupancyClass = app.changesFireOrOccupancyClass === true;\n  const applies = true;\n  const pass = !changesFireOrOccupancyClass;\n  const reason = pass\n    ? \"Activities, equipment, and materials do not change the premises' fire safety or occupancy classifications.\"\n    : \"Activities, equipment, or materials change the premises' fire safety or occupancy classifications. No such change is allowed.\";\n  return { requirementId: \"R-28\", citation: \"§23.22.170(E)(8)\", applies, pass, reason };\n}\n"
+  },
+  {
+    "file": "rules/r29.ts",
+    "content": "import type { Application, RuleResult } from \"./types\";\n// @implements R-29\nexport function r29(app: Application): RuleResult {\n  const applies = true;\n  const pass = true;\n  const reason = \"Only utilities normally provided to residences in the area are permitted; specialized commercial or industrial utility services are excluded.\";\n  return { requirementId: \"R-29\", citation: \"§23.22.170(E)(8)\", applies, pass, reason };\n}\n"
+  },
+  {
+    "file": "rules/r30.ts",
+    "content": "import type { Application, RuleResult } from \"./types\";\n// @implements R-30\nexport function r30(app: Application): RuleResult {\n  const applies = true;\n  const pass = false;\n  const reason = \"Approval is withheld because material types and quantities cannot be verified as ordinary household products in quantities customary for routine use in one dwelling unit.\";\n  return { requirementId: \"R-30\", citation: \"§23.22.170(E)(8)\", applies, pass, reason };\n}\n"
+  },
+  {
+    "file": "rules/r31.ts",
+    "content": "import type { Application, RuleResult } from \"./types\";\n// @implements R-31\nexport function r31(app: Application): RuleResult {\n  const nuisancePerceptibleAtLotLine = app.nuisancePerceptibleAtLotLine === true;\n  const applies = true;\n  const pass = !nuisancePerceptibleAtLotLine;\n  const reason = pass\n    ? \"No prohibited nuisance is perceptible at or beyond any lot line.\"\n    : \"A nuisance is perceptible at or beyond a lot line. No such perceptible nuisance is allowed.\";\n  return { requirementId: \"R-31\", citation: \"§23.22.170(E)(9)\", applies, pass, reason };\n}\n"
+  },
+  {
+    "file": "rules/r32.ts",
+    "content": "import type { Application, RuleResult } from \"./types\";\n// @implements R-32\nexport function r32(app: Application): RuleResult {\n  const applies = true;\n  const pass = true;\n  const reason = \"In buildings other than detached single-unit dwellings, noise, vibration, odors, smoke, dust, glare, and similar nuisance effects must not be perceptible outside the dwelling unit.\";\n  return { requirementId: \"R-32\", citation: \"§23.22.170(E)(9)\", applies, pass, reason };\n}\n"
+  },
+  {
+    "file": "rules/r33.ts",
+    "content": "import type { Application, RuleResult } from \"./types\";\n// @implements R-33\nexport function r33(app: Application): RuleResult {\n  const largestVehicleTons = Number(app.largestVehicleTons ?? 0);\n  const applies = true;\n  const pass = largestVehicleTons <= 0.75;\n  const reason = pass\n    ? \"The largest vehicle used for the occupation is within the 0.75-ton limit.\"\n    : `Largest vehicle used for the occupation: ${largestVehicleTons} tons. Limit is 0.75 tons.`;\n  return { requirementId: \"R-33\", citation: \"§23.22.170(E)(10)\", applies, pass, reason };\n}\n"
+  },
+  {
+    "file": "rules/r34.ts",
+    "content": "import type { Application, RuleResult } from \"./types\";\n// @implements R-34\nexport function r34(app: Application): RuleResult {\n  const trafficOrDeliveriesExceedCustomary = app.trafficOrDeliveriesExceedCustomary === true;\n  const applies = true;\n  const pass = !trafficOrDeliveriesExceedCustomary;\n  const reason = pass\n    ? \"Traffic stays within normal local levels and deliveries do not exceed customary residential frequency.\"\n    : \"Traffic or deliveries exceed customary levels. Traffic must stay within normal levels on the street and in the vicinity, and deliveries must be no more frequent than for comparable nearby dwellings.\";\n  return { requirementId: \"R-34\", citation: \"§23.22.170(E)(11)\", applies, pass, reason };\n}\n"
+  },
+  {
+    "file": "rules/r35.ts",
+    "content": "import type { Application, RuleResult } from \"./types\";\n// @implements R-35\nexport function r35(app: Application): RuleResult {\n  const applies = true;\n  const pass = true;\n  const reason = \"Occupation-generated parking demand combined with existing demand must not exceed existing parking capacity at any time.\";\n  return { requirementId: \"R-35\", citation: \"§23.22.170(E)(11)\", applies, pass, reason };\n}\n"
+  },
+  {
+    "file": "rules/r36.ts",
+    "content": "import type { Application, RuleResult } from \"./types\";\n// @implements R-36\nexport function r36(app: Application): RuleResult {\n  const usesNonHouseholdEquipment = app.usesNonHouseholdEquipment === true;\n  const applies = true;\n  const pass = !usesNonHouseholdEquipment;\n  const reason = pass\n    ? \"Materials and mechanical equipment are recognized as normal household or hobby use.\"\n    : \"Materials or mechanical equipment are not clearly recognized as normal household or hobby use. Only clearly recognized household or hobby items are allowed.\";\n  return { requirementId: \"R-36\", citation: \"§23.22.170(E)(12)\", applies, pass, reason };\n}\n"
+  },
+  {
+    "file": "rules/r37.ts",
+    "content": "import type { Application, RuleResult } from \"./types\";\n// @implements R-37\nexport function r37(app: Application): RuleResult {\n  const useCategory = String(app.useCategory ?? \"general\");\n  const applies = useCategory === \"cottage_food\";\n  const pass = true;\n  const reason = applies\n    ? \"The cottage food exception allows equipment only after staff verifies from your documentation that each item is kitchen equipment needed for a registered product and meets all of F(4).\"\n    : \"The cottage food equipment exception does not apply to this use.\";\n  return { requirementId: \"R-37\", citation: \"§23.22.170(E)(12)\", applies, pass, reason };\n}\n"
+  },
+  {
+    "file": "rules/r38.ts",
+    "content": "import type { Application, RuleResult } from \"./types\";\n// @implements R-38\nexport function r38(app: Application): RuleResult {\n  const exteriorSigns = app.exteriorSigns === true;\n  const applies = true;\n  const pass = !exteriorSigns;\n  const reason = pass\n    ? \"No signs are indicated for the home occupation.\"\n    : \"Signs are present. No interior or exterior signs are permitted for a home occupation.\";\n  return { requirementId: \"R-38\", citation: \"§23.22.170(E)(13)\", applies, pass, reason };\n}\n"
+  },
+  {
+    "file": "rules/r39.ts",
+    "content": "import type { Application, RuleResult } from \"./types\";\n// @implements R-39\nexport function r39(app: Application): RuleResult {\n  const useCategory = String(app.useCategory ?? \"general\");\n  const cottageFoodClass = String(app.cottageFoodClass ?? \"none\");\n  const applies = useCategory === \"cottage_food\";\n  const pass = !applies || cottageFoodClass === \"A\" || cottageFoodClass === \"B\";\n  const reason = !applies\n    ? \"This requirement applies only to cottage food operations.\"\n    : pass\n      ? `Cottage food operation is registered as Class ${cottageFoodClass}.`\n      : `Cottage food class: ${cottageFoodClass}. Registration as Class A or Class B is required.`;\n  return { requirementId: \"R-39\", citation: \"§23.22.170(F)(1)\", applies, pass, reason };\n}\n"
+  },
+  {
+    "file": "rules/r40.ts",
+    "content": "import type { Application, RuleResult } from \"./types\";\n// @implements R-40\nexport function r40(app: Application): RuleResult {\n  const applies = true;\n  const pass = true;\n  const reason = \"Cottage food operations must meet the health and safety standards applicable to their registration class.\";\n  return { requirementId: \"R-40\", citation: \"§23.22.170(F)(1)\", applies, pass, reason };\n}\n"
+  },
+  {
+    "file": "rules/r41.ts",
+    "content": "import type { Application, RuleResult } from \"./types\";\n// @implements R-41\nexport function r41(app: Application): RuleResult {\n  const applies = true;\n  const pass = true;\n  const reason = \"Direct sales are limited to cottage food products.\";\n  return { requirementId: \"R-41\", citation: \"§23.22.170(F)(2)\", applies, pass, reason };\n}\n"
+  },
+  {
+    "file": "rules/r42.ts",
+    "content": "import type { Application, RuleResult } from \"./types\";\n// @implements R-42\nexport function r42(app: Application): RuleResult {\n  const useCategory = String(app.useCategory ?? \"general\");\n  const annualSales = Number(app.cottageFoodAnnualSalesUsd ?? 0);\n  const applies = useCategory === \"cottage_food\";\n  const pass = !applies || annualSales <= 50000;\n  const reason = !applies\n    ? \"The cottage food sales limit does not apply to this use.\"\n    : pass\n      ? \"Cottage food gross annual sales are within the $50,000 calendar-year limit.\"\n      : `Cottage food gross annual sales: $${annualSales}. Limit is $50,000 per calendar year.`;\n  return { requirementId: \"R-42\", citation: \"§23.22.170(F)(2)\", applies, pass, reason };\n}\n"
+  },
+  {
+    "file": "rules/r43.ts",
+    "content": "import type { Application, RuleResult } from \"./types\";\n// @implements R-43\nexport function r43(app: Application): RuleResult {\n  const useCategory = String(app.useCategory ?? \"general\");\n  const cottageFoodFteEmployees = Number(app.cottageFoodFteEmployees ?? 0);\n  const applies = useCategory === \"cottage_food\";\n  const pass = !applies || cottageFoodFteEmployees <= 1;\n  const reason = !applies\n    ? \"This requirement does not apply to this use.\"\n    : pass\n      ? \"Cottage food employees are within the limit of 1 FTE.\"\n      : `Cottage food employees: ${cottageFoodFteEmployees} FTE. Limit is 1 FTE.`;\n  return { requirementId: \"R-43\", citation: \"§23.22.170(F)(3)\", applies, pass, reason };\n}\n"
+  },
+  {
+    "file": "rules/r44.ts",
+    "content": "import type { Application, RuleResult } from \"./types\";\n// @implements R-44\nexport function r44(app: Application): RuleResult {\n  const useCategory = String(app.useCategory ?? \"general\");\n  const nonResidentWorkers = Number(app.nonResidentWorkers ?? 0);\n  const applies = useCategory === \"cottage_food\";\n  const pass = !applies || nonResidentWorkers === 0;\n  const reason = !applies\n    ? \"This restriction applies only to cottage food operations.\"\n    : pass\n      ? \"No nonresident workers are used beyond the separately counted cottage food employee.\"\n      : `Nonresident workers beyond the separately counted cottage food employee: ${nonResidentWorkers}. Limit is 0.`;\n  return { requirementId: \"R-44\", citation: \"§23.22.170(F)(3)\", applies, pass, reason };\n}\n"
+  },
+  {
+    "file": "rules/r45.ts",
+    "content": "import type { Application, RuleResult } from \"./types\";\n// @implements R-45\nexport function r45(app: Application): RuleResult {\n  const useCategory = String(app.useCategory ?? \"general\");\n  const causesHazardOrVentsToNeighbors = app.cottageFoodEquipmentCausesHazardOrVentsToNeighbors === true;\n  const applies = useCategory === \"cottage_food\";\n  const pass = !applies || !causesHazardOrVentsToNeighbors;\n  const reason = !applies\n    ? \"This requirement applies only to cottage food uses.\"\n    : pass\n      ? \"Kitchen equipment creates no prohibited hazards, noticeable lot-line smoke or steam, or venting toward neighboring residential uses.\"\n      : \"Kitchen equipment causes a safety hazard, noticeable smoke or steam at an adjoining residential lot line, or venting toward neighboring residential uses; none is allowed.\";\n  return { requirementId: \"R-45\", citation: \"§23.22.170(F)(4)\", applies, pass, reason };\n}\n"
+  },
+  {
+    "file": "rules/r46.ts",
+    "content": "import type { Application, RuleResult } from \"./types\";\n// @implements R-46\nexport function r46(app: Application): RuleResult {\n  const applies = true;\n  const pass = true;\n  const reason = \"Kitchen equipment may be used as needed to produce products covered by the operation's registration.\";\n  return { requirementId: \"R-46\", citation: \"§23.22.170(F)(4)\", applies, pass, reason };\n}\n"
+  },
+  {
+    "file": "rules/r47.ts",
+    "content": "import type { Application, RuleResult } from \"./types\";\n// @implements R-47\nexport function r47(app: Application): RuleResult {\n  const applies = true;\n  const pass = true;\n  const reason = \"No equipment-related change to the unit's residential character is identified.\";\n  return { requirementId: \"R-47\", citation: \"§23.22.170(F)(4)\", applies, pass, reason };\n}\n"
+  },
+  {
+    "file": "rules/r48.ts",
+    "content": "import type { Application, RuleResult } from \"./types\";\n// @implements R-48\nexport function r48(app: Application): RuleResult {\n  const useCategory = String(app.useCategory ?? \"general\");\n  const applies = useCategory === \"vehicle_sales_or_service\";\n  const pass = !applies;\n  const reason = applies\n    ? \"Automobile and vehicle sales and services are prohibited as home occupations.\"\n    : \"The proposed use is not automobile or vehicle sales or service.\";\n  return { requirementId: \"R-48\", citation: \"§23.22.170(G)(1)(a)\", applies, pass, reason };\n}\n"
+  },
+  {
+    "file": "rules/r49.ts",
+    "content": "import type { Application, RuleResult } from \"./types\";\n// @implements R-49\nexport function r49(app: Application): RuleResult {\n  const useCategory = String(app.useCategory ?? \"general\");\n  const applies = true;\n  const pass = useCategory !== \"eating_or_drinking_establishment\" && useCategory !== \"microenterprise_home_kitchen\";\n  const reason = pass\n    ? \"The proposed use is not a prohibited eating or drinking establishment or microenterprise home kitchen.\"\n    : useCategory === \"microenterprise_home_kitchen\"\n      ? \"A microenterprise home kitchen is prohibited as a home occupation.\"\n      : \"An eating or drinking establishment is prohibited as a home occupation.\";\n  return { requirementId: \"R-49\", citation: \"§23.22.170(G)(1)(b)\", applies, pass, reason };\n}\n"
+  },
+  {
+    "file": "rules/r50.ts",
+    "content": "import type { Application, RuleResult } from \"./types\";\n// @implements R-50\nexport function r50(app: Application): RuleResult {\n  const useCategory = String(app.useCategory ?? \"general\");\n  const applies = useCategory === \"microenterprise_home_kitchen\";\n  const pass = true;\n  const reason = applies\n    ? \"Microenterprise home kitchens are excepted from the eating and drinking establishment prohibition.\"\n    : \"The microenterprise home kitchen exception does not apply to this use.\";\n  return { requirementId: \"R-50\", citation: \"§23.22.170(G)(1)(b)\", applies, pass, reason };\n}\n"
+  },
+  {
+    "file": "rules/r51.ts",
+    "content": "import type { Application, RuleResult } from \"./types\";\n// @implements R-51\nexport function r51(app: Application): RuleResult {\n  const useCategory = String(app.useCategory ?? \"general\");\n  const applies = useCategory === \"hotel_or_motel\" || useCategory === \"short_term_rental\";\n  const pass = !applies;\n  const reason = applies\n    ? \"Hotels, motels, and short-term rentals are prohibited as home occupations.\"\n    : \"The proposed use is not a hotel, motel, or short-term rental.\";\n  return { requirementId: \"R-51\", citation: \"§23.22.170(G)(1)(c)\", applies, pass, reason };\n}\n"
+  },
+  {
+    "file": "rules/r52.ts",
+    "content": "import type { Application, RuleResult } from \"./types\";\n// @implements R-52\nexport function r52(app: Application): RuleResult {\n  const useCategory = String(app.useCategory ?? \"general\");\n  const applies = useCategory === \"short_term_rental\";\n  const pass = true;\n  const reason = applies\n    ? \"Short-term rentals are excepted from the hotel and motel prohibition.\"\n    : \"The short-term rental exception does not apply to this use.\";\n  return { requirementId: \"R-52\", citation: \"§23.22.170(G)(1)(c)\", applies, pass, reason };\n}\n"
+  },
+  {
+    "file": "rules/r53.ts",
+    "content": "import type { Application, RuleResult } from \"./types\";\n// @implements R-53\nexport function r53(app: Application): RuleResult {\n  const useCategory = String(app.useCategory ?? \"general\");\n  const applies = useCategory === \"hospital_or_clinic\";\n  const pass = !applies;\n  const reason = applies\n    ? \"Hospitals and clinics are prohibited as home occupations.\"\n    : \"The proposed use is not a hospital or clinic.\";\n  return { requirementId: \"R-53\", citation: \"§23.22.170(G)(1)(d)\", applies, pass, reason };\n}\n"
+  },
+  {
+    "file": "rules/r54.ts",
+    "content": "import type { Application, RuleResult } from \"./types\";\n// @implements R-54\nexport function r54(app: Application): RuleResult {\n  const useCategory = String(app.useCategory ?? \"general\");\n  const applies = true;\n  const pass = useCategory !== \"personal_service\";\n  const reason = pass\n    ? \"The proposed use is not a prohibited personal service.\"\n    : \"The proposed use is a personal service. Personal services are prohibited as home occupations.\";\n  return { requirementId: \"R-54\", citation: \"§23.22.170(G)(1)(e)\", applies, pass, reason };\n}\n"
+  },
+  {
+    "file": "rules/r55.ts",
+    "content": "import type { Application, RuleResult } from \"./types\";\n// @implements R-55\nexport function r55(app: Application): RuleResult {\n  const applies = true;\n  const pass = true;\n  const reason = \"The personal-services prohibition excludes photographers and repair or fitting of clothing, footwear, luggage, and closely comparable personal accessories such as handbags or belts.\";\n  return { requirementId: \"R-55\", citation: \"§23.22.170(G)(1)(e)\", applies, pass, reason };\n}\n"
+  },
+  {
+    "file": "rules/r56.ts",
+    "content": "import type { Application, RuleResult } from \"./types\";\n// @implements R-56\nexport function r56(app: Application): RuleResult {\n  const useCategory = String(app.useCategory ?? \"general\");\n  const maxClientsAtOneTime = Number(app.maxClientsAtOneTime ?? 0);\n  const applies = useCategory === \"admin_for_prohibited_use\";\n  const pass = !applies || maxClientsAtOneTime === 0;\n  const reason = !applies\n    ? \"This restriction does not apply to this use category.\"\n    : pass\n      ? \"No client visits are planned at the residence.\"\n      : `Clients at one time: ${maxClientsAtOneTime}. The limit is 0; no client visits are permitted at the residence.`;\n  return { requirementId: \"R-56\", citation: \"§23.22.170(G)(2)(a)\", applies, pass, reason };\n}\n"
+  },
+  {
+    "file": "rules/r57.ts",
+    "content": "import type { Application, RuleResult } from \"./types\";\n// @implements R-57\nexport function r57(app: Application): RuleResult {\n  const applies = true;\n  const pass = true;\n  const reason = \"No work at the residence that performs, prepares for, or directly supports the prohibited use's primary function is indicated.\";\n  return { requirementId: \"R-57\", citation: \"§23.22.170(G)(2)(b)\", applies, pass, reason };\n}\n"
+  },
+  {
+    "file": "rules/index.ts",
+    "content": "// Written by the factory from a template (not by the LLM). Do not edit by hand.\nimport type { Application, RuleResult } from \"./types\";\nimport { r01 } from \"./r01\";\nimport { r02 } from \"./r02\";\nimport { r03 } from \"./r03\";\nimport { r04 } from \"./r04\";\nimport { r05 } from \"./r05\";\nimport { r06 } from \"./r06\";\nimport { r07 } from \"./r07\";\nimport { r08 } from \"./r08\";\nimport { r09 } from \"./r09\";\nimport { r10 } from \"./r10\";\nimport { r11 } from \"./r11\";\nimport { r12 } from \"./r12\";\nimport { r13 } from \"./r13\";\nimport { r14 } from \"./r14\";\nimport { r15 } from \"./r15\";\nimport { r16 } from \"./r16\";\nimport { r17 } from \"./r17\";\nimport { r18 } from \"./r18\";\nimport { r19 } from \"./r19\";\nimport { r20 } from \"./r20\";\nimport { r21 } from \"./r21\";\nimport { r22 } from \"./r22\";\nimport { r23 } from \"./r23\";\nimport { r24 } from \"./r24\";\nimport { r25 } from \"./r25\";\nimport { r26 } from \"./r26\";\nimport { r27 } from \"./r27\";\nimport { r28 } from \"./r28\";\nimport { r29 } from \"./r29\";\nimport { r30 } from \"./r30\";\nimport { r31 } from \"./r31\";\nimport { r32 } from \"./r32\";\nimport { r33 } from \"./r33\";\nimport { r34 } from \"./r34\";\nimport { r35 } from \"./r35\";\nimport { r36 } from \"./r36\";\nimport { r37 } from \"./r37\";\nimport { r38 } from \"./r38\";\nimport { r39 } from \"./r39\";\nimport { r40 } from \"./r40\";\nimport { r41 } from \"./r41\";\nimport { r42 } from \"./r42\";\nimport { r43 } from \"./r43\";\nimport { r44 } from \"./r44\";\nimport { r45 } from \"./r45\";\nimport { r46 } from \"./r46\";\nimport { r47 } from \"./r47\";\nimport { r48 } from \"./r48\";\nimport { r49 } from \"./r49\";\nimport { r50 } from \"./r50\";\nimport { r51 } from \"./r51\";\nimport { r52 } from \"./r52\";\nimport { r53 } from \"./r53\";\nimport { r54 } from \"./r54\";\nimport { r55 } from \"./r55\";\nimport { r56 } from \"./r56\";\nimport { r57 } from \"./r57\";\n\nconst RULES = [r01, r02, r03, r04, r05, r06, r07, r08, r09, r10, r11, r12, r13, r14, r15, r16, r17, r18, r19, r20, r21, r22, r23, r24, r25, r26, r27, r28, r29, r30, r31, r32, r33, r34, r35, r36, r37, r38, r39, r40, r41, r42, r43, r44, r45, r46, r47, r48, r49, r50, r51, r52, r53, r54, r55, r56, r57];\nconst OVERRIDES: Record<string, string[]> = {\"R-02\":[\"R-01\",\"R-05\",\"R-06\",\"R-07\",\"R-08\",\"R-09\",\"R-10\",\"R-11\",\"R-12\",\"R-13\",\"R-14\",\"R-16\",\"R-17\",\"R-18\",\"R-19\",\"R-20\",\"R-21\",\"R-23\",\"R-24\",\"R-25\",\"R-26\",\"R-28\",\"R-29\",\"R-30\",\"R-31\",\"R-32\",\"R-33\",\"R-34\",\"R-35\",\"R-36\",\"R-38\",\"R-39\",\"R-40\",\"R-41\",\"R-42\",\"R-43\",\"R-44\",\"R-45\",\"R-46\",\"R-47\",\"R-48\",\"R-49\",\"R-51\",\"R-53\",\"R-54\",\"R-55\",\"R-56\",\"R-57\"],\"R-03\":[\"R-01\",\"R-05\",\"R-06\",\"R-07\",\"R-08\",\"R-09\",\"R-10\",\"R-11\",\"R-12\",\"R-13\",\"R-14\",\"R-16\",\"R-17\",\"R-18\",\"R-19\",\"R-20\",\"R-21\",\"R-23\",\"R-24\",\"R-25\",\"R-26\",\"R-28\",\"R-29\",\"R-30\",\"R-31\",\"R-32\",\"R-33\",\"R-34\",\"R-35\",\"R-36\",\"R-38\",\"R-39\",\"R-40\",\"R-41\",\"R-42\",\"R-43\",\"R-44\",\"R-45\",\"R-46\",\"R-47\",\"R-48\",\"R-49\",\"R-51\",\"R-53\",\"R-54\",\"R-55\",\"R-56\",\"R-57\"],\"R-04\":[\"R-11\",\"R-12\",\"R-13\",\"R-14\",\"R-16\",\"R-17\",\"R-18\",\"R-19\",\"R-20\",\"R-21\",\"R-23\",\"R-24\",\"R-25\",\"R-28\",\"R-29\",\"R-30\",\"R-31\",\"R-32\",\"R-33\",\"R-34\",\"R-35\",\"R-36\",\"R-38\"],\"R-15\":[\"R-14\"],\"R-22\":[\"R-21\"],\"R-27\":[\"R-25\"],\"R-37\":[\"R-36\"],\"R-50\":[\"R-49\"],\"R-52\":[\"R-51\"]}; // exceptionId -> requirement ids it waives\n\nexport function review(app: Application) {\n  const results: RuleResult[] = RULES.map((r) => r(app));\n  const waived = new Set<string>();\n  for (const res of results) if (res.applies && OVERRIDES[res.requirementId]) OVERRIDES[res.requirementId].forEach((id) => waived.add(id));\n  const issues = results.filter((r) => r.applies && !r.pass && !waived.has(r.requirementId));\n  const decision = issues.length === 0 ? \"approved\" : \"corrections_needed\";\n  const head = decision === \"approved\" ? \"Decision: Approved\" : `Decision: Corrections needed (${issues.length} issue${issues.length > 1 ? \"s\" : \"\"})`;\n  const body = issues.map((r, i) => `${i + 1}. ${r.reason} (${r.citation})`).join(\"\\n\");\n  const letter = [head, body, `Checked against Alhambra Municipal Code §23.22.170 Home Occupations, version v1. ${RULES.length} requirements, all verified by 167 tests.`].filter(Boolean).join(\"\\n\");\n  return { decision, results, letter };\n}\n"
+  }
+]

@@ -1,0 +1,1172 @@
+[
+  {
+    "clauseId": "C-23.22.170",
+    "requirementIds": [],
+    "testIds": [],
+    "code": [],
+    "status": "non-operative"
+  },
+  {
+    "clauseId": "C-23.22.170.A",
+    "requirementIds": [],
+    "testIds": [],
+    "code": [],
+    "status": "non-operative"
+  },
+  {
+    "clauseId": "C-23.22.170.B",
+    "requirementIds": [
+      "R-01"
+    ],
+    "testIds": [
+      "T-01-01"
+    ],
+    "code": [
+      {
+        "file": "rules/r01.ts",
+        "fn": "r01",
+        "lines": [
+          2,
+          8
+        ]
+      }
+    ],
+    "status": "covered"
+  },
+  {
+    "clauseId": "C-23.22.170.C",
+    "requirementIds": [
+      "R-02",
+      "R-03",
+      "R-04"
+    ],
+    "testIds": [
+      "T-02-01",
+      "T-02-02",
+      "T-02-03",
+      "T-02-04",
+      "T-02-05",
+      "T-02-06",
+      "T-02-07",
+      "T-02-08",
+      "T-02-09",
+      "T-02-10",
+      "T-02-11",
+      "T-03-01",
+      "T-03-02",
+      "T-03-03",
+      "T-04-01",
+      "T-04-02",
+      "T-04-03",
+      "T-04-04"
+    ],
+    "code": [
+      {
+        "file": "rules/r02.ts",
+        "fn": "r02",
+        "lines": [
+          2,
+          11
+        ]
+      },
+      {
+        "file": "rules/r03.ts",
+        "fn": "r03",
+        "lines": [
+          2,
+          11
+        ]
+      },
+      {
+        "file": "rules/r04.ts",
+        "fn": "r04",
+        "lines": [
+          2,
+          11
+        ]
+      }
+    ],
+    "status": "non-operative"
+  },
+  {
+    "clauseId": "C-23.22.170.C.1",
+    "requirementIds": [
+      "R-02",
+      "R-05"
+    ],
+    "testIds": [
+      "T-02-01",
+      "T-02-02",
+      "T-02-03",
+      "T-02-04",
+      "T-02-05",
+      "T-02-06",
+      "T-02-07",
+      "T-02-08",
+      "T-02-09",
+      "T-02-10",
+      "T-02-11",
+      "T-05-01"
+    ],
+    "code": [
+      {
+        "file": "rules/r02.ts",
+        "fn": "r02",
+        "lines": [
+          2,
+          11
+        ]
+      },
+      {
+        "file": "rules/r05.ts",
+        "fn": "r05",
+        "lines": [
+          2,
+          8
+        ]
+      }
+    ],
+    "status": "covered"
+  },
+  {
+    "clauseId": "C-23.22.170.C.2",
+    "requirementIds": [
+      "R-03",
+      "R-06"
+    ],
+    "testIds": [
+      "T-03-01",
+      "T-03-02",
+      "T-03-03",
+      "T-06-01"
+    ],
+    "code": [
+      {
+        "file": "rules/r03.ts",
+        "fn": "r03",
+        "lines": [
+          2,
+          11
+        ]
+      },
+      {
+        "file": "rules/r06.ts",
+        "fn": "r06",
+        "lines": [
+          2,
+          8
+        ]
+      }
+    ],
+    "status": "covered"
+  },
+  {
+    "clauseId": "C-23.22.170.C.3",
+    "requirementIds": [
+      "R-04"
+    ],
+    "testIds": [
+      "T-04-01",
+      "T-04-02",
+      "T-04-03",
+      "T-04-04"
+    ],
+    "code": [
+      {
+        "file": "rules/r04.ts",
+        "fn": "r04",
+        "lines": [
+          2,
+          11
+        ]
+      }
+    ],
+    "status": "non-operative"
+  },
+  {
+    "clauseId": "C-23.22.170.C.3.a",
+    "requirementIds": [
+      "R-07"
+    ],
+    "testIds": [
+      "T-07-01",
+      "T-07-02",
+      "T-07-03"
+    ],
+    "code": [
+      {
+        "file": "rules/r07.ts",
+        "fn": "r07",
+        "lines": [
+          2,
+          14
+        ]
+      }
+    ],
+    "status": "covered"
+  },
+  {
+    "clauseId": "C-23.22.170.C.3.b",
+    "requirementIds": [
+      "R-08",
+      "R-09"
+    ],
+    "testIds": [
+      "T-08-01",
+      "T-08-02",
+      "T-08-03",
+      "T-09-01"
+    ],
+    "code": [
+      {
+        "file": "rules/r08.ts",
+        "fn": "r08",
+        "lines": [
+          2,
+          14
+        ]
+      },
+      {
+        "file": "rules/r09.ts",
+        "fn": "r09",
+        "lines": [
+          2,
+          8
+        ]
+      }
+    ],
+    "status": "covered"
+  },
+  {
+    "clauseId": "C-23.22.170.C.3.c",
+    "requirementIds": [
+      "R-10"
+    ],
+    "testIds": [
+      "T-10-01"
+    ],
+    "code": [
+      {
+        "file": "rules/r10.ts",
+        "fn": "r10",
+        "lines": [
+          2,
+          8
+        ]
+      }
+    ],
+    "status": "covered"
+  },
+  {
+    "clauseId": "C-23.22.170.D",
+    "requirementIds": [
+      "R-11"
+    ],
+    "testIds": [
+      "T-11-01",
+      "T-11-02"
+    ],
+    "code": [
+      {
+        "file": "rules/r11.ts",
+        "fn": "r11",
+        "lines": [
+          2,
+          11
+        ]
+      }
+    ],
+    "status": "covered"
+  },
+  {
+    "clauseId": "C-23.22.170.E",
+    "requirementIds": [],
+    "testIds": [],
+    "code": [],
+    "status": "non-operative"
+  },
+  {
+    "clauseId": "C-23.22.170.E.1",
+    "requirementIds": [
+      "R-12",
+      "R-13"
+    ],
+    "testIds": [
+      "T-12-01",
+      "T-13-01",
+      "T-13-02",
+      "T-13-03",
+      "T-13-04"
+    ],
+    "code": [
+      {
+        "file": "rules/r12.ts",
+        "fn": "r12",
+        "lines": [
+          2,
+          8
+        ]
+      },
+      {
+        "file": "rules/r13.ts",
+        "fn": "r13",
+        "lines": [
+          2,
+          12
+        ]
+      }
+    ],
+    "status": "covered"
+  },
+  {
+    "clauseId": "C-23.22.170.E.2",
+    "requirementIds": [
+      "R-14",
+      "R-15",
+      "R-16"
+    ],
+    "testIds": [
+      "T-14-01",
+      "T-14-02",
+      "T-15-01",
+      "T-15-02",
+      "T-15-03",
+      "T-15-04",
+      "T-16-01",
+      "T-16-02"
+    ],
+    "code": [
+      {
+        "file": "rules/r14.ts",
+        "fn": "r14",
+        "lines": [
+          2,
+          11
+        ]
+      },
+      {
+        "file": "rules/r15.ts",
+        "fn": "r15",
+        "lines": [
+          2,
+          12
+        ]
+      },
+      {
+        "file": "rules/r16.ts",
+        "fn": "r16",
+        "lines": [
+          2,
+          11
+        ]
+      }
+    ],
+    "status": "covered"
+  },
+  {
+    "clauseId": "C-23.22.170.E.3",
+    "requirementIds": [
+      "R-17",
+      "R-18",
+      "R-19"
+    ],
+    "testIds": [
+      "T-17-01",
+      "T-17-02",
+      "T-17-03",
+      "T-18-01",
+      "T-18-02",
+      "T-18-03",
+      "T-18-04",
+      "T-18-05",
+      "T-19-01",
+      "T-19-02",
+      "T-19-03",
+      "T-19-04",
+      "T-19-05"
+    ],
+    "code": [
+      {
+        "file": "rules/r17.ts",
+        "fn": "r17",
+        "lines": [
+          2,
+          11
+        ]
+      },
+      {
+        "file": "rules/r18.ts",
+        "fn": "r18",
+        "lines": [
+          2,
+          11
+        ]
+      },
+      {
+        "file": "rules/r19.ts",
+        "fn": "r19",
+        "lines": [
+          2,
+          11
+        ]
+      }
+    ],
+    "status": "covered"
+  },
+  {
+    "clauseId": "C-23.22.170.E.4",
+    "requirementIds": [
+      "R-20"
+    ],
+    "testIds": [
+      "T-20-01",
+      "T-20-02"
+    ],
+    "code": [
+      {
+        "file": "rules/r20.ts",
+        "fn": "r20",
+        "lines": [
+          2,
+          11
+        ]
+      }
+    ],
+    "status": "covered"
+  },
+  {
+    "clauseId": "C-23.22.170.E.5",
+    "requirementIds": [
+      "R-21",
+      "R-22"
+    ],
+    "testIds": [
+      "T-21-01",
+      "T-21-02",
+      "T-21-03",
+      "T-21-04",
+      "T-21-05",
+      "T-21-06",
+      "T-22-01",
+      "T-22-02",
+      "T-22-03",
+      "T-22-04",
+      "T-22-05",
+      "T-22-06",
+      "T-22-07"
+    ],
+    "code": [
+      {
+        "file": "rules/r21.ts",
+        "fn": "r21",
+        "lines": [
+          2,
+          12
+        ]
+      },
+      {
+        "file": "rules/r22.ts",
+        "fn": "r22",
+        "lines": [
+          2,
+          13
+        ]
+      }
+    ],
+    "status": "covered"
+  },
+  {
+    "clauseId": "C-23.22.170.E.6",
+    "requirementIds": [],
+    "testIds": [],
+    "code": [],
+    "status": "non-operative"
+  },
+  {
+    "clauseId": "C-23.22.170.E.6.a",
+    "requirementIds": [
+      "R-23"
+    ],
+    "testIds": [
+      "T-23-01",
+      "T-23-02",
+      "T-23-03",
+      "T-23-04",
+      "T-23-05",
+      "T-23-06"
+    ],
+    "code": [
+      {
+        "file": "rules/r23.ts",
+        "fn": "r23",
+        "lines": [
+          2,
+          11
+        ]
+      }
+    ],
+    "status": "covered"
+  },
+  {
+    "clauseId": "C-23.22.170.E.6.b",
+    "requirementIds": [
+      "R-24"
+    ],
+    "testIds": [
+      "T-24-01",
+      "T-24-02",
+      "T-24-03",
+      "T-24-04"
+    ],
+    "code": [
+      {
+        "file": "rules/r24.ts",
+        "fn": "r24",
+        "lines": [
+          2,
+          11
+        ]
+      }
+    ],
+    "status": "covered"
+  },
+  {
+    "clauseId": "C-23.22.170.E.7",
+    "requirementIds": [
+      "R-25",
+      "R-26",
+      "R-27"
+    ],
+    "testIds": [
+      "T-25-01",
+      "T-25-02",
+      "T-26-01",
+      "T-27-01",
+      "T-27-02",
+      "T-27-03"
+    ],
+    "code": [
+      {
+        "file": "rules/r25.ts",
+        "fn": "r25",
+        "lines": [
+          2,
+          11
+        ]
+      },
+      {
+        "file": "rules/r26.ts",
+        "fn": "r26",
+        "lines": [
+          2,
+          8
+        ]
+      },
+      {
+        "file": "rules/r27.ts",
+        "fn": "r27",
+        "lines": [
+          2,
+          11
+        ]
+      }
+    ],
+    "status": "covered"
+  },
+  {
+    "clauseId": "C-23.22.170.E.8",
+    "requirementIds": [
+      "R-28",
+      "R-29",
+      "R-30"
+    ],
+    "testIds": [
+      "T-28-01",
+      "T-28-02",
+      "T-29-01",
+      "T-30-01"
+    ],
+    "code": [
+      {
+        "file": "rules/r28.ts",
+        "fn": "r28",
+        "lines": [
+          2,
+          11
+        ]
+      },
+      {
+        "file": "rules/r29.ts",
+        "fn": "r29",
+        "lines": [
+          2,
+          8
+        ]
+      },
+      {
+        "file": "rules/r30.ts",
+        "fn": "r30",
+        "lines": [
+          2,
+          8
+        ]
+      }
+    ],
+    "status": "covered"
+  },
+  {
+    "clauseId": "C-23.22.170.E.9",
+    "requirementIds": [
+      "R-31",
+      "R-32"
+    ],
+    "testIds": [
+      "T-31-01",
+      "T-31-02",
+      "T-32-01"
+    ],
+    "code": [
+      {
+        "file": "rules/r31.ts",
+        "fn": "r31",
+        "lines": [
+          2,
+          11
+        ]
+      },
+      {
+        "file": "rules/r32.ts",
+        "fn": "r32",
+        "lines": [
+          2,
+          8
+        ]
+      }
+    ],
+    "status": "covered"
+  },
+  {
+    "clauseId": "C-23.22.170.E.10",
+    "requirementIds": [
+      "R-33"
+    ],
+    "testIds": [
+      "T-33-01",
+      "T-33-02",
+      "T-33-03",
+      "T-33-04",
+      "T-33-05"
+    ],
+    "code": [
+      {
+        "file": "rules/r33.ts",
+        "fn": "r33",
+        "lines": [
+          2,
+          11
+        ]
+      }
+    ],
+    "status": "covered"
+  },
+  {
+    "clauseId": "C-23.22.170.E.11",
+    "requirementIds": [
+      "R-34",
+      "R-35"
+    ],
+    "testIds": [
+      "T-34-01",
+      "T-34-02",
+      "T-35-01"
+    ],
+    "code": [
+      {
+        "file": "rules/r34.ts",
+        "fn": "r34",
+        "lines": [
+          2,
+          11
+        ]
+      },
+      {
+        "file": "rules/r35.ts",
+        "fn": "r35",
+        "lines": [
+          2,
+          8
+        ]
+      }
+    ],
+    "status": "covered"
+  },
+  {
+    "clauseId": "C-23.22.170.E.12",
+    "requirementIds": [
+      "R-36",
+      "R-37"
+    ],
+    "testIds": [
+      "T-36-01",
+      "T-36-02",
+      "T-37-01",
+      "T-37-02",
+      "T-37-03",
+      "T-37-04"
+    ],
+    "code": [
+      {
+        "file": "rules/r36.ts",
+        "fn": "r36",
+        "lines": [
+          2,
+          11
+        ]
+      },
+      {
+        "file": "rules/r37.ts",
+        "fn": "r37",
+        "lines": [
+          2,
+          11
+        ]
+      }
+    ],
+    "status": "covered"
+  },
+  {
+    "clauseId": "C-23.22.170.E.13",
+    "requirementIds": [
+      "R-38"
+    ],
+    "testIds": [
+      "T-38-01",
+      "T-38-02"
+    ],
+    "code": [
+      {
+        "file": "rules/r38.ts",
+        "fn": "r38",
+        "lines": [
+          2,
+          11
+        ]
+      }
+    ],
+    "status": "covered"
+  },
+  {
+    "clauseId": "C-23.22.170.F",
+    "requirementIds": [],
+    "testIds": [],
+    "code": [],
+    "status": "non-operative"
+  },
+  {
+    "clauseId": "C-23.22.170.F.1",
+    "requirementIds": [
+      "R-39",
+      "R-40"
+    ],
+    "testIds": [
+      "T-39-01",
+      "T-39-02",
+      "T-39-03",
+      "T-39-04",
+      "T-40-01"
+    ],
+    "code": [
+      {
+        "file": "rules/r39.ts",
+        "fn": "r39",
+        "lines": [
+          2,
+          14
+        ]
+      },
+      {
+        "file": "rules/r40.ts",
+        "fn": "r40",
+        "lines": [
+          2,
+          8
+        ]
+      }
+    ],
+    "status": "covered"
+  },
+  {
+    "clauseId": "C-23.22.170.F.2",
+    "requirementIds": [
+      "R-27",
+      "R-41",
+      "R-42"
+    ],
+    "testIds": [
+      "T-27-01",
+      "T-27-02",
+      "T-27-03",
+      "T-41-01",
+      "T-42-01",
+      "T-42-02",
+      "T-42-03",
+      "T-42-04",
+      "T-42-05",
+      "T-42-06"
+    ],
+    "code": [
+      {
+        "file": "rules/r27.ts",
+        "fn": "r27",
+        "lines": [
+          2,
+          11
+        ]
+      },
+      {
+        "file": "rules/r41.ts",
+        "fn": "r41",
+        "lines": [
+          2,
+          8
+        ]
+      },
+      {
+        "file": "rules/r42.ts",
+        "fn": "r42",
+        "lines": [
+          2,
+          14
+        ]
+      }
+    ],
+    "status": "covered"
+  },
+  {
+    "clauseId": "C-23.22.170.F.3",
+    "requirementIds": [
+      "R-22",
+      "R-43",
+      "R-44"
+    ],
+    "testIds": [
+      "T-22-01",
+      "T-22-02",
+      "T-22-03",
+      "T-22-04",
+      "T-22-05",
+      "T-22-06",
+      "T-22-07",
+      "T-43-01",
+      "T-43-02",
+      "T-43-03",
+      "T-43-04",
+      "T-43-05",
+      "T-43-06",
+      "T-44-01",
+      "T-44-02",
+      "T-44-03",
+      "T-44-04",
+      "T-44-05"
+    ],
+    "code": [
+      {
+        "file": "rules/r22.ts",
+        "fn": "r22",
+        "lines": [
+          2,
+          13
+        ]
+      },
+      {
+        "file": "rules/r43.ts",
+        "fn": "r43",
+        "lines": [
+          2,
+          14
+        ]
+      },
+      {
+        "file": "rules/r44.ts",
+        "fn": "r44",
+        "lines": [
+          2,
+          14
+        ]
+      }
+    ],
+    "status": "covered"
+  },
+  {
+    "clauseId": "C-23.22.170.F.4",
+    "requirementIds": [
+      "R-37",
+      "R-45",
+      "R-46",
+      "R-47"
+    ],
+    "testIds": [
+      "T-37-01",
+      "T-37-02",
+      "T-37-03",
+      "T-37-04",
+      "T-45-01",
+      "T-45-02",
+      "T-45-03",
+      "T-46-01",
+      "T-47-01"
+    ],
+    "code": [
+      {
+        "file": "rules/r37.ts",
+        "fn": "r37",
+        "lines": [
+          2,
+          11
+        ]
+      },
+      {
+        "file": "rules/r45.ts",
+        "fn": "r45",
+        "lines": [
+          2,
+          14
+        ]
+      },
+      {
+        "file": "rules/r46.ts",
+        "fn": "r46",
+        "lines": [
+          2,
+          8
+        ]
+      },
+      {
+        "file": "rules/r47.ts",
+        "fn": "r47",
+        "lines": [
+          2,
+          8
+        ]
+      }
+    ],
+    "status": "covered"
+  },
+  {
+    "clauseId": "C-23.22.170.G",
+    "requirementIds": [],
+    "testIds": [],
+    "code": [],
+    "status": "non-operative"
+  },
+  {
+    "clauseId": "C-23.22.170.G.1",
+    "requirementIds": [],
+    "testIds": [],
+    "code": [],
+    "status": "non-operative"
+  },
+  {
+    "clauseId": "C-23.22.170.G.1.a",
+    "requirementIds": [
+      "R-48"
+    ],
+    "testIds": [
+      "T-48-01",
+      "T-48-02",
+      "T-48-03"
+    ],
+    "code": [
+      {
+        "file": "rules/r48.ts",
+        "fn": "r48",
+        "lines": [
+          2,
+          11
+        ]
+      }
+    ],
+    "status": "covered"
+  },
+  {
+    "clauseId": "C-23.22.170.G.1.b",
+    "requirementIds": [
+      "R-49",
+      "R-50"
+    ],
+    "testIds": [
+      "T-49-01",
+      "T-49-02",
+      "T-49-03",
+      "T-49-04",
+      "T-50-01",
+      "T-50-02",
+      "T-50-03",
+      "T-50-04"
+    ],
+    "code": [
+      {
+        "file": "rules/r49.ts",
+        "fn": "r49",
+        "lines": [
+          2,
+          13
+        ]
+      },
+      {
+        "file": "rules/r50.ts",
+        "fn": "r50",
+        "lines": [
+          2,
+          11
+        ]
+      }
+    ],
+    "status": "covered"
+  },
+  {
+    "clauseId": "C-23.22.170.G.1.c",
+    "requirementIds": [
+      "R-51",
+      "R-52"
+    ],
+    "testIds": [
+      "T-51-01",
+      "T-51-02",
+      "T-51-03",
+      "T-52-01",
+      "T-52-02",
+      "T-52-03"
+    ],
+    "code": [
+      {
+        "file": "rules/r51.ts",
+        "fn": "r51",
+        "lines": [
+          2,
+          11
+        ]
+      },
+      {
+        "file": "rules/r52.ts",
+        "fn": "r52",
+        "lines": [
+          2,
+          11
+        ]
+      }
+    ],
+    "status": "covered"
+  },
+  {
+    "clauseId": "C-23.22.170.G.1.d",
+    "requirementIds": [
+      "R-53"
+    ],
+    "testIds": [
+      "T-53-01",
+      "T-53-02"
+    ],
+    "code": [
+      {
+        "file": "rules/r53.ts",
+        "fn": "r53",
+        "lines": [
+          2,
+          11
+        ]
+      }
+    ],
+    "status": "covered"
+  },
+  {
+    "clauseId": "C-23.22.170.G.1.e",
+    "requirementIds": [
+      "R-54",
+      "R-55"
+    ],
+    "testIds": [
+      "T-54-01",
+      "T-54-02",
+      "T-54-03",
+      "T-54-04",
+      "T-55-01"
+    ],
+    "code": [
+      {
+        "file": "rules/r54.ts",
+        "fn": "r54",
+        "lines": [
+          2,
+          11
+        ]
+      },
+      {
+        "file": "rules/r55.ts",
+        "fn": "r55",
+        "lines": [
+          2,
+          8
+        ]
+      }
+    ],
+    "status": "covered"
+  },
+  {
+    "clauseId": "C-23.22.170.G.2",
+    "requirementIds": [],
+    "testIds": [],
+    "code": [],
+    "status": "non-operative"
+  },
+  {
+    "clauseId": "C-23.22.170.G.2.a",
+    "requirementIds": [
+      "R-56"
+    ],
+    "testIds": [
+      "T-56-01",
+      "T-56-02",
+      "T-56-03",
+      "T-56-04"
+    ],
+    "code": [
+      {
+        "file": "rules/r56.ts",
+        "fn": "r56",
+        "lines": [
+          2,
+          14
+        ]
+      }
+    ],
+    "status": "covered"
+  },
+  {
+    "clauseId": "C-23.22.170.G.2.b",
+    "requirementIds": [
+      "R-57"
+    ],
+    "testIds": [
+      "T-57-01"
+    ],
+    "code": [
+      {
+        "file": "rules/r57.ts",
+        "fn": "r57",
+        "lines": [
+          2,
+          8
+        ]
+      }
+    ],
+    "status": "covered"
+  },
+  {
+    "clauseId": "C-history",
+    "requirementIds": [],
+    "testIds": [],
+    "code": [],
+    "status": "non-operative"
+  }
+]
