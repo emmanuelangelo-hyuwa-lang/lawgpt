@@ -1,0 +1,16 @@
+https://example.com/FAKE-SAMPLE-LAW-DO-NOT-USE
+FAKE SAMPLE: Home Occupations (demo text, not a real law)
+Sec. 1. Home occupations.
+(A) Purpose. The purpose of this section is to demo the parser.
+(B) A home occupation is permitted in any dwelling, subject to the following:
+(1) No more than one person who does not reside in the home may be employed on site.
+(2) Customer visits shall not exceed six per day.
+(3) The business may use no more than twenty-five percent of the floor area
+of the dwelling, except that a licensed day care may use up to fifty percent.
+(4) No exterior sign is permitted, except one nameplate not exceeding
+two square feet.
+(5) Vehicles:
+(a) No more than one commercial vehicle may be parked at the home.
+(b) Outdoor storage of materials is prohibited unless screened from view.
+Sec. 2. Permit.
+(A) A home occupation permit is required before operation begins.

@@ -1,0 +1,18 @@
+export interface Ctx {
+  runDir: string;
+  lawPath: string;
+  sourceUrl: string;
+  lawLines: string[]; // raw lines of the law file, INCLUDING line 1 (the URL)
+}
+
+export interface StationResult {
+  ok: boolean;
+  counts: Record<string, number>;
+  message?: string; // why the gate failed
+}
+
+export interface Station {
+  id: string;
+  name: string;
+  run(ctx: Ctx): Promise<StationResult>;
+}
