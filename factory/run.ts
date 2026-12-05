@@ -8,6 +8,10 @@ type StationStatusT = z.infer<typeof StationStatus>;
 import { readCatches, setRunDir } from "./catches.js";
 import type { Ctx, Station } from "./stations/types.js";
 import { parseStation } from "./stations/01-parse.js";
+import { extractStation } from "./stations/02-extract.js";
+import { ambiguityStation } from "./stations/03-ambiguity.js";
+import { testsStation } from "./stations/04-tests.js";
+import { codegenStation } from "./stations/05-codegen.js";
 
 // All 8 stations in order. Later prompts fill in the implementations; unimplemented ones stay "pending".
 const ALL: { id: string; name: string }[] = [
@@ -20,7 +24,7 @@ const ALL: { id: string; name: string }[] = [
   { id: "7-trace", name: "Trace Auditor" },
   { id: "8-publish", name: "Publish" },
 ];
-const IMPLEMENTED: Station[] = [parseStation];
+const IMPLEMENTED: Station[] = [parseStation, extractStation, ambiguityStation, testsStation, codegenStation];
 
 function arg(name: string): string | undefined {
   const i = process.argv.indexOf(`--${name}`);
@@ -72,7 +76,7 @@ async function main() {
   };
   writeSummary();
 
-  const ctx: Ctx = { runDir, lawPath, sourceUrl, lawLines };
+  const ctx: Ctx = { runDir, lawPath, sourceUrl, lawLines, law };
   console.log(`run ${id} on ${lawPath} (model ${process.env.MODEL ?? "unset"})`);
 
   for (const st of stations) {

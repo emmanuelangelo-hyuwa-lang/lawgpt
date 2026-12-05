@@ -3,6 +3,7 @@ export interface Ctx {
   lawPath: string;
   sourceUrl: string;
   lawLines: string[]; // raw lines of the law file, INCLUDING line 1 (the URL)
+  law: { title: string; city: string; sourceUrl: string; version: string };
 }
 
 export interface StationResult {
