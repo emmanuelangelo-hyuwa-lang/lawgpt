@@ -5,7 +5,7 @@
     "kind": "positive",
     "input": {},
     "expectedPass": true,
-    "rationale": "The section applies to home occupations in \"any residential unit in the city regardless of the zoning designation,\" and this applicability statement imposes no condition that can be violated."
+    "rationale": "The statement that the section applies to home occupations in \"any residential unit in the city regardless of the zoning designation\" establishes scope without imposing a violable condition."
   },
   {
     "id": "T-02-01",
@@ -193,7 +193,7 @@
     "kind": "positive",
     "input": {},
     "expectedPass": true,
-    "rationale": "“Shall be operated in compliance with § 23.22.140” provides no evaluable conditions in this requirement, whose supplied logic is true."
+    "rationale": "“Family day care operations shall be operated in compliance with § 23.22.140” only refers to another section, so this requirement’s logic is true and no application input can violate it."
   },
   {
     "id": "T-06-01",
@@ -201,7 +201,7 @@
     "kind": "positive",
     "input": {},
     "expectedPass": true,
-    "rationale": "“Shall be operated in compliance with Chapter 5.92” provides no testable criteria or applicant fields here, and the supplied logic is true."
+    "rationale": "The requirement states operations must be “in compliance with Chapter 5.92,” but its logic is true and it provides no application fields that could establish a violation."
   },
   {
     "id": "T-07-01",
@@ -275,7 +275,7 @@
     "kind": "positive",
     "input": {},
     "expectedPass": true,
-    "rationale": "The prohibition on “other outdoor displays advertising the microenterprise home kitchen operation” cannot be evaluated with the available fields, and the supplied logic is true."
+    "rationale": "The logic is true because the available fields do not identify “other outdoor displays advertising the microenterprise home kitchen operation,” so no application can violate this requirement as represented."
   },
   {
     "id": "T-10-01",
@@ -283,7 +283,7 @@
     "kind": "positive",
     "input": {},
     "expectedPass": true,
-    "rationale": "The requirement states “shall be in compliance with Chapter 18.02,” but supplies no fields to evaluate that compliance and specifies logic as true."
+    "rationale": "The requirement states that an operation “shall be in compliance with Chapter 18.02,” but supplies no application fields or testable conditions and its logic is true."
   },
   {
     "id": "T-11-01",
@@ -311,7 +311,7 @@
     "kind": "positive",
     "input": {},
     "expectedPass": true,
-    "rationale": "The rule requires that the unit’s “residential appearance ... shall be maintained,” but no fields represent appearance or alterations, and the supplied logic is true."
+    "rationale": "The requirement states that the unit's residential appearance “shall be maintained,” but no available fields independently describe that appearance and the supplied logic is true."
   },
   {
     "id": "T-13-01",
@@ -749,7 +749,7 @@
       "clientVisitsBetween10pmAnd7am": false
     },
     "expectedPass": true,
-    "rationale": "No clients or customers visit during the prohibited period, satisfying 'shall not visit ... between the hours of 10:00 p.m. and 7:00 a.m.'"
+    "rationale": "The application complies because no client or customer visits during the prohibited period 'between the hours of 10:00 p.m. and 7:00 a.m.'"
   },
   {
     "id": "T-23-02",
@@ -759,7 +759,7 @@
       "clientVisitsBetween10pmAnd7am": true
     },
     "expectedPass": false,
-    "rationale": "A client or customer visiting during the prohibited period violates 'shall not visit ... between the hours of 10:00 p.m. and 7:00 a.m.'"
+    "rationale": "A client or customer visit during the specified period violates 'Clients or customers shall not visit.'"
   },
   {
     "id": "T-23-03",
@@ -769,7 +769,7 @@
       "clientVisitsBetween10pmAnd7am": true
     },
     "expectedPass": false,
-    "rationale": "A visit just inside the prohibited period, such as 10:01 p.m., violates 'shall not visit'; the supplied boolean cannot separately represent an exact endpoint."
+    "rationale": "A visit classified as just inside the prohibited period violates 'shall not visit'; the boolean field cannot separately represent exact clock-time boundaries."
   },
   {
     "id": "T-23-04",
@@ -779,27 +779,7 @@
       "clientVisitsBetween10pmAnd7am": false
     },
     "expectedPass": true,
-    "rationale": "Visits confined to just outside the prohibited period, such as 9:59 p.m., do not violate 'shall not visit ... between' the stated hours."
-  },
-  {
-    "id": "T-23-05",
-    "requirementId": "R-23",
-    "kind": "boundary",
-    "input": {
-      "clientVisitsBetween10pmAnd7am": true
-    },
-    "expectedPass": false,
-    "rationale": "A visit just inside the prohibited period, such as 6:59 a.m., violates 'shall not visit'; the supplied boolean cannot separately represent an exact endpoint."
-  },
-  {
-    "id": "T-23-06",
-    "requirementId": "R-23",
-    "kind": "boundary",
-    "input": {
-      "clientVisitsBetween10pmAnd7am": false
-    },
-    "expectedPass": true,
-    "rationale": "Visits confined to just outside the prohibited period, such as 7:01 a.m., do not violate 'shall not visit ... between' the stated hours."
+    "rationale": "A visit classified as just outside the prohibited period does not violate this restriction; the boolean field cannot separately represent exact clock-time boundaries."
   },
   {
     "id": "T-24-01",
@@ -867,7 +847,7 @@
     "kind": "positive",
     "input": {},
     "expectedPass": true,
-    "rationale": "The phrase \"except by mail, telephone, internet, or other mode of electronic communication\" permits these sales channels, but no field identifies the channel and the requirement's logic is always true."
+    "rationale": "The requirement permits sales \"by mail, telephone, internet, or other mode of electronic communication,\" and its logic is true with no application fields to evaluate."
   },
   {
     "id": "T-27-01",
@@ -925,7 +905,7 @@
     "kind": "positive",
     "input": {},
     "expectedPass": true,
-    "rationale": "No use of utilities “different from those normally provided for residential use” is represented by the available fields, and the supplied logic is true."
+    "rationale": "The requirement's logic is explicitly true and defines no applicant fields, so no application can violate it."
   },
   {
     "id": "T-30-01",
@@ -933,7 +913,7 @@
     "kind": "positive",
     "input": {},
     "expectedPass": true,
-    "rationale": "The supplied logic is true, and no available field can establish storage or use beyond the “types and quantities customarily found in connection with a dwelling unit.”"
+    "rationale": "The requirement's logic is explicitly true and there are no available fields, so no application can violate it."
   },
   {
     "id": "T-31-01",
@@ -961,7 +941,7 @@
     "kind": "positive",
     "input": {},
     "expectedPass": true,
-    "rationale": "The supplied logic is \"true\"; no fields are available to establish prohibited effects perceptible \"outside the dwelling unit\" in \"other than a detached single-unit dwelling.\""
+    "rationale": "The requirement's logic is explicitly true, so no application can violate it."
   },
   {
     "id": "T-33-01",
@@ -1039,7 +1019,7 @@
     "kind": "positive",
     "input": {},
     "expectedPass": true,
-    "rationale": "The supplied logic is \"true\", and no fields are available to represent traffic that \"creates the need for additional parking spaces\"."
+    "rationale": "The requirement's logic is explicitly true, so no application input can violate it."
   },
   {
     "id": "T-36-01",
@@ -1171,7 +1151,7 @@
     "kind": "positive",
     "input": {},
     "expectedPass": true,
-    "rationale": "The requirement says 'shall meet the respective health and safety standards,' but specifies no fields or conditions establishing a violation."
+    "rationale": "The requirement refers to health and safety standards “set forth in Cal. Health and Safety Code §§ 114365 et seq.” but provides no application fields or evaluable conditions, and its logic is true."
   },
   {
     "id": "T-41-01",
@@ -1179,7 +1159,7 @@
     "kind": "positive",
     "input": {},
     "expectedPass": true,
-    "rationale": "The supplied logic is true, and no fields identify sales outside the required limit to 'cottage food products.'"
+    "rationale": "The supplied logic is `true`, and no application fields are provided to evaluate the statement that sales are “limited to the sale of cottage food products.”"
   },
   {
     "id": "T-42-01",
@@ -1407,7 +1387,7 @@
     "kind": "positive",
     "input": {},
     "expectedPass": true,
-    "rationale": "The provision permits kitchen equipment “as needed to produce products for which the operation has received registration,” and no listed fields establish a violation."
+    "rationale": "The requirement states equipment may be employed “as needed to produce products for which the operation has received registration,” but its logic is true and no application fields can violate it."
   },
   {
     "id": "T-47-01",
@@ -1415,7 +1395,7 @@
     "kind": "positive",
     "input": {},
     "expectedPass": true,
-    "rationale": "The supplied logic is unconditionally true, and no fields are provided to assess whether equipment would 'change the residential character of the unit'."
+    "rationale": "The requirement's logic is explicitly true, so the statement that equipment must not 'change the residential character of the unit' cannot produce a violation from the available fields."
   },
   {
     "id": "T-48-01",
@@ -1653,7 +1633,7 @@
     "kind": "positive",
     "input": {},
     "expectedPass": true,
-    "rationale": "The definition states 'not including photographers; shoe and luggage repair; repair and fitting of clothes; and similar repair services' and supplies unconditional true logic with no applicant fields."
+    "rationale": "The requirement states exclusions ('not including photographers; shoe and luggage repair; repair and fitting of clothes; and similar repair services') and its logic is true, so no application can violate it."
   },
   {
     "id": "T-56-01",
@@ -1705,6 +1685,6 @@
     "kind": "positive",
     "input": {},
     "expectedPass": true,
-    "rationale": "The supplied logic is true, and no available field represents “services, operations, or activities associated with the primary function” occurring at the residence."
+    "rationale": "The requirement's logic is explicitly true, and no application fields are provided to evaluate whether primary-function activities occur at the residence."
   }
 ]

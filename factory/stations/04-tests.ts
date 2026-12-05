@@ -3,6 +3,7 @@
 import { join } from "node:path";
 import { z } from "zod";
 import type { Requirement, TestCase } from "../../contracts/types.js";
+import { logCatch } from "../catches.js";
 import { callJSON } from "../llm.js";
 import { Field, loadFields, loadPrompt, mapLimit, readJson, thresholds, writeJson } from "../util.js";
 import type { Ctx, Station, StationResult } from "./types.js";
@@ -53,15 +54,38 @@ export const testsStation: Station = {
         logic: req.logic, fields: req.fields, ambiguityResolution: req.ambiguity.resolution,
         fieldDefinitions: fields.filter((f) => req.fields.includes(f.name)).map(({ name, type, unit, options }) => ({ name, type, unit, options })),
       };
-      let note = "";
+      let note = req.logic.trim() === "true" && req.kind !== "exception"
+        ? "\n\nThis requirement's logic is simply `true` (it only points to another law or states a purpose, so nothing in an application can violate it). Write exactly ONE positive test with expectedPass true. Never write two tests with the same input."
+        : "";
       let tests: z.infer<typeof Out>["tests"] = [];
       for (let attempt = 0; attempt <= 2; attempt++) {
         const out = await callJSON(makeSchema(req, fields), system, JSON.stringify(view) + note, { station: "4-tests", requirementId: req.id });
         tests = out.tests;
+        const bad: string[] = [];
         const boundary = tests.filter((t) => t.kind === "boundary").length;
-        if (boundary >= needBoundary(req)) break;
-        note = `\n\nYour previous tests had only ${boundary} boundary tests. This requirement has ${thresholds(req.logic).length} numeric limit(s): write at least ${needBoundary(req)} boundary tests (just inside, exactly at, just outside each limit).`;
-        if (attempt === 2) problems.push(`${req.id}: only ${boundary} boundary tests, need ${needBoundary(req)}`);
+        if (boundary < needBoundary(req)) {
+          bad.push(`only ${boundary} boundary tests; this requirement has ${thresholds(req.logic).length} numeric limit(s), write at least ${needBoundary(req)} (just inside, exactly at, just outside each limit).`);
+        }
+        // Deterministic sanity checks: a test set that contradicts itself, or demands a failure from a rule that cannot fail.
+        const seen = new Map<string, boolean>();
+        let contradiction = false;
+        for (const t of tests) {
+          const key = JSON.stringify(Object.entries(t.input).sort(([a], [b]) => a.localeCompare(b)));
+          if (seen.has(key) && seen.get(key) !== t.expectedPass) contradiction = true;
+          seen.set(key, t.expectedPass);
+        }
+        const impossible = req.logic.trim() === "true" && req.kind !== "exception" && tests.some((t) => !t.expectedPass);
+        if (contradiction || impossible) {
+          bad.push(contradiction ? "two tests have the identical input but opposite expected results." : `the logic is simply "true" (nothing in the application can violate it), so no test may expect a failure; write one positive test.`);
+          logCatch({
+            station: "4-tests", type: "test_disputed", requirementId: req.id, clauseId: req.clauseIds[0],
+            summary: `The test writer produced impossible tests for ${req.citation} (${contradiction ? "a test contradicting another" : "a failure demanded from a rule that cannot fail"}); rejected and asked again.`,
+            evidence: JSON.stringify(tests.map((t) => ({ id: t.kind, input: t.input, expectedPass: t.expectedPass })), null, 2),
+          });
+        }
+        if (!bad.length) break;
+        note = `\n\nYour previous tests were rejected: ${bad.join(" ")}`;
+        if (attempt === 2) problems.push(`${req.id}: ${bad.join(" ")}`);
       }
       return { req, tests };
     });

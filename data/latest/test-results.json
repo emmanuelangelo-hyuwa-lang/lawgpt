@@ -380,16 +380,6 @@
     "got": true
   },
   {
-    "testId": "T-23-05",
-    "pass": true,
-    "got": false
-  },
-  {
-    "testId": "T-23-06",
-    "pass": true,
-    "got": true
-  },
-  {
     "testId": "T-24-01",
     "pass": true,
     "got": true
