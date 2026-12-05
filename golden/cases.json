@@ -1,1 +1,1054 @@
-[]
+[
+  {
+    "id": "G-01",
+    "input": {
+      "useCategory": "general",
+      "hasBusinessLicense": true,
+      "nonResidentWorkers": 0,
+      "roomsUsed": 1,
+      "floorAreaSqFt": 50,
+      "floorAreaPercentOfFloor": 12.5,
+      "activitiesOutsideUnit": false,
+      "outsideActivityIsCraftOrLimitedStorage": false,
+      "storageReducesParking": false,
+      "exteriorStorage": false,
+      "exteriorSigns": false,
+      "otherExteriorIndication": false,
+      "maxClientsAtOneTime": 0,
+      "clientVisitsBetween10pmAnd7am": false,
+      "productSalesOrDisplayOnSite": false,
+      "storesHazardousMaterials": false,
+      "changesFireOrOccupancyClass": false,
+      "nuisancePerceptibleAtLotLine": false,
+      "usesNonHouseholdEquipment": false,
+      "largestVehicleTons": 0,
+      "trafficOrDeliveriesExceedCustomary": false,
+      "hasCountyHealthPermit": false,
+      "cottageFoodClass": "none",
+      "cottageFoodAnnualSalesUsd": 0,
+      "cottageFoodFteEmployees": 0,
+      "cottageFoodEquipmentCausesHazardOrVentsToNeighbors": false
+    },
+    "expected": {
+      "decision": "approved",
+      "citations": []
+    },
+    "note": "Ordinary indoor home business with no listed violation."
+  },
+  {
+    "id": "G-02",
+    "input": {
+      "useCategory": "general",
+      "hasBusinessLicense": true,
+      "nonResidentWorkers": 1,
+      "roomsUsed": 1,
+      "floorAreaSqFt": 50,
+      "floorAreaPercentOfFloor": 12.5,
+      "activitiesOutsideUnit": false,
+      "outsideActivityIsCraftOrLimitedStorage": false,
+      "storageReducesParking": false,
+      "exteriorStorage": false,
+      "exteriorSigns": false,
+      "otherExteriorIndication": false,
+      "maxClientsAtOneTime": 0,
+      "clientVisitsBetween10pmAnd7am": false,
+      "productSalesOrDisplayOnSite": false,
+      "storesHazardousMaterials": false,
+      "changesFireOrOccupancyClass": false,
+      "nuisancePerceptibleAtLotLine": false,
+      "usesNonHouseholdEquipment": false,
+      "largestVehicleTons": 0,
+      "trafficOrDeliveriesExceedCustomary": false,
+      "hasCountyHealthPermit": false,
+      "cottageFoodClass": "none",
+      "cottageFoodAnnualSalesUsd": 0,
+      "cottageFoodFteEmployees": 0,
+      "cottageFoodEquipmentCausesHazardOrVentsToNeighbors": false
+    },
+    "expected": {
+      "decision": "corrections_needed",
+      "citations": [
+        "§23.22.170(E)(5)"
+      ]
+    },
+    "note": "One nonresident worker at the location violates (E)(5)."
+  },
+  {
+    "id": "G-03",
+    "input": {
+      "useCategory": "general",
+      "hasBusinessLicense": true,
+      "nonResidentWorkers": 2,
+      "roomsUsed": 1,
+      "floorAreaSqFt": 50,
+      "floorAreaPercentOfFloor": 12.5,
+      "activitiesOutsideUnit": false,
+      "outsideActivityIsCraftOrLimitedStorage": false,
+      "storageReducesParking": false,
+      "exteriorStorage": false,
+      "exteriorSigns": false,
+      "otherExteriorIndication": false,
+      "maxClientsAtOneTime": 0,
+      "clientVisitsBetween10pmAnd7am": false,
+      "productSalesOrDisplayOnSite": false,
+      "storesHazardousMaterials": false,
+      "changesFireOrOccupancyClass": false,
+      "nuisancePerceptibleAtLotLine": false,
+      "usesNonHouseholdEquipment": false,
+      "largestVehicleTons": 0,
+      "trafficOrDeliveriesExceedCustomary": false,
+      "hasCountyHealthPermit": false,
+      "cottageFoodClass": "none",
+      "cottageFoodAnnualSalesUsd": 0,
+      "cottageFoodFteEmployees": 0,
+      "cottageFoodEquipmentCausesHazardOrVentsToNeighbors": false
+    },
+    "expected": {
+      "decision": "corrections_needed",
+      "citations": [
+        "§23.22.170(E)(5)"
+      ]
+    },
+    "note": "Two nonresident workers violate (E)(5)."
+  },
+  {
+    "id": "G-04",
+    "input": {
+      "useCategory": "general",
+      "hasBusinessLicense": true,
+      "nonResidentWorkers": 0,
+      "roomsUsed": 1,
+      "floorAreaSqFt": 50,
+      "floorAreaPercentOfFloor": 12.5,
+      "activitiesOutsideUnit": false,
+      "outsideActivityIsCraftOrLimitedStorage": false,
+      "storageReducesParking": false,
+      "exteriorStorage": false,
+      "exteriorSigns": false,
+      "otherExteriorIndication": false,
+      "maxClientsAtOneTime": 3,
+      "clientVisitsBetween10pmAnd7am": false,
+      "productSalesOrDisplayOnSite": false,
+      "storesHazardousMaterials": false,
+      "changesFireOrOccupancyClass": false,
+      "nuisancePerceptibleAtLotLine": false,
+      "usesNonHouseholdEquipment": false,
+      "largestVehicleTons": 0,
+      "trafficOrDeliveriesExceedCustomary": false,
+      "hasCountyHealthPermit": false,
+      "cottageFoodClass": "none",
+      "cottageFoodAnnualSalesUsd": 0,
+      "cottageFoodFteEmployees": 0,
+      "cottageFoodEquipmentCausesHazardOrVentsToNeighbors": false
+    },
+    "expected": {
+      "decision": "approved",
+      "citations": []
+    },
+    "note": "Three clients at once meets the maximum in (E)(6)(b)."
+  },
+  {
+    "id": "G-05",
+    "input": {
+      "useCategory": "general",
+      "hasBusinessLicense": true,
+      "nonResidentWorkers": 0,
+      "roomsUsed": 1,
+      "floorAreaSqFt": 50,
+      "floorAreaPercentOfFloor": 12.5,
+      "activitiesOutsideUnit": false,
+      "outsideActivityIsCraftOrLimitedStorage": false,
+      "storageReducesParking": false,
+      "exteriorStorage": false,
+      "exteriorSigns": false,
+      "otherExteriorIndication": false,
+      "maxClientsAtOneTime": 4,
+      "clientVisitsBetween10pmAnd7am": false,
+      "productSalesOrDisplayOnSite": false,
+      "storesHazardousMaterials": false,
+      "changesFireOrOccupancyClass": false,
+      "nuisancePerceptibleAtLotLine": false,
+      "usesNonHouseholdEquipment": false,
+      "largestVehicleTons": 0,
+      "trafficOrDeliveriesExceedCustomary": false,
+      "hasCountyHealthPermit": false,
+      "cottageFoodClass": "none",
+      "cottageFoodAnnualSalesUsd": 0,
+      "cottageFoodFteEmployees": 0,
+      "cottageFoodEquipmentCausesHazardOrVentsToNeighbors": false
+    },
+    "expected": {
+      "decision": "corrections_needed",
+      "citations": [
+        "§23.22.170(E)(6)(b)"
+      ]
+    },
+    "note": "Four clients at once exceeds three in (E)(6)(b)."
+  },
+  {
+    "id": "G-06",
+    "input": {
+      "useCategory": "general",
+      "hasBusinessLicense": true,
+      "nonResidentWorkers": 0,
+      "roomsUsed": 1,
+      "floorAreaSqFt": 50,
+      "floorAreaPercentOfFloor": 12.5,
+      "activitiesOutsideUnit": false,
+      "outsideActivityIsCraftOrLimitedStorage": false,
+      "storageReducesParking": false,
+      "exteriorStorage": false,
+      "exteriorSigns": false,
+      "otherExteriorIndication": false,
+      "maxClientsAtOneTime": 1,
+      "clientVisitsBetween10pmAnd7am": true,
+      "productSalesOrDisplayOnSite": false,
+      "storesHazardousMaterials": false,
+      "changesFireOrOccupancyClass": false,
+      "nuisancePerceptibleAtLotLine": false,
+      "usesNonHouseholdEquipment": false,
+      "largestVehicleTons": 0,
+      "trafficOrDeliveriesExceedCustomary": false,
+      "hasCountyHealthPermit": false,
+      "cottageFoodClass": "none",
+      "cottageFoodAnnualSalesUsd": 0,
+      "cottageFoodFteEmployees": 0,
+      "cottageFoodEquipmentCausesHazardOrVentsToNeighbors": false
+    },
+    "expected": {
+      "decision": "corrections_needed",
+      "citations": [
+        "§23.22.170(E)(6)(a)"
+      ]
+    },
+    "note": "A client visits during the barred interval in (E)(6)(a)."
+  },
+  {
+    "id": "G-07",
+    "input": {
+      "useCategory": "general",
+      "hasBusinessLicense": true,
+      "nonResidentWorkers": 0,
+      "roomsUsed": 1,
+      "floorAreaSqFt": 50,
+      "floorAreaPercentOfFloor": 12.5,
+      "activitiesOutsideUnit": false,
+      "outsideActivityIsCraftOrLimitedStorage": false,
+      "storageReducesParking": false,
+      "exteriorStorage": false,
+      "exteriorSigns": false,
+      "otherExteriorIndication": false,
+      "maxClientsAtOneTime": 3,
+      "clientVisitsBetween10pmAnd7am": true,
+      "productSalesOrDisplayOnSite": false,
+      "storesHazardousMaterials": false,
+      "changesFireOrOccupancyClass": false,
+      "nuisancePerceptibleAtLotLine": false,
+      "usesNonHouseholdEquipment": false,
+      "largestVehicleTons": 0,
+      "trafficOrDeliveriesExceedCustomary": false,
+      "hasCountyHealthPermit": false,
+      "cottageFoodClass": "none",
+      "cottageFoodAnnualSalesUsd": 0,
+      "cottageFoodFteEmployees": 0,
+      "cottageFoodEquipmentCausesHazardOrVentsToNeighbors": false
+    },
+    "expected": {
+      "decision": "corrections_needed",
+      "citations": [
+        "§23.22.170(E)(6)(a)"
+      ]
+    },
+    "note": "Three at once is allowed, but a visit during barred hours violates (E)(6)(a)."
+  },
+  {
+    "id": "G-08",
+    "input": {
+      "useCategory": "general",
+      "hasBusinessLicense": true,
+      "nonResidentWorkers": 0,
+      "roomsUsed": 2,
+      "floorAreaSqFt": 50,
+      "floorAreaPercentOfFloor": 12.5,
+      "activitiesOutsideUnit": false,
+      "outsideActivityIsCraftOrLimitedStorage": false,
+      "storageReducesParking": false,
+      "exteriorStorage": false,
+      "exteriorSigns": false,
+      "otherExteriorIndication": false,
+      "maxClientsAtOneTime": 0,
+      "clientVisitsBetween10pmAnd7am": false,
+      "productSalesOrDisplayOnSite": false,
+      "storesHazardousMaterials": false,
+      "changesFireOrOccupancyClass": false,
+      "nuisancePerceptibleAtLotLine": false,
+      "usesNonHouseholdEquipment": false,
+      "largestVehicleTons": 0,
+      "trafficOrDeliveriesExceedCustomary": false,
+      "hasCountyHealthPermit": false,
+      "cottageFoodClass": "none",
+      "cottageFoodAnnualSalesUsd": 0,
+      "cottageFoodFteEmployees": 0,
+      "cottageFoodEquipmentCausesHazardOrVentsToNeighbors": false
+    },
+    "expected": {
+      "decision": "corrections_needed",
+      "citations": [
+        "§23.22.170(E)(3)"
+      ]
+    },
+    "note": "Two rooms violate the one-room restriction in (E)(3)."
+  },
+  {
+    "id": "G-09",
+    "input": {
+      "useCategory": "general",
+      "hasBusinessLicense": true,
+      "nonResidentWorkers": 0,
+      "roomsUsed": 1,
+      "floorAreaSqFt": 100,
+      "floorAreaPercentOfFloor": 25,
+      "activitiesOutsideUnit": false,
+      "outsideActivityIsCraftOrLimitedStorage": false,
+      "storageReducesParking": false,
+      "exteriorStorage": false,
+      "exteriorSigns": false,
+      "otherExteriorIndication": false,
+      "maxClientsAtOneTime": 0,
+      "clientVisitsBetween10pmAnd7am": false,
+      "productSalesOrDisplayOnSite": false,
+      "storesHazardousMaterials": false,
+      "changesFireOrOccupancyClass": false,
+      "nuisancePerceptibleAtLotLine": false,
+      "usesNonHouseholdEquipment": false,
+      "largestVehicleTons": 0,
+      "trafficOrDeliveriesExceedCustomary": false,
+      "hasCountyHealthPermit": false,
+      "cottageFoodClass": "none",
+      "cottageFoodAnnualSalesUsd": 0,
+      "cottageFoodFteEmployees": 0,
+      "cottageFoodEquipmentCausesHazardOrVentsToNeighbors": false
+    },
+    "expected": {
+      "decision": "approved",
+      "citations": []
+    },
+    "note": "The use is exactly at both area limits in (E)(3)."
+  },
+  {
+    "id": "G-10",
+    "input": {
+      "useCategory": "general",
+      "hasBusinessLicense": true,
+      "nonResidentWorkers": 0,
+      "roomsUsed": 1,
+      "floorAreaSqFt": 100.01,
+      "floorAreaPercentOfFloor": 25,
+      "activitiesOutsideUnit": false,
+      "outsideActivityIsCraftOrLimitedStorage": false,
+      "storageReducesParking": false,
+      "exteriorStorage": false,
+      "exteriorSigns": false,
+      "otherExteriorIndication": false,
+      "maxClientsAtOneTime": 0,
+      "clientVisitsBetween10pmAnd7am": false,
+      "productSalesOrDisplayOnSite": false,
+      "storesHazardousMaterials": false,
+      "changesFireOrOccupancyClass": false,
+      "nuisancePerceptibleAtLotLine": false,
+      "usesNonHouseholdEquipment": false,
+      "largestVehicleTons": 0,
+      "trafficOrDeliveriesExceedCustomary": false,
+      "hasCountyHealthPermit": false,
+      "cottageFoodClass": "none",
+      "cottageFoodAnnualSalesUsd": 0,
+      "cottageFoodFteEmployees": 0,
+      "cottageFoodEquipmentCausesHazardOrVentsToNeighbors": false
+    },
+    "expected": {
+      "decision": "corrections_needed",
+      "citations": [
+        "§23.22.170(E)(3)"
+      ]
+    },
+    "note": "Area exceeds 100 square feet in (E)(3)."
+  },
+  {
+    "id": "G-11",
+    "input": {
+      "useCategory": "general",
+      "hasBusinessLicense": true,
+      "nonResidentWorkers": 0,
+      "roomsUsed": 1,
+      "floorAreaSqFt": 80,
+      "floorAreaPercentOfFloor": 25,
+      "activitiesOutsideUnit": false,
+      "outsideActivityIsCraftOrLimitedStorage": false,
+      "storageReducesParking": false,
+      "exteriorStorage": false,
+      "exteriorSigns": false,
+      "otherExteriorIndication": false,
+      "maxClientsAtOneTime": 0,
+      "clientVisitsBetween10pmAnd7am": false,
+      "productSalesOrDisplayOnSite": false,
+      "storesHazardousMaterials": false,
+      "changesFireOrOccupancyClass": false,
+      "nuisancePerceptibleAtLotLine": false,
+      "usesNonHouseholdEquipment": false,
+      "largestVehicleTons": 0,
+      "trafficOrDeliveriesExceedCustomary": false,
+      "hasCountyHealthPermit": false,
+      "cottageFoodClass": "none",
+      "cottageFoodAnnualSalesUsd": 0,
+      "cottageFoodFteEmployees": 0,
+      "cottageFoodEquipmentCausesHazardOrVentsToNeighbors": false
+    },
+    "expected": {
+      "decision": "approved",
+      "citations": []
+    },
+    "note": "Area is exactly 25 percent and below 100 square feet under (E)(3)."
+  },
+  {
+    "id": "G-12",
+    "input": {
+      "useCategory": "general",
+      "hasBusinessLicense": true,
+      "nonResidentWorkers": 0,
+      "roomsUsed": 1,
+      "floorAreaSqFt": 80,
+      "floorAreaPercentOfFloor": 25.1,
+      "activitiesOutsideUnit": false,
+      "outsideActivityIsCraftOrLimitedStorage": false,
+      "storageReducesParking": false,
+      "exteriorStorage": false,
+      "exteriorSigns": false,
+      "otherExteriorIndication": false,
+      "maxClientsAtOneTime": 0,
+      "clientVisitsBetween10pmAnd7am": false,
+      "productSalesOrDisplayOnSite": false,
+      "storesHazardousMaterials": false,
+      "changesFireOrOccupancyClass": false,
+      "nuisancePerceptibleAtLotLine": false,
+      "usesNonHouseholdEquipment": false,
+      "largestVehicleTons": 0,
+      "trafficOrDeliveriesExceedCustomary": false,
+      "hasCountyHealthPermit": false,
+      "cottageFoodClass": "none",
+      "cottageFoodAnnualSalesUsd": 0,
+      "cottageFoodFteEmployees": 0,
+      "cottageFoodEquipmentCausesHazardOrVentsToNeighbors": false
+    },
+    "expected": {
+      "decision": "corrections_needed",
+      "citations": [
+        "§23.22.170(E)(3)"
+      ]
+    },
+    "note": "Area exceeds 25 percent of one floor under (E)(3)."
+  },
+  {
+    "id": "G-13",
+    "input": {
+      "useCategory": "general",
+      "hasBusinessLicense": true,
+      "nonResidentWorkers": 0,
+      "roomsUsed": 1,
+      "floorAreaSqFt": 50,
+      "floorAreaPercentOfFloor": 12.5,
+      "activitiesOutsideUnit": false,
+      "outsideActivityIsCraftOrLimitedStorage": false,
+      "storageReducesParking": false,
+      "exteriorStorage": false,
+      "exteriorSigns": true,
+      "otherExteriorIndication": false,
+      "maxClientsAtOneTime": 0,
+      "clientVisitsBetween10pmAnd7am": false,
+      "productSalesOrDisplayOnSite": false,
+      "storesHazardousMaterials": false,
+      "changesFireOrOccupancyClass": false,
+      "nuisancePerceptibleAtLotLine": false,
+      "usesNonHouseholdEquipment": false,
+      "largestVehicleTons": 0,
+      "trafficOrDeliveriesExceedCustomary": false,
+      "hasCountyHealthPermit": false,
+      "cottageFoodClass": "none",
+      "cottageFoodAnnualSalesUsd": 0,
+      "cottageFoodFteEmployees": 0,
+      "cottageFoodEquipmentCausesHazardOrVentsToNeighbors": false
+    },
+    "expected": {
+      "decision": "corrections_needed",
+      "citations": [
+        "§23.22.170(E)(13)"
+      ]
+    },
+    "note": "A home-occupation sign violates (E)(13)."
+  },
+  {
+    "id": "G-14",
+    "input": {
+      "useCategory": "general",
+      "hasBusinessLicense": true,
+      "nonResidentWorkers": 0,
+      "roomsUsed": 1,
+      "floorAreaSqFt": 50,
+      "floorAreaPercentOfFloor": 12.5,
+      "activitiesOutsideUnit": false,
+      "outsideActivityIsCraftOrLimitedStorage": false,
+      "storageReducesParking": false,
+      "exteriorStorage": false,
+      "exteriorSigns": false,
+      "otherExteriorIndication": true,
+      "maxClientsAtOneTime": 0,
+      "clientVisitsBetween10pmAnd7am": false,
+      "productSalesOrDisplayOnSite": false,
+      "storesHazardousMaterials": false,
+      "changesFireOrOccupancyClass": false,
+      "nuisancePerceptibleAtLotLine": false,
+      "usesNonHouseholdEquipment": false,
+      "largestVehicleTons": 0,
+      "trafficOrDeliveriesExceedCustomary": false,
+      "hasCountyHealthPermit": false,
+      "cottageFoodClass": "none",
+      "cottageFoodAnnualSalesUsd": 0,
+      "cottageFoodFteEmployees": 0,
+      "cottageFoodEquipmentCausesHazardOrVentsToNeighbors": false
+    },
+    "expected": {
+      "decision": "corrections_needed",
+      "citations": [
+        "§23.22.170(E)(1)"
+      ]
+    },
+    "note": "An exterior indication violates (E)(1)."
+  },
+  {
+    "id": "G-15",
+    "input": {
+      "useCategory": "general",
+      "hasBusinessLicense": true,
+      "nonResidentWorkers": 0,
+      "roomsUsed": 1,
+      "floorAreaSqFt": 50,
+      "floorAreaPercentOfFloor": 12.5,
+      "activitiesOutsideUnit": false,
+      "outsideActivityIsCraftOrLimitedStorage": false,
+      "storageReducesParking": false,
+      "exteriorStorage": true,
+      "exteriorSigns": false,
+      "otherExteriorIndication": false,
+      "maxClientsAtOneTime": 0,
+      "clientVisitsBetween10pmAnd7am": false,
+      "productSalesOrDisplayOnSite": false,
+      "storesHazardousMaterials": false,
+      "changesFireOrOccupancyClass": false,
+      "nuisancePerceptibleAtLotLine": false,
+      "usesNonHouseholdEquipment": false,
+      "largestVehicleTons": 0,
+      "trafficOrDeliveriesExceedCustomary": false,
+      "hasCountyHealthPermit": false,
+      "cottageFoodClass": "none",
+      "cottageFoodAnnualSalesUsd": 0,
+      "cottageFoodFteEmployees": 0,
+      "cottageFoodEquipmentCausesHazardOrVentsToNeighbors": false
+    },
+    "expected": {
+      "decision": "corrections_needed",
+      "citations": [
+        "§23.22.170(E)(4)"
+      ]
+    },
+    "note": "Exterior storage violates (E)(4)."
+  },
+  {
+    "id": "G-16",
+    "input": {
+      "useCategory": "general",
+      "hasBusinessLicense": true,
+      "nonResidentWorkers": 0,
+      "roomsUsed": 1,
+      "floorAreaSqFt": 50,
+      "floorAreaPercentOfFloor": 12.5,
+      "activitiesOutsideUnit": true,
+      "outsideActivityIsCraftOrLimitedStorage": true,
+      "storageReducesParking": false,
+      "exteriorStorage": false,
+      "exteriorSigns": false,
+      "otherExteriorIndication": false,
+      "maxClientsAtOneTime": 0,
+      "clientVisitsBetween10pmAnd7am": false,
+      "productSalesOrDisplayOnSite": false,
+      "storesHazardousMaterials": false,
+      "changesFireOrOccupancyClass": false,
+      "nuisancePerceptibleAtLotLine": false,
+      "usesNonHouseholdEquipment": false,
+      "largestVehicleTons": 0,
+      "trafficOrDeliveriesExceedCustomary": false,
+      "hasCountyHealthPermit": false,
+      "cottageFoodClass": "none",
+      "cottageFoodAnnualSalesUsd": 0,
+      "cottageFoodFteEmployees": 0,
+      "cottageFoodEquipmentCausesHazardOrVentsToNeighbors": false
+    },
+    "expected": {
+      "decision": "approved",
+      "citations": []
+    },
+    "note": "Small craft assembly in a garage is the express exception in (E)(2)."
+  },
+  {
+    "id": "G-17",
+    "input": {
+      "useCategory": "general",
+      "hasBusinessLicense": true,
+      "nonResidentWorkers": 0,
+      "roomsUsed": 1,
+      "floorAreaSqFt": 50,
+      "floorAreaPercentOfFloor": 12.5,
+      "activitiesOutsideUnit": true,
+      "outsideActivityIsCraftOrLimitedStorage": false,
+      "storageReducesParking": false,
+      "exteriorStorage": false,
+      "exteriorSigns": false,
+      "otherExteriorIndication": false,
+      "maxClientsAtOneTime": 0,
+      "clientVisitsBetween10pmAnd7am": false,
+      "productSalesOrDisplayOnSite": false,
+      "storesHazardousMaterials": false,
+      "changesFireOrOccupancyClass": false,
+      "nuisancePerceptibleAtLotLine": false,
+      "usesNonHouseholdEquipment": false,
+      "largestVehicleTons": 0,
+      "trafficOrDeliveriesExceedCustomary": false,
+      "hasCountyHealthPermit": false,
+      "cottageFoodClass": "none",
+      "cottageFoodAnnualSalesUsd": 0,
+      "cottageFoodFteEmployees": 0,
+      "cottageFoodEquipmentCausesHazardOrVentsToNeighbors": false
+    },
+    "expected": {
+      "decision": "corrections_needed",
+      "citations": [
+        "§23.22.170(E)(2)"
+      ]
+    },
+    "note": "Business activity outside the unit without the (E)(2) exception."
+  },
+  {
+    "id": "G-18",
+    "input": {
+      "useCategory": "general",
+      "hasBusinessLicense": true,
+      "nonResidentWorkers": 0,
+      "roomsUsed": 1,
+      "floorAreaSqFt": 50,
+      "floorAreaPercentOfFloor": 12.5,
+      "activitiesOutsideUnit": true,
+      "outsideActivityIsCraftOrLimitedStorage": true,
+      "storageReducesParking": true,
+      "exteriorStorage": false,
+      "exteriorSigns": false,
+      "otherExteriorIndication": false,
+      "maxClientsAtOneTime": 0,
+      "clientVisitsBetween10pmAnd7am": false,
+      "productSalesOrDisplayOnSite": false,
+      "storesHazardousMaterials": false,
+      "changesFireOrOccupancyClass": false,
+      "nuisancePerceptibleAtLotLine": false,
+      "usesNonHouseholdEquipment": false,
+      "largestVehicleTons": 0,
+      "trafficOrDeliveriesExceedCustomary": false,
+      "hasCountyHealthPermit": false,
+      "cottageFoodClass": "none",
+      "cottageFoodAnnualSalesUsd": 0,
+      "cottageFoodFteEmployees": 0,
+      "cottageFoodEquipmentCausesHazardOrVentsToNeighbors": false
+    },
+    "expected": {
+      "decision": "corrections_needed",
+      "citations": [
+        "§23.22.170(E)(2)"
+      ]
+    },
+    "note": "Storage reducing parking fails the condition in (E)(2)."
+  },
+  {
+    "id": "G-19",
+    "input": {
+      "useCategory": "general",
+      "hasBusinessLicense": true,
+      "nonResidentWorkers": 0,
+      "roomsUsed": 1,
+      "floorAreaSqFt": 50,
+      "floorAreaPercentOfFloor": 12.5,
+      "activitiesOutsideUnit": false,
+      "outsideActivityIsCraftOrLimitedStorage": false,
+      "storageReducesParking": false,
+      "exteriorStorage": false,
+      "exteriorSigns": false,
+      "otherExteriorIndication": false,
+      "maxClientsAtOneTime": 0,
+      "clientVisitsBetween10pmAnd7am": false,
+      "productSalesOrDisplayOnSite": true,
+      "storesHazardousMaterials": false,
+      "changesFireOrOccupancyClass": false,
+      "nuisancePerceptibleAtLotLine": false,
+      "usesNonHouseholdEquipment": false,
+      "largestVehicleTons": 0,
+      "trafficOrDeliveriesExceedCustomary": false,
+      "hasCountyHealthPermit": false,
+      "cottageFoodClass": "none",
+      "cottageFoodAnnualSalesUsd": 0,
+      "cottageFoodFteEmployees": 0,
+      "cottageFoodEquipmentCausesHazardOrVentsToNeighbors": false
+    },
+    "expected": {
+      "decision": "corrections_needed",
+      "citations": [
+        "§23.22.170(E)(7)"
+      ]
+    },
+    "note": "Direct on-site display or sale violates (E)(7)."
+  },
+  {
+    "id": "G-20",
+    "input": {
+      "useCategory": "cottage_food",
+      "hasBusinessLicense": true,
+      "nonResidentWorkers": 0,
+      "roomsUsed": 1,
+      "floorAreaSqFt": 50,
+      "floorAreaPercentOfFloor": 12.5,
+      "activitiesOutsideUnit": false,
+      "outsideActivityIsCraftOrLimitedStorage": false,
+      "storageReducesParking": false,
+      "exteriorStorage": false,
+      "exteriorSigns": false,
+      "otherExteriorIndication": false,
+      "maxClientsAtOneTime": 0,
+      "clientVisitsBetween10pmAnd7am": false,
+      "productSalesOrDisplayOnSite": false,
+      "storesHazardousMaterials": false,
+      "changesFireOrOccupancyClass": false,
+      "nuisancePerceptibleAtLotLine": false,
+      "usesNonHouseholdEquipment": false,
+      "largestVehicleTons": 0,
+      "trafficOrDeliveriesExceedCustomary": false,
+      "hasCountyHealthPermit": false,
+      "cottageFoodClass": "A",
+      "cottageFoodAnnualSalesUsd": 50000,
+      "cottageFoodFteEmployees": 0,
+      "cottageFoodEquipmentCausesHazardOrVentsToNeighbors": false
+    },
+    "expected": {
+      "decision": "approved",
+      "citations": []
+    },
+    "note": "Registered cottage food at the (F)(2) gross annual sales cap."
+  },
+  {
+    "id": "G-21",
+    "input": {
+      "useCategory": "cottage_food",
+      "hasBusinessLicense": true,
+      "nonResidentWorkers": 0,
+      "roomsUsed": 1,
+      "floorAreaSqFt": 50,
+      "floorAreaPercentOfFloor": 12.5,
+      "activitiesOutsideUnit": false,
+      "outsideActivityIsCraftOrLimitedStorage": false,
+      "storageReducesParking": false,
+      "exteriorStorage": false,
+      "exteriorSigns": false,
+      "otherExteriorIndication": false,
+      "maxClientsAtOneTime": 0,
+      "clientVisitsBetween10pmAnd7am": false,
+      "productSalesOrDisplayOnSite": false,
+      "storesHazardousMaterials": false,
+      "changesFireOrOccupancyClass": false,
+      "nuisancePerceptibleAtLotLine": false,
+      "usesNonHouseholdEquipment": false,
+      "largestVehicleTons": 0,
+      "trafficOrDeliveriesExceedCustomary": false,
+      "hasCountyHealthPermit": false,
+      "cottageFoodClass": "B",
+      "cottageFoodAnnualSalesUsd": 50000.01,
+      "cottageFoodFteEmployees": 0,
+      "cottageFoodEquipmentCausesHazardOrVentsToNeighbors": false
+    },
+    "expected": {
+      "decision": "corrections_needed",
+      "citations": [
+        "§23.22.170(F)(2)"
+      ]
+    },
+    "note": "Cottage food gross annual sales exceed (F)(2)."
+  },
+  {
+    "id": "G-22",
+    "input": {
+      "useCategory": "cottage_food",
+      "hasBusinessLicense": true,
+      "nonResidentWorkers": 0,
+      "roomsUsed": 1,
+      "floorAreaSqFt": 50,
+      "floorAreaPercentOfFloor": 12.5,
+      "activitiesOutsideUnit": false,
+      "outsideActivityIsCraftOrLimitedStorage": false,
+      "storageReducesParking": false,
+      "exteriorStorage": false,
+      "exteriorSigns": false,
+      "otherExteriorIndication": false,
+      "maxClientsAtOneTime": 0,
+      "clientVisitsBetween10pmAnd7am": false,
+      "productSalesOrDisplayOnSite": false,
+      "storesHazardousMaterials": false,
+      "changesFireOrOccupancyClass": false,
+      "nuisancePerceptibleAtLotLine": false,
+      "usesNonHouseholdEquipment": false,
+      "largestVehicleTons": 0,
+      "trafficOrDeliveriesExceedCustomary": false,
+      "hasCountyHealthPermit": false,
+      "cottageFoodClass": "A",
+      "cottageFoodAnnualSalesUsd": 0,
+      "cottageFoodFteEmployees": 1,
+      "cottageFoodEquipmentCausesHazardOrVentsToNeighbors": false
+    },
+    "expected": {
+      "decision": "approved",
+      "citations": []
+    },
+    "note": "One cottage-food FTE is permitted by (F)(3)."
+  },
+  {
+    "id": "G-23",
+    "input": {
+      "useCategory": "cottage_food",
+      "hasBusinessLicense": true,
+      "nonResidentWorkers": 0,
+      "roomsUsed": 1,
+      "floorAreaSqFt": 50,
+      "floorAreaPercentOfFloor": 12.5,
+      "activitiesOutsideUnit": false,
+      "outsideActivityIsCraftOrLimitedStorage": false,
+      "storageReducesParking": false,
+      "exteriorStorage": false,
+      "exteriorSigns": false,
+      "otherExteriorIndication": false,
+      "maxClientsAtOneTime": 0,
+      "clientVisitsBetween10pmAnd7am": false,
+      "productSalesOrDisplayOnSite": false,
+      "storesHazardousMaterials": false,
+      "changesFireOrOccupancyClass": false,
+      "nuisancePerceptibleAtLotLine": false,
+      "usesNonHouseholdEquipment": false,
+      "largestVehicleTons": 0,
+      "trafficOrDeliveriesExceedCustomary": false,
+      "hasCountyHealthPermit": false,
+      "cottageFoodClass": "A",
+      "cottageFoodAnnualSalesUsd": 0,
+      "cottageFoodFteEmployees": 1.1,
+      "cottageFoodEquipmentCausesHazardOrVentsToNeighbors": false
+    },
+    "expected": {
+      "decision": "corrections_needed",
+      "citations": [
+        "§23.22.170(F)(3)"
+      ]
+    },
+    "note": "Cottage-food FTE exceeds one under (F)(3)."
+  },
+  {
+    "id": "G-24",
+    "input": {
+      "useCategory": "cottage_food",
+      "hasBusinessLicense": true,
+      "nonResidentWorkers": 0,
+      "roomsUsed": 1,
+      "floorAreaSqFt": 50,
+      "floorAreaPercentOfFloor": 12.5,
+      "activitiesOutsideUnit": false,
+      "outsideActivityIsCraftOrLimitedStorage": false,
+      "storageReducesParking": false,
+      "exteriorStorage": false,
+      "exteriorSigns": false,
+      "otherExteriorIndication": false,
+      "maxClientsAtOneTime": 0,
+      "clientVisitsBetween10pmAnd7am": false,
+      "productSalesOrDisplayOnSite": false,
+      "storesHazardousMaterials": false,
+      "changesFireOrOccupancyClass": false,
+      "nuisancePerceptibleAtLotLine": false,
+      "usesNonHouseholdEquipment": false,
+      "largestVehicleTons": 0,
+      "trafficOrDeliveriesExceedCustomary": false,
+      "hasCountyHealthPermit": false,
+      "cottageFoodClass": "none",
+      "cottageFoodAnnualSalesUsd": 0,
+      "cottageFoodFteEmployees": 0,
+      "cottageFoodEquipmentCausesHazardOrVentsToNeighbors": false
+    },
+    "expected": {
+      "decision": "corrections_needed",
+      "citations": [
+        "§23.22.170(F)(1)"
+      ]
+    },
+    "note": "Cottage food lacks Class A or B registration required by (F)(1)."
+  },
+  {
+    "id": "G-25",
+    "input": {
+      "useCategory": "cottage_food",
+      "hasBusinessLicense": true,
+      "nonResidentWorkers": 0,
+      "roomsUsed": 1,
+      "floorAreaSqFt": 50,
+      "floorAreaPercentOfFloor": 12.5,
+      "activitiesOutsideUnit": false,
+      "outsideActivityIsCraftOrLimitedStorage": false,
+      "storageReducesParking": false,
+      "exteriorStorage": false,
+      "exteriorSigns": false,
+      "otherExteriorIndication": false,
+      "maxClientsAtOneTime": 0,
+      "clientVisitsBetween10pmAnd7am": false,
+      "productSalesOrDisplayOnSite": false,
+      "storesHazardousMaterials": false,
+      "changesFireOrOccupancyClass": false,
+      "nuisancePerceptibleAtLotLine": false,
+      "usesNonHouseholdEquipment": false,
+      "largestVehicleTons": 0,
+      "trafficOrDeliveriesExceedCustomary": false,
+      "hasCountyHealthPermit": false,
+      "cottageFoodClass": "B",
+      "cottageFoodAnnualSalesUsd": 0,
+      "cottageFoodFteEmployees": 1,
+      "cottageFoodEquipmentCausesHazardOrVentsToNeighbors": false
+    },
+    "expected": {
+      "decision": "approved",
+      "citations": []
+    },
+    "note": "The cottage-food employee exception in (E)(5) and (F)(3) applies."
+  },
+  {
+    "id": "G-26",
+    "input": {
+      "useCategory": "general",
+      "hasBusinessLicense": true,
+      "nonResidentWorkers": 1,
+      "roomsUsed": 1,
+      "floorAreaSqFt": 50,
+      "floorAreaPercentOfFloor": 12.5,
+      "activitiesOutsideUnit": false,
+      "outsideActivityIsCraftOrLimitedStorage": false,
+      "storageReducesParking": false,
+      "exteriorStorage": false,
+      "exteriorSigns": false,
+      "otherExteriorIndication": false,
+      "maxClientsAtOneTime": 4,
+      "clientVisitsBetween10pmAnd7am": false,
+      "productSalesOrDisplayOnSite": false,
+      "storesHazardousMaterials": false,
+      "changesFireOrOccupancyClass": false,
+      "nuisancePerceptibleAtLotLine": false,
+      "usesNonHouseholdEquipment": false,
+      "largestVehicleTons": 0,
+      "trafficOrDeliveriesExceedCustomary": false,
+      "hasCountyHealthPermit": false,
+      "cottageFoodClass": "none",
+      "cottageFoodAnnualSalesUsd": 0,
+      "cottageFoodFteEmployees": 0,
+      "cottageFoodEquipmentCausesHazardOrVentsToNeighbors": false
+    },
+    "expected": {
+      "decision": "corrections_needed",
+      "citations": [
+        "§23.22.170(E)(5)",
+        "§23.22.170(E)(6)(b)"
+      ]
+    },
+    "note": "One nonresident worker and four simultaneous clients violate two clauses."
+  },
+  {
+    "id": "G-27",
+    "input": {
+      "useCategory": "general",
+      "hasBusinessLicense": true,
+      "nonResidentWorkers": 0,
+      "roomsUsed": 2,
+      "floorAreaSqFt": 50,
+      "floorAreaPercentOfFloor": 12.5,
+      "activitiesOutsideUnit": false,
+      "outsideActivityIsCraftOrLimitedStorage": false,
+      "storageReducesParking": false,
+      "exteriorStorage": true,
+      "exteriorSigns": true,
+      "otherExteriorIndication": false,
+      "maxClientsAtOneTime": 0,
+      "clientVisitsBetween10pmAnd7am": false,
+      "productSalesOrDisplayOnSite": false,
+      "storesHazardousMaterials": false,
+      "changesFireOrOccupancyClass": false,
+      "nuisancePerceptibleAtLotLine": false,
+      "usesNonHouseholdEquipment": false,
+      "largestVehicleTons": 0,
+      "trafficOrDeliveriesExceedCustomary": false,
+      "hasCountyHealthPermit": false,
+      "cottageFoodClass": "none",
+      "cottageFoodAnnualSalesUsd": 0,
+      "cottageFoodFteEmployees": 0,
+      "cottageFoodEquipmentCausesHazardOrVentsToNeighbors": false
+    },
+    "expected": {
+      "decision": "corrections_needed",
+      "citations": [
+        "§23.22.170(E)(3)",
+        "§23.22.170(E)(4)",
+        "§23.22.170(E)(13)"
+      ]
+    },
+    "note": "Two rooms, exterior storage, and a sign violate three clauses."
+  },
+  {
+    "id": "G-28",
+    "input": {
+      "useCategory": "cottage_food",
+      "hasBusinessLicense": true,
+      "nonResidentWorkers": 0,
+      "roomsUsed": 1,
+      "floorAreaSqFt": 50,
+      "floorAreaPercentOfFloor": 12.5,
+      "activitiesOutsideUnit": false,
+      "outsideActivityIsCraftOrLimitedStorage": false,
+      "storageReducesParking": false,
+      "exteriorStorage": false,
+      "exteriorSigns": false,
+      "otherExteriorIndication": false,
+      "maxClientsAtOneTime": 0,
+      "clientVisitsBetween10pmAnd7am": false,
+      "productSalesOrDisplayOnSite": false,
+      "storesHazardousMaterials": false,
+      "changesFireOrOccupancyClass": false,
+      "nuisancePerceptibleAtLotLine": false,
+      "usesNonHouseholdEquipment": false,
+      "largestVehicleTons": 0,
+      "trafficOrDeliveriesExceedCustomary": false,
+      "hasCountyHealthPermit": false,
+      "cottageFoodClass": "A",
+      "cottageFoodAnnualSalesUsd": 50000.01,
+      "cottageFoodFteEmployees": 1.1,
+      "cottageFoodEquipmentCausesHazardOrVentsToNeighbors": false
+    },
+    "expected": {
+      "decision": "corrections_needed",
+      "citations": [
+        "§23.22.170(F)(2)",
+        "§23.22.170(F)(3)"
+      ]
+    },
+    "note": "Cottage-food sales and FTE both exceed their caps."
+  }
+]
