@@ -7,7 +7,9 @@
     "baseline": "tsx scripts/baseline.ts",
     "score": "tsx scripts/score.ts",
     "sync": "tsx scripts/sync.ts",
-    "compare": "tsx scripts/compare.ts"
+    "compare": "tsx scripts/compare.ts",
+    "memory": "tsx scripts/memory.ts",
+    "memory:test": "tsx scripts/memory-test.ts"
   },
   "dependencies": {
     "dotenv": "^16.4.5",

@@ -4,6 +4,7 @@ import { join } from "node:path";
 import { z } from "zod";
 import type { Requirement } from "../../contracts/types.js";
 import { logCatch } from "../catches.js";
+import { findApprovedAnswer, lawHashOfFile, loadRecords, memoryFile } from "../memory.js";
 import { callJSON } from "../llm.js";
 import { identifiers, loadFields, loadPrompt, mapLimit, readJson, writeJson } from "../util.js";
 import type { Ctx, Station, StationResult } from "./types.js";
@@ -40,6 +41,16 @@ export const ambiguityStation: Station = {
     });
     let human = 0;
     let defaults = 0;
+    // Reviewer memory (optional): approved staff answers from earlier reviews, used only on an exact match of law hash,
+    // citation and source quote. laws/answers.json always wins. Every use, and every reason a record was not used, is
+    // written to memory-applied.json for audit.
+    const memory = loadRecords();
+    const hash = lawHashOfFile(ctx.lawPath);
+    const audit = {
+      memoryFile: memoryFile(), exists: memory.exists, lawHash: hash, malformedLines: memory.errors.map((e) => e.line),
+      applied: [] as { requirementId: string; citation: string; eventIds: string[]; approvalIds: string[] }[],
+      notUsed: [] as { requirementId: string; citation: string; reason: string; eventIds: string[] }[],
+    };
 
     await mapLimit(flagged, 4, async (r) => {
       const question = r.ambiguity.question ?? r.summary;
@@ -51,7 +62,16 @@ export const ambiguityStation: Station = {
         summary: `The law does not define a term in ${r.citation}; the agent flagged it instead of guessing.`,
         evidence: question,
       });
-      const answer = answerFor(r, question, answers);
+      let answer = answerFor(r, question, answers);
+      if (!answer && memory.exists) {
+        const hit = findApprovedAnswer({ lawHash: hash, citation: r.citation, sourceQuote: r.sourceQuote }, memory);
+        if (hit.status === "used") {
+          answer = hit.answer;
+          audit.applied.push({ requirementId: r.id, citation: r.citation, eventIds: hit.eventIds, approvalIds: hit.approvalIds });
+        } else if (hit.eventIds.length || memory.errors.length) {
+          audit.notUsed.push({ requirementId: r.id, citation: r.citation, reason: hit.reason, eventIds: hit.eventIds });
+        }
+      }
       if (answer) {
         r.ambiguity.resolution = answer;
         r.ambiguity.resolvedBy = "human";
@@ -81,10 +101,15 @@ export const ambiguityStation: Station = {
     });
 
     writeJson(join(ctx.runDir, "requirements.json"), reqs);
+    if (memory.exists) {
+      writeJson(join(ctx.runDir, "memory-applied.json"), audit);
+      console.log(`\nReviewer memory: ${audit.applied.length} approved answer(s) applied, ${audit.notUsed.length} record(s) not used (see memory-applied.json)`);
+      for (const n of audit.notUsed) console.log(`  not used for ${n.requirementId} ${n.citation}: ${n.reason}`);
+    }
     console.log("\nFlagged ambiguities (answer them in laws/answers.json as {\"<citation> | <keyword>\": \"answer\"}):");
     for (const r of flagged) console.log(`  ${r.id} ${r.citation} [${r.ambiguity.resolvedBy}] ${r.ambiguity.question}\n      -> ${r.ambiguity.resolution}`);
     const open = reqs.filter((r) => r.ambiguity.flagged && !r.ambiguity.resolution);
     if (open.length) return { ok: false, counts: { flags: flagged.length }, message: `open flags: ${open.map((r) => r.id).join(", ")}` };
-    return { ok: true, counts: { flags: flagged.length, human, defaults } };
+    return { ok: true, counts: { flags: flagged.length, human, defaults, ...(memory.exists ? { fromMemory: audit.applied.length } : {}) } };
   },
 };

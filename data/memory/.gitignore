@@ -1,0 +1,3 @@
+# Local reviewer memory: never commit staff comments
+reviews.jsonl
+*.jsonl
