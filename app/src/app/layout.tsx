@@ -9,6 +9,7 @@ const NAV = [
   ["/", "Results"],
   ["/trace", "Law → Code"],
   ["/factory", "Factory & catches"],
+  ["/feedback", "Staff feedback"],
 ] as const;
 
 export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

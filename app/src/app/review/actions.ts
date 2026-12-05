@@ -3,13 +3,15 @@
 import { review } from "@/data/latest/rules/index";
 import fieldsJson from "@/fields.json";
 
+import { getSummary } from "@/lib/data";
+
 type Field = { name: string; label: string; type: string; options?: string[] };
 type Issue = { requirementId: string; citation: string; reason: string };
 type Verify = { requirementId: string; citation: string; summary: string };
 
 export type ReviewState =
   | { ok: false; errors: Record<string, string> }
-  | { ok: true; application: Record<string, string | number | boolean>; decision: "approved" | "corrections_needed"; issues: Issue[]; verify: Verify[]; letter: string }
+  | { ok: true; runId: string; application: Record<string, string | number | boolean>; decision: "approved" | "corrections_needed"; issues: Issue[]; verify: Verify[]; letter: string }
   | null;
 
 /** Server-side validation: never run the rules on input the form could not have produced. */
@@ -44,6 +46,7 @@ export async function submitReview(_previous: ReviewState, formData: FormData): 
   return {
     ok: true,
     application,
+    runId: (await getSummary()).runId,
     decision: result.decision as "approved" | "corrections_needed",
     issues: result.issues.map(({ requirementId, citation, reason }) => ({ requirementId, citation, reason })),
     verify: result.verify,

@@ -4,6 +4,8 @@ import { useActionState, useEffect, useState } from "react";
 import type { Clause } from "@/lib/data";
 import { submitReview, type ReviewState } from "./actions";
 
+import CorrectionForm from "./correction-form";
+
 type Field = { name: string; label: string; type: string; help: string; unit?: string; options?: string[] };
 type Sample = { id: string; note: string; input: Record<string, string | number | boolean> };
 type Done = Extract<NonNullable<ReviewState>, { ok: true }>;
@@ -58,6 +60,7 @@ export default function ReviewForm({ fields, samples, clauses }: { fields: Field
           <div className={`mt-3 inline-block rounded-xl px-4 py-2 text-2xl font-bold ${result.decision === "approved" ? "bg-teal-50 text-teal-800" : "bg-amber-50 text-amber-900"}`}>{result.decision === "approved" ? "Approved" : "Corrections needed"}</div>
           <h2 className="mt-6 text-lg font-semibold">Issues ({result.issues.length})</h2>
           {result.issues.length ? <ol className="mt-3 space-y-3">{result.issues.map((issue, index) => { const key = `${issue.requirementId}-${index}`; const matching = clauses.filter((clause) => clause.citation === issue.citation); return <li key={key} className="rounded-lg border border-stone-200 p-4 text-sm"><span className="font-semibold">{index + 1}. {issue.reason}</span><button type="button" onClick={() => setOpenCitation(openCitation === key ? null : key)} className="mt-2 block font-bold text-teal-700 underline underline-offset-2">{issue.citation} · view law</button>{openCitation === key && <div className="mt-3 space-y-2 border-l-2 border-teal-600 pl-3 text-stone-600">{matching.length ? matching.map((clause) => <p key={clause.id}>{clause.text}</p>) : <p>Clause text unavailable in this run.</p>}</div>}</li>; })}</ol> : <p className="mt-2 text-sm text-stone-500">No issues found by the rules that can be checked automatically.</p>}
+          {!viewing && <CorrectionForm key={JSON.stringify(result.application)} draft={result} clauses={clauses} />}
           <h2 className="mt-6 text-lg font-semibold">Staff must verify ({result.verify.length})</h2>
           <p className="mt-1 text-sm text-stone-500">No application field can fail these, so the rules never decide them. Tick each one you have checked.</p>
           <ul className="mt-3 space-y-1.5 text-sm">{result.verify.map((v) => { const isSaved = "signedBy" in result; const ticked = isSaved ? (result as Saved).verified.includes(v.requirementId) : verified.includes(v.requirementId); return <li key={v.requirementId}><label className="flex gap-2 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2"><input type="checkbox" disabled={isSaved} checked={ticked} onChange={(e) => setVerified((cur) => e.target.checked ? [...cur, v.requirementId] : cur.filter((x) => x !== v.requirementId))} className="mt-0.5 accent-teal-700" /><span><span className="font-semibold text-amber-900">{v.citation}</span> <span className="text-stone-700">{v.summary}</span></span></label></li>; })}</ul>
