@@ -1,0 +1,1333 @@
+[
+  {
+    "id": "R-01",
+    "clauseIds": [
+      "C-23.22.170.B"
+    ],
+    "citation": "§23.22.170(B)",
+    "kind": "definition",
+    "summary": "This section applies to home occupations in every residential unit regardless of zoning.",
+    "sourceQuote": "This section applies to home occupations in any residential unit in the city regardless of the zoning designation.",
+    "fields": [],
+    "logic": "true",
+    "overrides": [],
+    "ambiguity": {
+      "flagged": false,
+      "question": null,
+      "resolution": null,
+      "resolvedBy": null
+    }
+  },
+  {
+    "id": "R-02",
+    "clauseIds": [
+      "C-23.22.170.C",
+      "C-23.22.170.C.1"
+    ],
+    "citation": "§23.22.170(C)",
+    "kind": "exception",
+    "summary": "Family day care operations are exempt from this section.",
+    "sourceQuote": "Family day care.",
+    "fields": [
+      "useCategory"
+    ],
+    "logic": "useCategory == 'family_day_care'",
+    "overrides": [
+      "R-01",
+      "R-05",
+      "R-06",
+      "R-07",
+      "R-08",
+      "R-09",
+      "R-10",
+      "R-11",
+      "R-12",
+      "R-13",
+      "R-14",
+      "R-16",
+      "R-17",
+      "R-18",
+      "R-19",
+      "R-20",
+      "R-21",
+      "R-23",
+      "R-24",
+      "R-25",
+      "R-26",
+      "R-28",
+      "R-29",
+      "R-30",
+      "R-31",
+      "R-32",
+      "R-33",
+      "R-34",
+      "R-35",
+      "R-36",
+      "R-38",
+      "R-39",
+      "R-40",
+      "R-41",
+      "R-42",
+      "R-43",
+      "R-44",
+      "R-45",
+      "R-46",
+      "R-47",
+      "R-48",
+      "R-49",
+      "R-51",
+      "R-53",
+      "R-54",
+      "R-55",
+      "R-56",
+      "R-57"
+    ],
+    "ambiguity": {
+      "flagged": false,
+      "question": null,
+      "resolution": null,
+      "resolvedBy": null
+    }
+  },
+  {
+    "id": "R-03",
+    "clauseIds": [
+      "C-23.22.170.C",
+      "C-23.22.170.C.2"
+    ],
+    "citation": "§23.22.170(C)",
+    "kind": "exception",
+    "summary": "Short-term rentals are exempt from this section.",
+    "sourceQuote": "Short-term rentals.",
+    "fields": [
+      "useCategory"
+    ],
+    "logic": "useCategory == 'short_term_rental'",
+    "overrides": [
+      "R-01",
+      "R-05",
+      "R-06",
+      "R-07",
+      "R-08",
+      "R-09",
+      "R-10",
+      "R-11",
+      "R-12",
+      "R-13",
+      "R-14",
+      "R-16",
+      "R-17",
+      "R-18",
+      "R-19",
+      "R-20",
+      "R-21",
+      "R-23",
+      "R-24",
+      "R-25",
+      "R-26",
+      "R-28",
+      "R-29",
+      "R-30",
+      "R-31",
+      "R-32",
+      "R-33",
+      "R-34",
+      "R-35",
+      "R-36",
+      "R-38",
+      "R-39",
+      "R-40",
+      "R-41",
+      "R-42",
+      "R-43",
+      "R-44",
+      "R-45",
+      "R-46",
+      "R-47",
+      "R-48",
+      "R-49",
+      "R-51",
+      "R-53",
+      "R-54",
+      "R-55",
+      "R-56",
+      "R-57"
+    ],
+    "ambiguity": {
+      "flagged": false,
+      "question": null,
+      "resolution": null,
+      "resolvedBy": null
+    }
+  },
+  {
+    "id": "R-04",
+    "clauseIds": [
+      "C-23.22.170.C",
+      "C-23.22.170.C.3"
+    ],
+    "citation": "§23.22.170(C)",
+    "kind": "exception",
+    "summary": "Microenterprise home kitchens are exempt from the general home occupation standards but remain subject to their specific standards.",
+    "sourceQuote": "shall not require a permit to operate from the city, but shall be subject to the following standards:",
+    "fields": [
+      "useCategory"
+    ],
+    "logic": "useCategory == 'microenterprise_home_kitchen'",
+    "overrides": [
+      "R-11",
+      "R-12",
+      "R-13",
+      "R-14",
+      "R-16",
+      "R-17",
+      "R-18",
+      "R-19",
+      "R-20",
+      "R-21",
+      "R-23",
+      "R-24",
+      "R-25",
+      "R-28",
+      "R-29",
+      "R-30",
+      "R-31",
+      "R-32",
+      "R-33",
+      "R-34",
+      "R-35",
+      "R-36",
+      "R-38"
+    ],
+    "ambiguity": {
+      "flagged": false,
+      "question": null,
+      "resolution": null,
+      "resolvedBy": null
+    }
+  },
+  {
+    "id": "R-05",
+    "clauseIds": [
+      "C-23.22.170.C.1"
+    ],
+    "citation": "§23.22.170(C)(1)",
+    "kind": "procedure",
+    "summary": "Family day care operations must comply with section 23.22.140.",
+    "sourceQuote": "Family day care operations shall be operated in compliance with § 23.22.140.",
+    "fields": [],
+    "logic": "true",
+    "overrides": [],
+    "ambiguity": {
+      "flagged": false,
+      "question": null,
+      "resolution": null,
+      "resolvedBy": null
+    }
+  },
+  {
+    "id": "R-06",
+    "clauseIds": [
+      "C-23.22.170.C.2"
+    ],
+    "citation": "§23.22.170(C)(2)",
+    "kind": "procedure",
+    "summary": "Short-term rental operations must comply with Chapter 5.92.",
+    "sourceQuote": "Short-term rental operations shall be operated in compliance with Chapter 5.92.",
+    "fields": [],
+    "logic": "true",
+    "overrides": [],
+    "ambiguity": {
+      "flagged": false,
+      "question": null,
+      "resolution": null,
+      "resolvedBy": null
+    }
+  },
+  {
+    "id": "R-07",
+    "clauseIds": [
+      "C-23.22.170.C.3.a"
+    ],
+    "citation": "§23.22.170(C)(3)(a)",
+    "kind": "condition",
+    "summary": "A microenterprise home kitchen must obtain a county public health permit before opening.",
+    "sourceQuote": "A microenterprise home kitchen operation shall not be open for business unless it has obtained a permit issued from the Los Angeles County Department of Public Health.",
+    "fields": [
+      "useCategory",
+      "hasCountyHealthPermit"
+    ],
+    "logic": "useCategory != 'microenterprise_home_kitchen' || hasCountyHealthPermit",
+    "overrides": [],
+    "ambiguity": {
+      "flagged": false,
+      "question": null,
+      "resolution": null,
+      "resolvedBy": null
+    }
+  },
+  {
+    "id": "R-08",
+    "clauseIds": [
+      "C-23.22.170.C.3.b"
+    ],
+    "citation": "§23.22.170(C)(3)(b)",
+    "kind": "condition",
+    "summary": "Microenterprise home kitchens must not post advertising signage.",
+    "sourceQuote": "shall abstain from posting signage or other outdoor displays advertising the microenterprise home kitchen operation.",
+    "fields": [
+      "useCategory",
+      "exteriorSigns"
+    ],
+    "logic": "useCategory != 'microenterprise_home_kitchen' || !exteriorSigns",
+    "overrides": [],
+    "ambiguity": {
+      "flagged": false,
+      "question": null,
+      "resolution": null,
+      "resolvedBy": null
+    }
+  },
+  {
+    "id": "R-09",
+    "clauseIds": [
+      "C-23.22.170.C.3.b"
+    ],
+    "citation": "§23.22.170(C)(3)(b)",
+    "kind": "procedure",
+    "summary": "Microenterprise home kitchens must not use other outdoor advertising displays, which the available fields do not specifically identify.",
+    "sourceQuote": "other outdoor displays advertising the microenterprise home kitchen operation.",
+    "fields": [],
+    "logic": "true",
+    "overrides": [],
+    "ambiguity": {
+      "flagged": false,
+      "question": null,
+      "resolution": null,
+      "resolvedBy": null
+    }
+  },
+  {
+    "id": "R-10",
+    "clauseIds": [
+      "C-23.22.170.C.3.c"
+    ],
+    "citation": "§23.22.170(C)(3)(c)",
+    "kind": "procedure",
+    "summary": "Microenterprise home kitchens must comply with Chapter 18.02.",
+    "sourceQuote": "A microenterprise home kitchen operation shall be in compliance with Chapter 18.02.",
+    "fields": [],
+    "logic": "true",
+    "overrides": [],
+    "ambiguity": {
+      "flagged": false,
+      "question": null,
+      "resolution": null,
+      "resolvedBy": null
+    }
+  },
+  {
+    "id": "R-11",
+    "clauseIds": [
+      "C-23.22.170.D"
+    ],
+    "citation": "§23.22.170(D)",
+    "kind": "condition",
+    "summary": "Each home occupation must have a separate city business license where licensing applies.",
+    "sourceQuote": "Where applicable, a separate City of Alhambra business license is required for each home occupation.",
+    "fields": [
+      "hasBusinessLicense"
+    ],
+    "logic": "hasBusinessLicense",
+    "overrides": [],
+    "ambiguity": {
+      "flagged": true,
+      "question": "When is a business license applicable, and how should that applicability be established before enforcing this check?",
+      "resolution": "Require a separate City of Alhambra business license for each home occupation unless staff verifies under applicable City licensing rules that no license is required.",
+      "resolvedBy": "default-assumption"
+    }
+  },
+  {
+    "id": "R-12",
+    "clauseIds": [
+      "C-23.22.170.E.1"
+    ],
+    "citation": "§23.22.170(E)(1)",
+    "kind": "procedure",
+    "summary": "The unit must maintain its residential appearance, which is not independently described by the available fields.",
+    "sourceQuote": "The residential appearance of the unit within which the home occupation is conducted shall be maintained",
+    "fields": [],
+    "logic": "true",
+    "overrides": [],
+    "ambiguity": {
+      "flagged": true,
+      "question": "What changes constitute a failure to maintain residential appearance?",
+      "resolution": "Treat any visible alteration, sign, display, or business equipment that makes the unit look less residential as a failure to maintain its residential appearance.",
+      "resolvedBy": "default-assumption"
+    }
+  },
+  {
+    "id": "R-13",
+    "clauseIds": [
+      "C-23.22.170.E.1"
+    ],
+    "citation": "§23.22.170(E)(1)",
+    "kind": "condition",
+    "summary": "There must be no exterior indication of the home occupation.",
+    "sourceQuote": "no exterior indication of a home occupation is permitted.",
+    "fields": [
+      "exteriorSigns",
+      "otherExteriorIndication"
+    ],
+    "logic": "!exteriorSigns && !otherExteriorIndication",
+    "overrides": [],
+    "ambiguity": {
+      "flagged": false,
+      "question": null,
+      "resolution": null,
+      "resolvedBy": null
+    }
+  },
+  {
+    "id": "R-14",
+    "clauseIds": [
+      "C-23.22.170.E.2"
+    ],
+    "citation": "§23.22.170(E)(2)",
+    "kind": "condition",
+    "summary": "All home occupation activities must occur within the residential unit.",
+    "sourceQuote": "All home occupation activities shall be conducted entirely within the residential unit",
+    "fields": [
+      "activitiesOutsideUnit",
+      "outsideActivityIsCraftOrLimitedStorage"
+    ],
+    "logic": "!activitiesOutsideUnit || outsideActivityIsCraftOrLimitedStorage",
+    "overrides": [],
+    "ambiguity": {
+      "flagged": false,
+      "question": null,
+      "resolution": null,
+      "resolvedBy": null
+    }
+  },
+  {
+    "id": "R-15",
+    "clauseIds": [
+      "C-23.22.170.E.2"
+    ],
+    "citation": "§23.22.170(E)(2)",
+    "kind": "exception",
+    "summary": "Small craft assembly or limited materials storage may occur in a garage or accessory building.",
+    "sourceQuote": "except the assembly of small craft items or limited storage of materials may occur within a garage or accessory building.",
+    "fields": [
+      "activitiesOutsideUnit",
+      "outsideActivityIsCraftOrLimitedStorage"
+    ],
+    "logic": "activitiesOutsideUnit && outsideActivityIsCraftOrLimitedStorage",
+    "overrides": [
+      "R-14"
+    ],
+    "ambiguity": {
+      "flagged": true,
+      "question": "What qualifies as small craft items or limited storage, and how is the garage or accessory-building location verified?",
+      "resolution": "Allow only assembly of demonstrably small craft items or storage of demonstrably limited quantities of materials, with plans, photographs, or inspection confirming that the activity occurs entirely inside a garage or accessory building.",
+      "resolvedBy": "default-assumption"
+    }
+  },
+  {
+    "id": "R-16",
+    "clauseIds": [
+      "C-23.22.170.E.2"
+    ],
+    "citation": "§23.22.170(E)(2)",
+    "kind": "condition",
+    "summary": "Storage must not interfere with or reduce available parking.",
+    "sourceQuote": "Storage shall not interfere with nor reduce the number of available parking spaces.",
+    "fields": [
+      "storageReducesParking"
+    ],
+    "logic": "!storageReducesParking",
+    "overrides": [],
+    "ambiguity": {
+      "flagged": true,
+      "question": "Does the parking field include interference with parking that does not reduce the number of spaces?",
+      "resolution": "Treat storage as noncompliant if it interferes with parking, even when it does not reduce the number of available parking spaces.",
+      "resolvedBy": "default-assumption"
+    }
+  },
+  {
+    "id": "R-17",
+    "clauseIds": [
+      "C-23.22.170.E.3"
+    ],
+    "citation": "§23.22.170(E)(3)",
+    "kind": "threshold",
+    "summary": "The home occupation must be confined to no more than one room.",
+    "sourceQuote": "The home occupation shall be confined completely to one room located within the dwelling",
+    "fields": [
+      "roomsUsed",
+      "activitiesOutsideUnit",
+      "outsideActivityIsCraftOrLimitedStorage",
+      "floorAreaSqFt",
+      "floorAreaPercentOfFloor"
+    ],
+    "logic": "(roomsUsed <= 1 || (activitiesOutsideUnit && outsideActivityIsCraftOrLimitedStorage)) && (!activitiesOutsideUnit || outsideActivityIsCraftOrLimitedStorage) && floorAreaSqFt <= 100 && floorAreaPercentOfFloor <= 25",
+    "overrides": [],
+    "ambiguity": {
+      "flagged": false,
+      "question": null,
+      "resolution": null,
+      "resolvedBy": null
+    }
+  },
+  {
+    "id": "R-18",
+    "clauseIds": [
+      "C-23.22.170.E.3"
+    ],
+    "citation": "§23.22.170(E)(3)",
+    "kind": "threshold",
+    "summary": "The home occupation must occupy no more than 100 square feet.",
+    "sourceQuote": "or 100 square feet, whichever is less.",
+    "fields": [
+      "roomsUsed",
+      "floorAreaSqFt",
+      "floorAreaPercentOfFloor",
+      "activitiesOutsideUnit",
+      "outsideActivityIsCraftOrLimitedStorage"
+    ],
+    "logic": "roomsUsed <= 1 && floorAreaSqFt <= 100 && floorAreaPercentOfFloor <= 25 && (!activitiesOutsideUnit || outsideActivityIsCraftOrLimitedStorage)",
+    "overrides": [],
+    "ambiguity": {
+      "flagged": false,
+      "question": null,
+      "resolution": null,
+      "resolvedBy": null
+    }
+  },
+  {
+    "id": "R-19",
+    "clauseIds": [
+      "C-23.22.170.E.3"
+    ],
+    "citation": "§23.22.170(E)(3)",
+    "kind": "threshold",
+    "summary": "The home occupation must occupy no more than 25 percent of the gross area of one floor.",
+    "sourceQuote": "shall not occupy an area equivalent to more than 25% of the gross area of one floor thereof",
+    "fields": [
+      "roomsUsed",
+      "floorAreaPercentOfFloor",
+      "floorAreaSqFt",
+      "activitiesOutsideUnit",
+      "outsideActivityIsCraftOrLimitedStorage"
+    ],
+    "logic": "roomsUsed <= 1 && floorAreaPercentOfFloor <= 25 && floorAreaSqFt <= 100 && (!activitiesOutsideUnit || outsideActivityIsCraftOrLimitedStorage)",
+    "overrides": [],
+    "ambiguity": {
+      "flagged": false,
+      "question": null,
+      "resolution": null,
+      "resolvedBy": null
+    }
+  },
+  {
+    "id": "R-20",
+    "clauseIds": [
+      "C-23.22.170.E.4"
+    ],
+    "citation": "§23.22.170(E)(4)",
+    "kind": "condition",
+    "summary": "Materials, supplies, and equipment must not be stored outside.",
+    "sourceQuote": "There shall be no exterior storage of materials, supplies, and/or equipment for the home occupation.",
+    "fields": [
+      "exteriorStorage"
+    ],
+    "logic": "!exteriorStorage",
+    "overrides": [],
+    "ambiguity": {
+      "flagged": false,
+      "question": null,
+      "resolution": null,
+      "resolvedBy": null
+    }
+  },
+  {
+    "id": "R-21",
+    "clauseIds": [
+      "C-23.22.170.E.5"
+    ],
+    "citation": "§23.22.170(E)(5)",
+    "kind": "condition",
+    "summary": "Employees and independent contractors working at the home occupation must reside in the dwelling.",
+    "sourceQuote": "No employees or independent contractors other than residents of the dwelling unit shall be permitted to work at the location of a home occupation",
+    "fields": [
+      "useCategory",
+      "nonResidentWorkers"
+    ],
+    "logic": "useCategory == 'cottage_food' || nonResidentWorkers == 0",
+    "overrides": [],
+    "ambiguity": {
+      "flagged": false,
+      "question": null,
+      "resolution": null,
+      "resolvedBy": null
+    }
+  },
+  {
+    "id": "R-22",
+    "clauseIds": [
+      "C-23.22.170.E.5",
+      "C-23.22.170.F.3"
+    ],
+    "citation": "§23.22.170(E)(5)",
+    "kind": "exception",
+    "summary": "Cottage food operations may employ one full-time equivalent cottage food employee in addition to household participants.",
+    "sourceQuote": "except as otherwise allowed for cottage food operations.",
+    "fields": [
+      "useCategory"
+    ],
+    "logic": "useCategory == 'cottage_food'",
+    "overrides": [
+      "R-21"
+    ],
+    "ambiguity": {
+      "flagged": false,
+      "question": null,
+      "resolution": null,
+      "resolvedBy": null
+    }
+  },
+  {
+    "id": "R-23",
+    "clauseIds": [
+      "C-23.22.170.E.6.a"
+    ],
+    "citation": "§23.22.170(E)(6)(a)",
+    "kind": "condition",
+    "summary": "Clients and customers must not visit between 10 p.m. and 7 a.m.",
+    "sourceQuote": "Clients or customers shall not visit the home occupation between the hours of 10:00 p.m. and 7:00 a.m.",
+    "fields": [
+      "clientVisitsBetween10pmAnd7am"
+    ],
+    "logic": "!clientVisitsBetween10pmAnd7am",
+    "overrides": [],
+    "ambiguity": {
+      "flagged": false,
+      "question": null,
+      "resolution": null,
+      "resolvedBy": null
+    }
+  },
+  {
+    "id": "R-24",
+    "clauseIds": [
+      "C-23.22.170.E.6.b"
+    ],
+    "citation": "§23.22.170(E)(6)(b)",
+    "kind": "threshold",
+    "summary": "No more than three clients or customers may be present at once.",
+    "sourceQuote": "There shall be no more than three clients or customers on the premises at any one time.",
+    "fields": [
+      "maxClientsAtOneTime"
+    ],
+    "logic": "maxClientsAtOneTime <= 3",
+    "overrides": [],
+    "ambiguity": {
+      "flagged": false,
+      "question": null,
+      "resolution": null,
+      "resolvedBy": null
+    }
+  },
+  {
+    "id": "R-25",
+    "clauseIds": [
+      "C-23.22.170.E.7"
+    ],
+    "citation": "§23.22.170(E)(7)",
+    "kind": "condition",
+    "summary": "Products and merchandise must not be displayed or sold on site.",
+    "sourceQuote": "Home occupations involving the display or sale of products or merchandise are not permitted from the site",
+    "fields": [
+      "productSalesOrDisplayOnSite",
+      "useCategory"
+    ],
+    "logic": "!productSalesOrDisplayOnSite || useCategory == 'cottage_food'",
+    "overrides": [],
+    "ambiguity": {
+      "flagged": false,
+      "question": null,
+      "resolution": null,
+      "resolvedBy": null
+    }
+  },
+  {
+    "id": "R-26",
+    "clauseIds": [
+      "C-23.22.170.E.7"
+    ],
+    "citation": "§23.22.170(E)(7)",
+    "kind": "procedure",
+    "summary": "Sales by mail, telephone, internet, or other electronic communication are permitted, but no field identifies the sales channel.",
+    "sourceQuote": "except by mail, telephone, internet, or other mode of electronic communication",
+    "fields": [],
+    "logic": "true",
+    "overrides": [],
+    "ambiguity": {
+      "flagged": false,
+      "question": null,
+      "resolution": null,
+      "resolvedBy": null
+    }
+  },
+  {
+    "id": "R-27",
+    "clauseIds": [
+      "C-23.22.170.E.7",
+      "C-23.22.170.F.2"
+    ],
+    "citation": "§23.22.170(E)(7)",
+    "kind": "exception",
+    "summary": "Cottage food operations may make direct sales subject to the cottage-food-product restriction.",
+    "sourceQuote": "except as otherwise allowed for cottage food operations.",
+    "fields": [
+      "useCategory"
+    ],
+    "logic": "useCategory == 'cottage_food'",
+    "overrides": [
+      "R-25"
+    ],
+    "ambiguity": {
+      "flagged": false,
+      "question": null,
+      "resolution": null,
+      "resolvedBy": null
+    }
+  },
+  {
+    "id": "R-28",
+    "clauseIds": [
+      "C-23.22.170.E.8"
+    ],
+    "citation": "§23.22.170(E)(8)",
+    "kind": "condition",
+    "summary": "Activities, equipment, and materials must not change fire safety or occupancy classifications.",
+    "sourceQuote": "Activities conducted and equipment or materials used shall not change the fire safety or occupancy classifications of the premises",
+    "fields": [
+      "changesFireOrOccupancyClass"
+    ],
+    "logic": "!changesFireOrOccupancyClass",
+    "overrides": [],
+    "ambiguity": {
+      "flagged": false,
+      "question": null,
+      "resolution": null,
+      "resolvedBy": null
+    }
+  },
+  {
+    "id": "R-29",
+    "clauseIds": [
+      "C-23.22.170.E.8"
+    ],
+    "citation": "§23.22.170(E)(8)",
+    "kind": "procedure",
+    "summary": "The occupation must not use utilities different from those normally provided for residential use.",
+    "sourceQuote": "nor use utilities different from those normally provided for residential use.",
+    "fields": [],
+    "logic": "true",
+    "overrides": [],
+    "ambiguity": {
+      "flagged": true,
+      "question": "Which utilities are normally provided for residential use?",
+      "resolution": "Allow only utility services normally provided to residences in the area, such as electricity, water, sewer, gas, and telecommunications, and exclude specialized commercial or industrial utility services.",
+      "resolvedBy": "default-assumption"
+    }
+  },
+  {
+    "id": "R-30",
+    "clauseIds": [
+      "C-23.22.170.E.8"
+    ],
+    "citation": "§23.22.170(E)(8)",
+    "kind": "procedure",
+    "summary": "Toxic or hazardous materials may only be stored or used in types and quantities customary for a dwelling, which the available fields cannot distinguish.",
+    "sourceQuote": "There shall be no storage or use of toxic or hazardous materials other than the types and quantities customarily found in connection with a dwelling unit.",
+    "fields": [
+      "storesHazardousMaterials"
+    ],
+    "logic": "!storesHazardousMaterials",
+    "overrides": [],
+    "ambiguity": {
+      "flagged": true,
+      "question": "Which types and quantities of toxic or hazardous materials are customary for a dwelling unit?",
+      "resolution": "Only an application that reports storing or using toxic or hazardous materials beyond what a dwelling customarily has (storesHazardousMaterials is true) violates this. If storesHazardousMaterials is false the requirement is met; staff do not need separate verification.",
+      "resolvedBy": "human"
+    }
+  },
+  {
+    "id": "R-31",
+    "clauseIds": [
+      "C-23.22.170.E.9"
+    ],
+    "citation": "§23.22.170(E)(9)",
+    "kind": "condition",
+    "summary": "No prohibited nuisance may be perceptible at or beyond a lot line.",
+    "sourceQuote": "or other hazard or nuisance is perceptible at or beyond any lot line of the unit or structure within which the home occupation is conducted",
+    "fields": [
+      "nuisancePerceptibleAtLotLine"
+    ],
+    "logic": "!nuisancePerceptibleAtLotLine",
+    "overrides": [],
+    "ambiguity": {
+      "flagged": true,
+      "question": "What makes noise or another listed effect offensive, objectionable, or a nuisance?",
+      "resolution": "Treat any noise or other listed effect from the home occupation that is perceptible at or beyond any lot line as a prohibited nuisance, without requiring a complaint or proof of harm.",
+      "resolvedBy": "default-assumption"
+    }
+  },
+  {
+    "id": "R-32",
+    "clauseIds": [
+      "C-23.22.170.E.9"
+    ],
+    "citation": "§23.22.170(E)(9)",
+    "kind": "procedure",
+    "summary": "In a dwelling other than a detached single-unit dwelling, prohibited nuisances must not be perceptible outside the dwelling unit.",
+    "sourceQuote": "or outside the dwelling unit if conducted in other than a detached single-unit dwelling.",
+    "fields": [],
+    "logic": "true",
+    "overrides": [],
+    "ambiguity": {
+      "flagged": true,
+      "question": "What effects qualify as prohibited nuisances outside a nondetached dwelling unit?",
+      "resolution": "Treat noise, vibration, odors, smoke, dust, glare, or similar nuisance effects from the activity as prohibited whenever perceptible outside a dwelling unit in a building other than a detached single-unit dwelling.",
+      "resolvedBy": "default-assumption"
+    }
+  },
+  {
+    "id": "R-33",
+    "clauseIds": [
+      "C-23.22.170.E.10"
+    ],
+    "citation": "§23.22.170(E)(10)",
+    "kind": "threshold",
+    "summary": "Vehicles used for the occupation must not be larger than a three-fourths-ton truck.",
+    "sourceQuote": "No vehicle larger than a three-fourths-ton truck may be used in connection with a home occupation.",
+    "fields": [
+      "largestVehicleTons"
+    ],
+    "logic": "largestVehicleTons <= 0.75",
+    "overrides": [],
+    "ambiguity": {
+      "flagged": false,
+      "question": null,
+      "resolution": null,
+      "resolvedBy": null
+    }
+  },
+  {
+    "id": "R-34",
+    "clauseIds": [
+      "C-23.22.170.E.11"
+    ],
+    "citation": "§23.22.170(E)(11)",
+    "kind": "condition",
+    "summary": "Traffic must remain consistent with normal local traffic and deliveries must not exceed customary residential deliveries.",
+    "sourceQuote": "Home occupations shall not generate a volume of pedestrian, automobile, or truck traffic that is inconsistent with the normal level of traffic in the vicinity or on the street on which the dwelling is located",
+    "fields": [
+      "trafficOrDeliveriesExceedCustomary"
+    ],
+    "logic": "!trafficOrDeliveriesExceedCustomary",
+    "overrides": [],
+    "ambiguity": {
+      "flagged": true,
+      "question": "What traffic levels are normal locally and what delivery frequency is customary for a dwelling?",
+      "resolution": "Allow the home occupation only if its pedestrian, automobile, and truck traffic stays within normal levels on the street and in the vicinity, and its deliveries are no more frequent than customary for comparable nearby dwellings.",
+      "resolvedBy": "default-assumption"
+    }
+  },
+  {
+    "id": "R-35",
+    "clauseIds": [
+      "C-23.22.170.E.11"
+    ],
+    "citation": "§23.22.170(E)(11)",
+    "kind": "procedure",
+    "summary": "The occupation must not generate traffic that creates a need for additional parking spaces.",
+    "sourceQuote": "or which creates the need for additional parking spaces",
+    "fields": [],
+    "logic": "true",
+    "overrides": [],
+    "ambiguity": {
+      "flagged": true,
+      "question": "How is the need for additional parking spaces determined?",
+      "resolution": "Treat additional parking spaces as needed if parking demand generated by the occupation, combined with existing parking demand, would exceed existing parking capacity at any time.",
+      "resolvedBy": "default-assumption"
+    }
+  },
+  {
+    "id": "R-36",
+    "clauseIds": [
+      "C-23.22.170.E.12"
+    ],
+    "citation": "§23.22.170(E)(12)",
+    "kind": "condition",
+    "summary": "Materials and mechanical equipment must be recognized as normal household or hobby use.",
+    "sourceQuote": "There shall be no use of material or mechanical equipment not recognized as being part of the normal household or hobby use",
+    "fields": [
+      "usesNonHouseholdEquipment",
+      "useCategory"
+    ],
+    "logic": "!usesNonHouseholdEquipment || useCategory == 'cottage_food'",
+    "overrides": [],
+    "ambiguity": {
+      "flagged": true,
+      "question": "Which materials and equipment are recognized as normal household or hobby use?",
+      "resolution": "Allow only materials and mechanical equipment clearly recognized as ordinary household or hobby items, excluding commercial or industrial types not normally used for those purposes.",
+      "resolvedBy": "default-assumption"
+    }
+  },
+  {
+    "id": "R-37",
+    "clauseIds": [
+      "C-23.22.170.E.12",
+      "C-23.22.170.F.4"
+    ],
+    "citation": "§23.22.170(E)(12)",
+    "kind": "exception",
+    "summary": "Cottage food operations may use kitchen equipment as allowed by their specific equipment standards.",
+    "sourceQuote": "except as otherwise allowed for cottage food operations.",
+    "fields": [
+      "useCategory"
+    ],
+    "logic": "useCategory == 'cottage_food'",
+    "overrides": [
+      "R-36"
+    ],
+    "ambiguity": {
+      "flagged": true,
+      "question": "How will it be verified that the equipment is kitchen equipment needed for registered products and satisfies all of F(4)?",
+      "resolution": "Allow the cottage food exception only after staff verifies from the operator’s documentation that each equipment item is kitchen equipment needed for a registered product and satisfies all of F(4).",
+      "resolvedBy": "default-assumption"
+    }
+  },
+  {
+    "id": "R-38",
+    "clauseIds": [
+      "C-23.22.170.E.13"
+    ],
+    "citation": "§23.22.170(E)(13)",
+    "kind": "condition",
+    "summary": "Home occupations must not have signs.",
+    "sourceQuote": "No signs shall be permitted for a home occupation.",
+    "fields": [
+      "exteriorSigns"
+    ],
+    "logic": "!exteriorSigns",
+    "overrides": [],
+    "ambiguity": {
+      "flagged": true,
+      "question": "Does the unqualified sign prohibition also cover interior signs not captured by exteriorSigns?",
+      "resolution": "Do not permit any signs for a home occupation, whether interior or exterior.",
+      "resolvedBy": "default-assumption"
+    }
+  },
+  {
+    "id": "R-39",
+    "clauseIds": [
+      "C-23.22.170.F.1"
+    ],
+    "citation": "§23.22.170(F)(1)",
+    "kind": "condition",
+    "summary": "Cottage food operations must be registered as Class A or Class B.",
+    "sourceQuote": "Cottage food operations shall be registered as \"Class A\" or \"Class B\" cottage food operations",
+    "fields": [
+      "useCategory",
+      "cottageFoodClass"
+    ],
+    "logic": "useCategory != 'cottage_food' || cottageFoodClass == 'A' || cottageFoodClass == 'B'",
+    "overrides": [],
+    "ambiguity": {
+      "flagged": false,
+      "question": null,
+      "resolution": null,
+      "resolvedBy": null
+    }
+  },
+  {
+    "id": "R-40",
+    "clauseIds": [
+      "C-23.22.170.F.1"
+    ],
+    "citation": "§23.22.170(F)(1)",
+    "kind": "procedure",
+    "summary": "Cottage food operations must meet the health and safety standards applicable to their registration class.",
+    "sourceQuote": "shall meet the respective health and safety standards set forth in Cal. Health and Safety Code §§ 114365 et seq.",
+    "fields": [],
+    "logic": "true",
+    "overrides": [],
+    "ambiguity": {
+      "flagged": false,
+      "question": null,
+      "resolution": null,
+      "resolvedBy": null
+    }
+  },
+  {
+    "id": "R-41",
+    "clauseIds": [
+      "C-23.22.170.F.2"
+    ],
+    "citation": "§23.22.170(F)(2)",
+    "kind": "procedure",
+    "summary": "Direct sales from a cottage food operation must be limited to cottage food products.",
+    "sourceQuote": "Sales directly from a cottage food operation are limited to the sale of cottage food products.",
+    "fields": [],
+    "logic": "true",
+    "overrides": [],
+    "ambiguity": {
+      "flagged": false,
+      "question": null,
+      "resolution": null,
+      "resolvedBy": null
+    }
+  },
+  {
+    "id": "R-42",
+    "clauseIds": [
+      "C-23.22.170.F.2"
+    ],
+    "citation": "§23.22.170(F)(2)",
+    "kind": "threshold",
+    "summary": "Cottage food gross sales must not exceed $50,000 in each calendar year.",
+    "sourceQuote": "A cottage food operation shall not have more than $50,000 in gross annual sales in each calendar year.",
+    "fields": [
+      "useCategory",
+      "cottageFoodAnnualSalesUsd"
+    ],
+    "logic": "useCategory != 'cottage_food' || cottageFoodAnnualSalesUsd <= 50000",
+    "overrides": [],
+    "ambiguity": {
+      "flagged": false,
+      "question": null,
+      "resolution": null,
+      "resolvedBy": null
+    }
+  },
+  {
+    "id": "R-43",
+    "clauseIds": [
+      "C-23.22.170.F.3"
+    ],
+    "citation": "§23.22.170(F)(3)",
+    "kind": "threshold",
+    "summary": "Cottage food operations may have no more than one full-time equivalent cottage food employee.",
+    "sourceQuote": "as well as one full-time equivalent cottage food employee",
+    "fields": [
+      "useCategory",
+      "cottageFoodFteEmployees"
+    ],
+    "logic": "useCategory != 'cottage_food' || cottageFoodFteEmployees <= 1",
+    "overrides": [],
+    "ambiguity": {
+      "flagged": false,
+      "question": null,
+      "resolution": null,
+      "resolvedBy": null
+    }
+  },
+  {
+    "id": "R-44",
+    "clauseIds": [
+      "C-23.22.170.F.3"
+    ],
+    "citation": "§23.22.170(F)(3)",
+    "kind": "condition",
+    "summary": "Cottage food operations must not use nonresident workers other than the separately counted cottage food employee.",
+    "sourceQuote": "Only the cottage food operator and members of his or her household living in the unit, as well as one full-time equivalent cottage food employee, may participate in a cottage food operation.",
+    "fields": [
+      "useCategory",
+      "cottageFoodFteEmployees"
+    ],
+    "logic": "useCategory != 'cottage_food' || cottageFoodFteEmployees <= 1",
+    "overrides": [],
+    "ambiguity": {
+      "flagged": false,
+      "question": null,
+      "resolution": null,
+      "resolvedBy": null
+    }
+  },
+  {
+    "id": "R-45",
+    "clauseIds": [
+      "C-23.22.170.F.4"
+    ],
+    "citation": "§23.22.170(F)(4)",
+    "kind": "condition",
+    "summary": "Cottage food kitchen equipment must not create safety hazards, noticeable lot-line smoke or steam, or vent toward neighboring residential uses.",
+    "sourceQuote": "result in safety hazards, or create smoke or steam noticeable at the lot line of an adjoining residential property. Venting of kitchen equipment shall not be directed toward neighboring residential uses.",
+    "fields": [
+      "useCategory",
+      "cottageFoodEquipmentCausesHazardOrVentsToNeighbors"
+    ],
+    "logic": "useCategory != 'cottage_food' || !cottageFoodEquipmentCausesHazardOrVentsToNeighbors",
+    "overrides": [],
+    "ambiguity": {
+      "flagged": false,
+      "question": null,
+      "resolution": null,
+      "resolvedBy": null
+    }
+  },
+  {
+    "id": "R-46",
+    "clauseIds": [
+      "C-23.22.170.F.4"
+    ],
+    "citation": "§23.22.170(F)(4)",
+    "kind": "procedure",
+    "summary": "Cottage food kitchen equipment must be needed to produce products covered by registration.",
+    "sourceQuote": "may employ kitchen equipment as needed to produce products for which the operation has received registration",
+    "fields": [],
+    "logic": "true",
+    "overrides": [],
+    "ambiguity": {
+      "flagged": false,
+      "question": null,
+      "resolution": null,
+      "resolvedBy": null
+    }
+  },
+  {
+    "id": "R-47",
+    "clauseIds": [
+      "C-23.22.170.F.4"
+    ],
+    "citation": "§23.22.170(F)(4)",
+    "kind": "procedure",
+    "summary": "Cottage food equipment must not change the unit's residential character.",
+    "sourceQuote": "provided that equipment would not change the residential character of the unit",
+    "fields": [],
+    "logic": "true",
+    "overrides": [],
+    "ambiguity": {
+      "flagged": true,
+      "question": "What equipment effects change the residential character of the unit?",
+      "resolution": "Disallow equipment whose size, installation, noise, vibration, heat, or odors make the unit appear or function as a commercial or industrial facility rather than a residence.",
+      "resolvedBy": "default-assumption"
+    }
+  },
+  {
+    "id": "R-48",
+    "clauseIds": [
+      "C-23.22.170.G.1.a"
+    ],
+    "citation": "§23.22.170(G)(1)(a)",
+    "kind": "condition",
+    "summary": "Automobile and vehicle sales and services are prohibited home occupations.",
+    "sourceQuote": "Automobile/vehicle sales and services;",
+    "fields": [
+      "useCategory"
+    ],
+    "logic": "useCategory != 'vehicle_sales_or_service'",
+    "overrides": [],
+    "ambiguity": {
+      "flagged": false,
+      "question": null,
+      "resolution": null,
+      "resolvedBy": null
+    }
+  },
+  {
+    "id": "R-49",
+    "clauseIds": [
+      "C-23.22.170.G.1.b"
+    ],
+    "citation": "§23.22.170(G)(1)(b)",
+    "kind": "condition",
+    "summary": "Eating and drinking establishments are prohibited home occupations.",
+    "sourceQuote": "Eating and drinking establishments",
+    "fields": [
+      "useCategory"
+    ],
+    "logic": "useCategory != 'eating_or_drinking_establishment'",
+    "overrides": [],
+    "ambiguity": {
+      "flagged": false,
+      "question": null,
+      "resolution": null,
+      "resolvedBy": null
+    }
+  },
+  {
+    "id": "R-50",
+    "clauseIds": [
+      "C-23.22.170.G.1.b"
+    ],
+    "citation": "§23.22.170(G)(1)(b)",
+    "kind": "exception",
+    "summary": "Microenterprise home kitchens are excepted from the eating and drinking establishment prohibition.",
+    "sourceQuote": "(except for microenterprise home kitchen operations)",
+    "fields": [
+      "useCategory"
+    ],
+    "logic": "useCategory == 'microenterprise_home_kitchen'",
+    "overrides": [
+      "R-49"
+    ],
+    "ambiguity": {
+      "flagged": false,
+      "question": null,
+      "resolution": null,
+      "resolvedBy": null
+    }
+  },
+  {
+    "id": "R-51",
+    "clauseIds": [
+      "C-23.22.170.G.1.c"
+    ],
+    "citation": "§23.22.170(G)(1)(c)",
+    "kind": "condition",
+    "summary": "Hotels and motels are prohibited home occupations.",
+    "sourceQuote": "Hotels and motels",
+    "fields": [
+      "useCategory"
+    ],
+    "logic": "useCategory != 'hotel_or_motel'",
+    "overrides": [],
+    "ambiguity": {
+      "flagged": false,
+      "question": null,
+      "resolution": null,
+      "resolvedBy": null
+    }
+  },
+  {
+    "id": "R-52",
+    "clauseIds": [
+      "C-23.22.170.G.1.c"
+    ],
+    "citation": "§23.22.170(G)(1)(c)",
+    "kind": "exception",
+    "summary": "Short-term rentals are excepted from the hotel and motel prohibition.",
+    "sourceQuote": "except for short-term rentals",
+    "fields": [
+      "useCategory"
+    ],
+    "logic": "useCategory == 'short_term_rental'",
+    "overrides": [
+      "R-51"
+    ],
+    "ambiguity": {
+      "flagged": false,
+      "question": null,
+      "resolution": null,
+      "resolvedBy": null
+    }
+  },
+  {
+    "id": "R-53",
+    "clauseIds": [
+      "C-23.22.170.G.1.d"
+    ],
+    "citation": "§23.22.170(G)(1)(d)",
+    "kind": "condition",
+    "summary": "Hospitals and clinics are prohibited home occupations.",
+    "sourceQuote": "Hospitals and clinics;",
+    "fields": [
+      "useCategory"
+    ],
+    "logic": "useCategory != 'hospital_or_clinic'",
+    "overrides": [],
+    "ambiguity": {
+      "flagged": false,
+      "question": null,
+      "resolution": null,
+      "resolvedBy": null
+    }
+  },
+  {
+    "id": "R-54",
+    "clauseIds": [
+      "C-23.22.170.G.1.e"
+    ],
+    "citation": "§23.22.170(G)(1)(e)",
+    "kind": "condition",
+    "summary": "Personal services are prohibited home occupations.",
+    "sourceQuote": "Personal services",
+    "fields": [
+      "useCategory"
+    ],
+    "logic": "useCategory != 'personal_service'",
+    "overrides": [],
+    "ambiguity": {
+      "flagged": true,
+      "question": "Which activities fall within personal services rather than the excluded photography and repair services?",
+      "resolution": "Treat grooming, beauty treatments, massage, and similar services directly caring for a person as prohibited personal services, excluding photography and repair services.",
+      "resolvedBy": "default-assumption"
+    }
+  },
+  {
+    "id": "R-55",
+    "clauseIds": [
+      "C-23.22.170.G.1.e"
+    ],
+    "citation": "§23.22.170(G)(1)(e)",
+    "kind": "definition",
+    "summary": "Photographers, shoe and luggage repair, clothing repair and fitting, and similar repair services are excluded from the personal-services prohibition, but the general category does not identify them individually.",
+    "sourceQuote": "not including photographers; shoe and luggage repair; repair and fitting of clothes; and similar repair services.",
+    "fields": [],
+    "logic": "true",
+    "overrides": [],
+    "ambiguity": {
+      "flagged": true,
+      "question": "Which other repair services are similar to the listed excluded services?",
+      "resolution": "Treat other repair services as excluded only if they repair clothing, footwear, luggage, or closely comparable personal accessories, such as handbags or belts.",
+      "resolvedBy": "default-assumption"
+    }
+  },
+  {
+    "id": "R-56",
+    "clauseIds": [
+      "C-23.22.170.G.2.a"
+    ],
+    "citation": "§23.22.170(G)(2)(a)",
+    "kind": "condition",
+    "summary": "Administrative activities ancillary to a prohibited use must have no client visits at the residence.",
+    "sourceQuote": "No client visits are permitted at the residence.",
+    "fields": [
+      "useCategory",
+      "maxClientsAtOneTime"
+    ],
+    "logic": "useCategory != 'admin_for_prohibited_use' || maxClientsAtOneTime == 0",
+    "overrides": [],
+    "ambiguity": {
+      "flagged": false,
+      "question": null,
+      "resolution": null,
+      "resolvedBy": null
+    }
+  },
+  {
+    "id": "R-57",
+    "clauseIds": [
+      "C-23.22.170.G.2.b"
+    ],
+    "citation": "§23.22.170(G)(2)(b)",
+    "kind": "procedure",
+    "summary": "Administrative home occupations must not conduct the prohibited use's primary services, operations, or activities at the residence.",
+    "sourceQuote": "No services, operations, or activities associated with the primary function of the prohibited use, are permitted to occur at the residence.",
+    "fields": [],
+    "logic": "true",
+    "overrides": [],
+    "ambiguity": {
+      "flagged": true,
+      "question": "Which activities are associated with the prohibited use's primary function rather than ancillary administration?",
+      "resolution": "Prohibit work at the residence that performs, prepares for, or directly supports the prohibited use’s primary function, allowing only clerical administration that does not itself carry out that function.",
+      "resolvedBy": "default-assumption"
+    }
+  }
+]

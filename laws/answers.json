@@ -1,3 +1,3 @@
 {
-  "R-30": "Only an application that reports storing or using toxic or hazardous materials beyond what a dwelling customarily has (storesHazardousMaterials is true) violates this. If storesHazardousMaterials is false the requirement is met; staff do not need separate verification."
+  "§23.22.170(E)(8) | hazardous": "Only an application that reports storing or using toxic or hazardous materials beyond what a dwelling customarily has (storesHazardousMaterials is true) violates this. If storesHazardousMaterials is false the requirement is met; staff do not need separate verification."
 }

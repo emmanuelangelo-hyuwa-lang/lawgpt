@@ -8,16 +8,25 @@ export function generateIndex(opts: { reqs: Requirement[]; lawTitle: string; law
   const imports = files.map((f) => `import { ${f} } from "./${f}";`).join("\n");
   const overrides: Record<string, string[]> = {};
   for (const r of opts.reqs) if (r.kind === "exception" && r.overrides.length) overrides[r.id] = r.overrides;
+  // A requirement whose logic is literally `true` cannot fail on any application: it points to another law, or the
+  // application form has no field for it. It is never reported as met; it is listed for staff to verify.
+  // Definitions and exceptions are not obligations, so they are not listed.
+  const verify = opts.reqs
+    .filter((r) => r.logic.trim() === "true" && r.kind !== "definition" && r.kind !== "exception")
+    .map((r) => ({ requirementId: r.id, citation: r.citation, summary: r.summary }));
+  const checked = opts.reqs.length - verify.length;
   const footer =
-    opts.testsVerified != null
-      ? `Checked against ${opts.lawTitle}, version ${opts.lawVersion}. \${RULES.length} requirements, all verified by ${opts.testsVerified} tests.`
-      : `Checked against ${opts.lawTitle}, version ${opts.lawVersion}. \${RULES.length} requirements.`;
+    `Checked against ${opts.lawTitle}, version ${opts.lawVersion}. ${checked} requirements checked automatically` +
+    (opts.testsVerified != null ? `, verified by ${opts.testsVerified} tests` : "") +
+    `; ${verify.length} listed above for staff to verify.`;
   return `// Written by the factory from a template (not by the LLM). Do not edit by hand.
 import type { Application, RuleResult } from "./types";
 ${imports}
 
 const RULES = [${files.join(", ")}];
 const OVERRIDES: Record<string, string[]> = ${JSON.stringify(overrides)}; // exceptionId -> requirement ids it waives
+/** Requirements no application field can fail: never counted as met, always listed for staff. */
+export const VERIFY: { requirementId: string; citation: string; summary: string }[] = ${JSON.stringify(verify, null, 2)};
 
 export function review(app: Application) {
   const results: RuleResult[] = RULES.map((r) => r(app));
@@ -27,8 +36,9 @@ export function review(app: Application) {
   const decision = issues.length === 0 ? "approved" : "corrections_needed";
   const head = decision === "approved" ? "Decision: Approved" : \`Decision: Corrections needed (\${issues.length} issue\${issues.length > 1 ? "s" : ""})\`;
   const body = issues.map((r, i) => \`\${i + 1}. \${r.reason} (\${r.citation})\`).join("\\n");
-  const letter = [head, body, \`${footer}\`].filter(Boolean).join("\\n");
-  return { decision, results, issues, letter };
+  const staff = ["Not checked automatically (staff must verify):", ...VERIFY.map((v) => \`- \${v.summary} (\${v.citation})\`)].join("\\n");
+  const letter = [head, body, VERIFY.length ? staff : "", \`${footer}\`].filter(Boolean).join("\\n\\n");
+  return { decision, results, issues, verify: VERIFY, letter };
 }
 `;
 }

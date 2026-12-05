@@ -150,10 +150,42 @@
   {
     "id": "T-04-01",
     "requirementId": "R-04",
+    "kind": "exception",
+    "input": {
+      "useCategory": "microenterprise_home_kitchen"
+    },
+    "expectedPass": true,
+    "rationale": "The exemption from general home occupation standards applies to microenterprise home kitchens, which remain 'subject to the following standards.'"
+  },
+  {
+    "id": "T-04-02",
+    "requirementId": "R-04",
     "kind": "negative",
-    "input": {},
+    "input": {
+      "useCategory": "general"
+    },
     "expectedPass": false,
-    "rationale": "The supplied exception logic is \"false\", so the exception never applies to the sole permitted input, which has no fields."
+    "rationale": "The exception is specific to microenterprise home kitchens, not general home occupations."
+  },
+  {
+    "id": "T-04-03",
+    "requirementId": "R-04",
+    "kind": "negative",
+    "input": {
+      "useCategory": "cottage_food"
+    },
+    "expectedPass": false,
+    "rationale": "The exception identifies microenterprise home kitchens and does not extend to the separate cottage food category."
+  },
+  {
+    "id": "T-04-04",
+    "requirementId": "R-04",
+    "kind": "negative",
+    "input": {
+      "useCategory": "eating_or_drinking_establishment"
+    },
+    "expectedPass": false,
+    "rationale": "An eating or drinking establishment is not the microenterprise home kitchen category specified by this exception."
   },
   {
     "id": "T-05-01",
@@ -210,11 +242,10 @@
     "kind": "positive",
     "input": {
       "useCategory": "microenterprise_home_kitchen",
-      "exteriorSigns": false,
-      "otherExteriorIndication": false
+      "exteriorSigns": false
     },
     "expectedPass": true,
-    "rationale": "The kitchen complies with 'shall abstain from posting signage or other outdoor displays advertising' when neither is present."
+    "rationale": "A microenterprise home kitchen without exterior advertising signs complies with 'shall abstain from posting signage or other outdoor displays advertising the microenterprise home kitchen operation.'"
   },
   {
     "id": "T-08-02",
@@ -222,47 +253,21 @@
     "kind": "negative",
     "input": {
       "useCategory": "microenterprise_home_kitchen",
-      "exteriorSigns": true,
-      "otherExteriorIndication": false
+      "exteriorSigns": true
     },
     "expectedPass": false,
-    "rationale": "Posting exterior signs violates 'shall abstain from posting signage' advertising the microenterprise home kitchen operation."
+    "rationale": "A microenterprise home kitchen with exterior advertising signs violates 'shall abstain from posting signage or other outdoor displays advertising the microenterprise home kitchen operation.'"
   },
   {
     "id": "T-08-03",
     "requirementId": "R-08",
-    "kind": "negative",
-    "input": {
-      "useCategory": "microenterprise_home_kitchen",
-      "exteriorSigns": false,
-      "otherExteriorIndication": true
-    },
-    "expectedPass": false,
-    "rationale": "Other exterior advertising violates 'shall abstain from posting signage or other outdoor displays advertising' the operation."
-  },
-  {
-    "id": "T-08-04",
-    "requirementId": "R-08",
-    "kind": "negative",
-    "input": {
-      "useCategory": "microenterprise_home_kitchen",
-      "exteriorSigns": true,
-      "otherExteriorIndication": true
-    },
-    "expectedPass": false,
-    "rationale": "Having both exterior signs and other exterior advertising violates the prohibition on 'signage or other outdoor displays advertising' the operation."
-  },
-  {
-    "id": "T-08-05",
-    "requirementId": "R-08",
     "kind": "positive",
     "input": {
       "useCategory": "general",
-      "exteriorSigns": true,
-      "otherExteriorIndication": true
+      "exteriorSigns": true
     },
     "expectedPass": true,
-    "rationale": "The prohibition concerns advertising 'the microenterprise home kitchen operation,' so it does not apply to the general use category."
+    "rationale": "The prohibition on displays 'advertising the microenterprise home kitchen operation' does not apply to the general use category."
   },
   {
     "id": "T-09-01",
@@ -357,20 +362,44 @@
     "requirementId": "R-14",
     "kind": "positive",
     "input": {
-      "activitiesOutsideUnit": false
+      "activitiesOutsideUnit": false,
+      "outsideActivityIsCraftOrLimitedStorage": false
     },
     "expectedPass": true,
-    "rationale": "No activities occur outside the unit, satisfying the requirement that all home occupation activities be conducted \"entirely within the residential unit.\""
+    "rationale": "With no activities outside, all activities are conducted 'entirely within the residential unit.'"
   },
   {
     "id": "T-14-02",
     "requirementId": "R-14",
     "kind": "negative",
     "input": {
-      "activitiesOutsideUnit": true
+      "activitiesOutsideUnit": true,
+      "outsideActivityIsCraftOrLimitedStorage": false
     },
     "expectedPass": false,
-    "rationale": "Activities outside the unit violate the requirement that all home occupation activities be conducted \"entirely within the residential unit.\""
+    "rationale": "Outside activities violate 'entirely within the residential unit' and do not satisfy the supplied logic's craft-or-limited-storage alternative."
+  },
+  {
+    "id": "T-14-03",
+    "requirementId": "R-14",
+    "kind": "exception",
+    "input": {
+      "activitiesOutsideUnit": true,
+      "outsideActivityIsCraftOrLimitedStorage": true
+    },
+    "expectedPass": true,
+    "rationale": "The supplied logic expressly permits outside activities when 'outsideActivityIsCraftOrLimitedStorage' is true."
+  },
+  {
+    "id": "T-14-04",
+    "requirementId": "R-14",
+    "kind": "positive",
+    "input": {
+      "activitiesOutsideUnit": false,
+      "outsideActivityIsCraftOrLimitedStorage": true
+    },
+    "expectedPass": true,
+    "rationale": "No activities occur outside, satisfying 'entirely within the residential unit' regardless of the craft-or-limited-storage flag."
   },
   {
     "id": "T-15-01",
@@ -439,41 +468,44 @@
   {
     "id": "T-17-01",
     "requirementId": "R-17",
-    "kind": "positive",
+    "kind": "boundary",
     "input": {
-      "roomsUsed": 1,
+      "roomsUsed": 0,
       "activitiesOutsideUnit": false,
-      "floorAreaPercentOfFloor": 20,
-      "floorAreaSqFt": 80
+      "outsideActivityIsCraftOrLimitedStorage": false,
+      "floorAreaSqFt": 50,
+      "floorAreaPercentOfFloor": 10
     },
     "expectedPass": true,
-    "rationale": "The occupation is 'confined completely to one room located within the dwelling' and satisfies both stated floor-area limits."
+    "rationale": "Zero rooms is just below the inclusive limit in 'roomsUsed <= 1', and both floor-area limits are satisfied."
   },
   {
     "id": "T-17-02",
     "requirementId": "R-17",
-    "kind": "negative",
+    "kind": "boundary",
     "input": {
       "roomsUsed": 1,
-      "activitiesOutsideUnit": true,
-      "floorAreaPercentOfFloor": 20,
-      "floorAreaSqFt": 80
+      "activitiesOutsideUnit": false,
+      "outsideActivityIsCraftOrLimitedStorage": false,
+      "floorAreaSqFt": 50,
+      "floorAreaPercentOfFloor": 10
     },
-    "expectedPass": false,
-    "rationale": "Activities outside the unit violate 'confined completely to one room located within the dwelling' and the condition '!activitiesOutsideUnit'."
+    "expectedPass": true,
+    "rationale": "Exactly one room satisfies 'no more than one room', and both floor-area limits are satisfied."
   },
   {
     "id": "T-17-03",
     "requirementId": "R-17",
     "kind": "boundary",
     "input": {
-      "roomsUsed": 0,
+      "roomsUsed": 2,
       "activitiesOutsideUnit": false,
-      "floorAreaPercentOfFloor": 0,
-      "floorAreaSqFt": 0
+      "outsideActivityIsCraftOrLimitedStorage": false,
+      "floorAreaSqFt": 50,
+      "floorAreaPercentOfFloor": 10
     },
-    "expectedPass": true,
-    "rationale": "Zero rooms is just below the upper limit in 'roomsUsed <= 1', and the logic specifies no minimum."
+    "expectedPass": false,
+    "rationale": "Two rooms exceeds 'no more than one room' without the outside-activity alternative in the supplied logic."
   },
   {
     "id": "T-17-04",
@@ -482,24 +514,26 @@
     "input": {
       "roomsUsed": 1,
       "activitiesOutsideUnit": false,
-      "floorAreaPercentOfFloor": 20,
-      "floorAreaSqFt": 80
+      "outsideActivityIsCraftOrLimitedStorage": false,
+      "floorAreaSqFt": 99,
+      "floorAreaPercentOfFloor": 10
     },
     "expectedPass": true,
-    "rationale": "Exactly one room is allowed by 'no more than one room' and 'roomsUsed <= 1'."
+    "rationale": "99 square feet is just below the inclusive 'floorAreaSqFt <= 100' limit in the supplied logic."
   },
   {
     "id": "T-17-05",
     "requirementId": "R-17",
     "kind": "boundary",
     "input": {
-      "roomsUsed": 2,
+      "roomsUsed": 1,
       "activitiesOutsideUnit": false,
-      "floorAreaPercentOfFloor": 20,
-      "floorAreaSqFt": 80
+      "outsideActivityIsCraftOrLimitedStorage": false,
+      "floorAreaSqFt": 100,
+      "floorAreaPercentOfFloor": 10
     },
-    "expectedPass": false,
-    "rationale": "Two rooms is just above the integer limit in 'roomsUsed <= 1'."
+    "expectedPass": true,
+    "rationale": "Exactly 100 square feet satisfies 'floorAreaSqFt <= 100' in the supplied logic."
   },
   {
     "id": "T-17-06",
@@ -508,11 +542,12 @@
     "input": {
       "roomsUsed": 1,
       "activitiesOutsideUnit": false,
-      "floorAreaPercentOfFloor": 24.9,
-      "floorAreaSqFt": 80
+      "outsideActivityIsCraftOrLimitedStorage": false,
+      "floorAreaSqFt": 101,
+      "floorAreaPercentOfFloor": 10
     },
-    "expectedPass": true,
-    "rationale": "24.9 percent is just inside the stated limit 'floorAreaPercentOfFloor <= 25'."
+    "expectedPass": false,
+    "rationale": "101 square feet exceeds 'floorAreaSqFt <= 100' in the supplied logic."
   },
   {
     "id": "T-17-07",
@@ -521,11 +556,12 @@
     "input": {
       "roomsUsed": 1,
       "activitiesOutsideUnit": false,
-      "floorAreaPercentOfFloor": 25,
-      "floorAreaSqFt": 80
+      "outsideActivityIsCraftOrLimitedStorage": false,
+      "floorAreaSqFt": 50,
+      "floorAreaPercentOfFloor": 24
     },
     "expectedPass": true,
-    "rationale": "Exactly 25 percent is allowed by 'floorAreaPercentOfFloor <= 25'."
+    "rationale": "24 percent is just below the inclusive 'floorAreaPercentOfFloor <= 25' limit in the supplied logic."
   },
   {
     "id": "T-17-08",
@@ -534,11 +570,12 @@
     "input": {
       "roomsUsed": 1,
       "activitiesOutsideUnit": false,
-      "floorAreaPercentOfFloor": 25.1,
-      "floorAreaSqFt": 80
+      "outsideActivityIsCraftOrLimitedStorage": false,
+      "floorAreaSqFt": 50,
+      "floorAreaPercentOfFloor": 25
     },
-    "expectedPass": false,
-    "rationale": "25.1 percent is just outside the stated limit 'floorAreaPercentOfFloor <= 25'."
+    "expectedPass": true,
+    "rationale": "Exactly 25 percent satisfies 'floorAreaPercentOfFloor <= 25' in the supplied logic."
   },
   {
     "id": "T-17-09",
@@ -547,202 +584,437 @@
     "input": {
       "roomsUsed": 1,
       "activitiesOutsideUnit": false,
-      "floorAreaPercentOfFloor": 20,
-      "floorAreaSqFt": 99.9
+      "outsideActivityIsCraftOrLimitedStorage": false,
+      "floorAreaSqFt": 50,
+      "floorAreaPercentOfFloor": 26
     },
-    "expectedPass": true,
-    "rationale": "99.9 square feet is just inside the stated limit 'floorAreaSqFt <= 100'."
+    "expectedPass": false,
+    "rationale": "26 percent exceeds 'floorAreaPercentOfFloor <= 25' in the supplied logic."
   },
   {
     "id": "T-17-10",
     "requirementId": "R-17",
-    "kind": "boundary",
+    "kind": "positive",
     "input": {
-      "roomsUsed": 1,
-      "activitiesOutsideUnit": false,
-      "floorAreaPercentOfFloor": 20,
-      "floorAreaSqFt": 100
+      "roomsUsed": 2,
+      "activitiesOutsideUnit": true,
+      "outsideActivityIsCraftOrLimitedStorage": true,
+      "floorAreaSqFt": 100,
+      "floorAreaPercentOfFloor": 25
     },
     "expectedPass": true,
-    "rationale": "Exactly 100 square feet is allowed by 'floorAreaSqFt <= 100'."
+    "rationale": "The supplied logic allows 'activitiesOutsideUnit && outsideActivityIsCraftOrLimitedStorage' as an alternative to the room limit while retaining both inclusive area limits."
   },
   {
     "id": "T-17-11",
     "requirementId": "R-17",
-    "kind": "boundary",
+    "kind": "negative",
     "input": {
       "roomsUsed": 1,
-      "activitiesOutsideUnit": false,
-      "floorAreaPercentOfFloor": 20,
-      "floorAreaSqFt": 100.1
+      "activitiesOutsideUnit": true,
+      "outsideActivityIsCraftOrLimitedStorage": false,
+      "floorAreaSqFt": 50,
+      "floorAreaPercentOfFloor": 10
     },
     "expectedPass": false,
-    "rationale": "100.1 square feet is just outside the stated limit 'floorAreaSqFt <= 100'."
+    "rationale": "Outside activity that is not craft or limited storage fails '(!activitiesOutsideUnit || outsideActivityIsCraftOrLimitedStorage)' even when only one room is used."
+  },
+  {
+    "id": "T-17-12",
+    "requirementId": "R-17",
+    "kind": "negative",
+    "input": {
+      "roomsUsed": 2,
+      "activitiesOutsideUnit": false,
+      "outsideActivityIsCraftOrLimitedStorage": true,
+      "floorAreaSqFt": 50,
+      "floorAreaPercentOfFloor": 10
+    },
+    "expectedPass": false,
+    "rationale": "The room-limit alternative requires both 'activitiesOutsideUnit && outsideActivityIsCraftOrLimitedStorage', so the classification alone does not permit two rooms."
+  },
+  {
+    "id": "T-17-13",
+    "requirementId": "R-17",
+    "kind": "negative",
+    "input": {
+      "roomsUsed": 2,
+      "activitiesOutsideUnit": true,
+      "outsideActivityIsCraftOrLimitedStorage": true,
+      "floorAreaSqFt": 101,
+      "floorAreaPercentOfFloor": 25
+    },
+    "expectedPass": false,
+    "rationale": "The outside-activity alternative does not waive the separate 'floorAreaSqFt <= 100' condition."
+  },
+  {
+    "id": "T-17-14",
+    "requirementId": "R-17",
+    "kind": "negative",
+    "input": {
+      "roomsUsed": 2,
+      "activitiesOutsideUnit": true,
+      "outsideActivityIsCraftOrLimitedStorage": true,
+      "floorAreaSqFt": 100,
+      "floorAreaPercentOfFloor": 26
+    },
+    "expectedPass": false,
+    "rationale": "The outside-activity alternative does not waive the separate 'floorAreaPercentOfFloor <= 25' condition."
   },
   {
     "id": "T-18-01",
     "requirementId": "R-18",
     "kind": "positive",
     "input": {
-      "floorAreaSqFt": 60,
-      "floorAreaPercentOfFloor": 15
+      "roomsUsed": 1,
+      "floorAreaSqFt": 50,
+      "floorAreaPercentOfFloor": 10,
+      "activitiesOutsideUnit": false,
+      "outsideActivityIsCraftOrLimitedStorage": false
     },
     "expectedPass": true,
-    "rationale": "The occupation satisfies both floorAreaSqFt <= 100 and floorAreaPercentOfFloor <= 25, consistent with 'whichever is less.'"
+    "rationale": "The application satisfies 'roomsUsed <= 1', 'floorAreaSqFt <= 100', 'floorAreaPercentOfFloor <= 25', and '!activitiesOutsideUnit'."
   },
   {
     "id": "T-18-02",
     "requirementId": "R-18",
-    "kind": "negative",
+    "kind": "boundary",
     "input": {
-      "floorAreaSqFt": 120,
-      "floorAreaPercentOfFloor": 30
+      "roomsUsed": 0,
+      "floorAreaSqFt": 50,
+      "floorAreaPercentOfFloor": 10,
+      "activitiesOutsideUnit": false
     },
-    "expectedPass": false,
-    "rationale": "The occupation exceeds both the '100 square feet' limit and the 25 percent limit stated in the logic."
+    "expectedPass": true,
+    "rationale": "Zero rooms is just inside the limit 'roomsUsed <= 1', and all other conditions are satisfied."
   },
   {
     "id": "T-18-03",
     "requirementId": "R-18",
     "kind": "boundary",
     "input": {
-      "floorAreaSqFt": 99.9,
-      "floorAreaPercentOfFloor": 20
+      "roomsUsed": 1,
+      "floorAreaSqFt": 50,
+      "floorAreaPercentOfFloor": 10,
+      "activitiesOutsideUnit": false
     },
     "expectedPass": true,
-    "rationale": "99.9 square feet is just below '100 square feet,' and 20 percent satisfies floorAreaPercentOfFloor <= 25."
+    "rationale": "Exactly one room is allowed by 'roomsUsed <= 1'."
   },
   {
     "id": "T-18-04",
     "requirementId": "R-18",
     "kind": "boundary",
     "input": {
-      "floorAreaSqFt": 100,
-      "floorAreaPercentOfFloor": 20
+      "roomsUsed": 2,
+      "floorAreaSqFt": 50,
+      "floorAreaPercentOfFloor": 10,
+      "activitiesOutsideUnit": false
     },
-    "expectedPass": true,
-    "rationale": "'No more than 100 square feet' allows exactly 100, and 20 percent satisfies floorAreaPercentOfFloor <= 25."
+    "expectedPass": false,
+    "rationale": "Two rooms exceeds 'roomsUsed <= 1' despite satisfying the other conditions."
   },
   {
     "id": "T-18-05",
     "requirementId": "R-18",
     "kind": "boundary",
     "input": {
-      "floorAreaSqFt": 100.1,
-      "floorAreaPercentOfFloor": 20
+      "roomsUsed": 1,
+      "floorAreaSqFt": 99.99,
+      "floorAreaPercentOfFloor": 10,
+      "activitiesOutsideUnit": false
     },
-    "expectedPass": false,
-    "rationale": "100.1 square feet exceeds '100 square feet' even though the percentage limit is satisfied."
+    "expectedPass": true,
+    "rationale": "99.99 square feet is just inside the 'no more than 100 square feet' limit."
   },
   {
     "id": "T-18-06",
     "requirementId": "R-18",
     "kind": "boundary",
     "input": {
-      "floorAreaSqFt": 80,
-      "floorAreaPercentOfFloor": 24.9
+      "roomsUsed": 1,
+      "floorAreaSqFt": 100,
+      "floorAreaPercentOfFloor": 10,
+      "activitiesOutsideUnit": false
     },
     "expectedPass": true,
-    "rationale": "24.9 percent is just below floorAreaPercentOfFloor <= 25, and 80 square feet satisfies the '100 square feet' limit."
+    "rationale": "Exactly 100 square feet is allowed by 'floorAreaSqFt <= 100'."
   },
   {
     "id": "T-18-07",
     "requirementId": "R-18",
     "kind": "boundary",
     "input": {
-      "floorAreaSqFt": 80,
-      "floorAreaPercentOfFloor": 25
+      "roomsUsed": 1,
+      "floorAreaSqFt": 100.01,
+      "floorAreaPercentOfFloor": 10,
+      "activitiesOutsideUnit": false
     },
-    "expectedPass": true,
-    "rationale": "The logic floorAreaPercentOfFloor <= 25 allows exactly 25 percent, and 80 square feet satisfies the '100 square feet' limit."
+    "expectedPass": false,
+    "rationale": "100.01 square feet exceeds 'floorAreaSqFt <= 100' even though the percentage limit is satisfied."
   },
   {
     "id": "T-18-08",
     "requirementId": "R-18",
     "kind": "boundary",
     "input": {
-      "floorAreaSqFt": 80,
-      "floorAreaPercentOfFloor": 25.1
+      "roomsUsed": 1,
+      "floorAreaSqFt": 50,
+      "floorAreaPercentOfFloor": 24.99,
+      "activitiesOutsideUnit": false
     },
-    "expectedPass": false,
-    "rationale": "25.1 percent exceeds floorAreaPercentOfFloor <= 25 even though the occupation is below '100 square feet.'"
+    "expectedPass": true,
+    "rationale": "24.99 percent is just inside 'floorAreaPercentOfFloor <= 25'."
   },
   {
     "id": "T-18-09",
     "requirementId": "R-18",
     "kind": "boundary",
     "input": {
-      "floorAreaSqFt": 100,
-      "floorAreaPercentOfFloor": 25
+      "roomsUsed": 1,
+      "floorAreaSqFt": 50,
+      "floorAreaPercentOfFloor": 25,
+      "activitiesOutsideUnit": false
     },
     "expectedPass": true,
-    "rationale": "Both limits are inclusive under floorAreaSqFt <= 100 && floorAreaPercentOfFloor <= 25, so equality at both complies."
+    "rationale": "Exactly 25 percent is allowed by 'floorAreaPercentOfFloor <= 25'."
+  },
+  {
+    "id": "T-18-10",
+    "requirementId": "R-18",
+    "kind": "boundary",
+    "input": {
+      "roomsUsed": 1,
+      "floorAreaSqFt": 50,
+      "floorAreaPercentOfFloor": 25.01,
+      "activitiesOutsideUnit": false
+    },
+    "expectedPass": false,
+    "rationale": "25.01 percent exceeds 'floorAreaPercentOfFloor <= 25' even though the square-foot limit is satisfied."
+  },
+  {
+    "id": "T-18-11",
+    "requirementId": "R-18",
+    "kind": "positive",
+    "input": {
+      "roomsUsed": 1,
+      "floorAreaSqFt": 100,
+      "floorAreaPercentOfFloor": 25,
+      "activitiesOutsideUnit": true,
+      "outsideActivityIsCraftOrLimitedStorage": true
+    },
+    "expectedPass": true,
+    "rationale": "All numeric limits are inclusive, and outside activity satisfies 'outsideActivityIsCraftOrLimitedStorage'."
+  },
+  {
+    "id": "T-18-12",
+    "requirementId": "R-18",
+    "kind": "negative",
+    "input": {
+      "roomsUsed": 1,
+      "floorAreaSqFt": 50,
+      "floorAreaPercentOfFloor": 10,
+      "activitiesOutsideUnit": true,
+      "outsideActivityIsCraftOrLimitedStorage": false
+    },
+    "expectedPass": false,
+    "rationale": "Outside activity that is not craft or limited storage fails '(!activitiesOutsideUnit || outsideActivityIsCraftOrLimitedStorage)'."
+  },
+  {
+    "id": "T-18-13",
+    "requirementId": "R-18",
+    "kind": "positive",
+    "input": {
+      "roomsUsed": 1,
+      "floorAreaSqFt": 50,
+      "floorAreaPercentOfFloor": 10,
+      "activitiesOutsideUnit": false,
+      "outsideActivityIsCraftOrLimitedStorage": true
+    },
+    "expectedPass": true,
+    "rationale": "With no outside activity, '!activitiesOutsideUnit' satisfies the outside-activity condition regardless of the classification flag."
+  },
+  {
+    "id": "T-18-14",
+    "requirementId": "R-18",
+    "kind": "negative",
+    "input": {
+      "roomsUsed": 1,
+      "floorAreaSqFt": 101,
+      "floorAreaPercentOfFloor": 10,
+      "activitiesOutsideUnit": true,
+      "outsideActivityIsCraftOrLimitedStorage": true
+    },
+    "expectedPass": false,
+    "rationale": "The permitted outside-activity classification does not override the conjunctive limit 'floorAreaSqFt <= 100'."
   },
   {
     "id": "T-19-01",
     "requirementId": "R-19",
     "kind": "boundary",
     "input": {
-      "floorAreaPercentOfFloor": 24,
-      "floorAreaSqFt": 50
+      "roomsUsed": 0,
+      "floorAreaPercentOfFloor": 0,
+      "floorAreaSqFt": 0,
+      "activitiesOutsideUnit": false,
+      "outsideActivityIsCraftOrLimitedStorage": false
     },
     "expectedPass": true,
-    "rationale": "24% is just below '25% of the gross area of one floor,' and 50 square feet satisfies the supplied logic 'floorAreaSqFt <= 100'."
+    "rationale": "Zero rooms is just below the supplied logic's limit of 'roomsUsed <= 1', and all other conditions are satisfied."
   },
   {
     "id": "T-19-02",
     "requirementId": "R-19",
     "kind": "boundary",
     "input": {
-      "floorAreaPercentOfFloor": 25,
-      "floorAreaSqFt": 50
+      "roomsUsed": 1,
+      "floorAreaPercentOfFloor": 20,
+      "floorAreaSqFt": 80,
+      "activitiesOutsideUnit": false,
+      "outsideActivityIsCraftOrLimitedStorage": false
     },
     "expectedPass": true,
-    "rationale": "Exactly 25% is allowed by 'shall not occupy an area equivalent to more than 25%,' and 50 square feet satisfies the supplied area limit."
+    "rationale": "One room is allowed by the supplied logic's inclusive condition 'roomsUsed <= 1'."
   },
   {
     "id": "T-19-03",
     "requirementId": "R-19",
     "kind": "boundary",
     "input": {
-      "floorAreaPercentOfFloor": 26,
-      "floorAreaSqFt": 50
+      "roomsUsed": 2,
+      "floorAreaPercentOfFloor": 20,
+      "floorAreaSqFt": 80,
+      "activitiesOutsideUnit": false,
+      "outsideActivityIsCraftOrLimitedStorage": false
     },
     "expectedPass": false,
-    "rationale": "26% violates 'shall not occupy an area equivalent to more than 25%' even though the square-footage limit is satisfied."
+    "rationale": "Two rooms exceeds the supplied logic's limit of 'roomsUsed <= 1'."
   },
   {
     "id": "T-19-04",
     "requirementId": "R-19",
     "kind": "boundary",
     "input": {
-      "floorAreaPercentOfFloor": 20,
-      "floorAreaSqFt": 99
+      "roomsUsed": 1,
+      "floorAreaPercentOfFloor": 24.9,
+      "floorAreaSqFt": 80,
+      "activitiesOutsideUnit": false,
+      "outsideActivityIsCraftOrLimitedStorage": false
     },
     "expectedPass": true,
-    "rationale": "99 square feet is just below the supplied logic's 'floorAreaSqFt <= 100' limit, and 20% satisfies the quoted percentage limit."
+    "rationale": "24.9% is just below the quoted limit of 'not occupy an area equivalent to more than 25%'."
   },
   {
     "id": "T-19-05",
     "requirementId": "R-19",
     "kind": "boundary",
     "input": {
-      "floorAreaPercentOfFloor": 20,
-      "floorAreaSqFt": 100
+      "roomsUsed": 1,
+      "floorAreaPercentOfFloor": 25,
+      "floorAreaSqFt": 80,
+      "activitiesOutsideUnit": false,
+      "outsideActivityIsCraftOrLimitedStorage": false
     },
     "expectedPass": true,
-    "rationale": "Exactly 100 square feet is allowed by the supplied logic 'floorAreaSqFt <= 100,' and 20% satisfies the quoted percentage limit."
+    "rationale": "Exactly 25% is allowed because the source prohibits only 'more than 25%'."
   },
   {
     "id": "T-19-06",
     "requirementId": "R-19",
     "kind": "boundary",
     "input": {
-      "floorAreaPercentOfFloor": 20,
-      "floorAreaSqFt": 101
+      "roomsUsed": 1,
+      "floorAreaPercentOfFloor": 25.1,
+      "floorAreaSqFt": 80,
+      "activitiesOutsideUnit": false,
+      "outsideActivityIsCraftOrLimitedStorage": false
     },
     "expectedPass": false,
-    "rationale": "101 square feet violates the supplied logic 'floorAreaSqFt <= 100' even though 20% satisfies the quoted percentage limit."
+    "rationale": "25.1% violates the quoted prohibition on occupying 'more than 25% of the gross area of one floor'."
+  },
+  {
+    "id": "T-19-07",
+    "requirementId": "R-19",
+    "kind": "boundary",
+    "input": {
+      "roomsUsed": 1,
+      "floorAreaPercentOfFloor": 20,
+      "floorAreaSqFt": 99.9,
+      "activitiesOutsideUnit": false,
+      "outsideActivityIsCraftOrLimitedStorage": false
+    },
+    "expectedPass": true,
+    "rationale": "99.9 square feet is just below the supplied logic's limit of 'floorAreaSqFt <= 100'."
+  },
+  {
+    "id": "T-19-08",
+    "requirementId": "R-19",
+    "kind": "boundary",
+    "input": {
+      "roomsUsed": 1,
+      "floorAreaPercentOfFloor": 20,
+      "floorAreaSqFt": 100,
+      "activitiesOutsideUnit": false,
+      "outsideActivityIsCraftOrLimitedStorage": false
+    },
+    "expectedPass": true,
+    "rationale": "Exactly 100 square feet satisfies the supplied logic's inclusive condition 'floorAreaSqFt <= 100'."
+  },
+  {
+    "id": "T-19-09",
+    "requirementId": "R-19",
+    "kind": "boundary",
+    "input": {
+      "roomsUsed": 1,
+      "floorAreaPercentOfFloor": 20,
+      "floorAreaSqFt": 100.1,
+      "activitiesOutsideUnit": false,
+      "outsideActivityIsCraftOrLimitedStorage": false
+    },
+    "expectedPass": false,
+    "rationale": "100.1 square feet exceeds the supplied logic's limit of 'floorAreaSqFt <= 100'."
+  },
+  {
+    "id": "T-19-10",
+    "requirementId": "R-19",
+    "kind": "positive",
+    "input": {
+      "roomsUsed": 1,
+      "floorAreaPercentOfFloor": 20,
+      "floorAreaSqFt": 80,
+      "activitiesOutsideUnit": true,
+      "outsideActivityIsCraftOrLimitedStorage": true
+    },
+    "expectedPass": true,
+    "rationale": "Outside activity satisfies '(!activitiesOutsideUnit || outsideActivityIsCraftOrLimitedStorage)' when it is craft or limited storage and all numeric limits are met."
+  },
+  {
+    "id": "T-19-11",
+    "requirementId": "R-19",
+    "kind": "negative",
+    "input": {
+      "roomsUsed": 1,
+      "floorAreaPercentOfFloor": 20,
+      "floorAreaSqFt": 80,
+      "activitiesOutsideUnit": true,
+      "outsideActivityIsCraftOrLimitedStorage": false
+    },
+    "expectedPass": false,
+    "rationale": "Outside activity that is not craft or limited storage fails '(!activitiesOutsideUnit || outsideActivityIsCraftOrLimitedStorage)'."
+  },
+  {
+    "id": "T-19-12",
+    "requirementId": "R-19",
+    "kind": "positive",
+    "input": {
+      "roomsUsed": 1,
+      "floorAreaPercentOfFloor": 20,
+      "floorAreaSqFt": 80,
+      "activitiesOutsideUnit": false,
+      "outsideActivityIsCraftOrLimitedStorage": false
+    },
+    "expectedPass": true,
+    "rationale": "When no activities occur outside the unit, '!activitiesOutsideUnit' satisfies the outside-activity condition even though the craft-or-storage flag is false."
   },
   {
     "id": "T-20-01",
@@ -767,32 +1039,68 @@
   {
     "id": "T-21-01",
     "requirementId": "R-21",
-    "kind": "boundary",
+    "kind": "positive",
     "input": {
-      "nonResidentWorkers": -1
+      "useCategory": "family_day_care",
+      "nonResidentWorkers": 0
     },
-    "expectedPass": false,
-    "rationale": "The required condition nonResidentWorkers == 0 is not satisfied by -1."
+    "expectedPass": true,
+    "rationale": "Zero nonresident workers complies with 'No employees or independent contractors other than residents of the dwelling unit.'"
   },
   {
     "id": "T-21-02",
     "requirementId": "R-21",
-    "kind": "boundary",
+    "kind": "negative",
     "input": {
-      "nonResidentWorkers": 0
+      "useCategory": "general",
+      "nonResidentWorkers": 2
     },
-    "expectedPass": true,
-    "rationale": "Zero nonresident workers complies with 'No employees or independent contractors other than residents of the dwelling unit' working at the home occupation."
+    "expectedPass": false,
+    "rationale": "Two nonresident workers violate 'No employees or independent contractors other than residents of the dwelling unit shall be permitted to work.'"
   },
   {
     "id": "T-21-03",
     "requirementId": "R-21",
     "kind": "boundary",
     "input": {
+      "useCategory": "general",
+      "nonResidentWorkers": -1
+    },
+    "expectedPass": false,
+    "rationale": "The supplied logic requires 'nonResidentWorkers == 0' for general uses, and -1 does not equal zero."
+  },
+  {
+    "id": "T-21-04",
+    "requirementId": "R-21",
+    "kind": "boundary",
+    "input": {
+      "useCategory": "general",
+      "nonResidentWorkers": 0
+    },
+    "expectedPass": true,
+    "rationale": "Exactly zero satisfies the supplied 'nonResidentWorkers == 0' condition."
+  },
+  {
+    "id": "T-21-05",
+    "requirementId": "R-21",
+    "kind": "boundary",
+    "input": {
+      "useCategory": "general",
       "nonResidentWorkers": 1
     },
     "expectedPass": false,
-    "rationale": "One nonresident worker violates 'No employees or independent contractors other than residents of the dwelling unit' working at the home occupation."
+    "rationale": "One nonresident worker exceeds the zero permitted by 'No employees or independent contractors other than residents of the dwelling unit.'"
+  },
+  {
+    "id": "T-21-06",
+    "requirementId": "R-21",
+    "kind": "positive",
+    "input": {
+      "useCategory": "cottage_food",
+      "nonResidentWorkers": 2
+    },
+    "expectedPass": true,
+    "rationale": "The supplied logic explicitly allows 'useCategory == cottage_food' regardless of the nonresident worker count."
   },
   {
     "id": "T-22-01",
@@ -909,20 +1217,44 @@
     "requirementId": "R-25",
     "kind": "positive",
     "input": {
-      "productSalesOrDisplayOnSite": false
+      "productSalesOrDisplayOnSite": false,
+      "useCategory": "general"
     },
     "expectedPass": true,
-    "rationale": "The prohibition on home occupations involving 'the display or sale of products or merchandise' from the site is satisfied when neither occurs on site."
+    "rationale": "No on-site display or sale occurs, complying with 'display or sale of products or merchandise are not permitted from the site.'"
   },
   {
     "id": "T-25-02",
     "requirementId": "R-25",
     "kind": "negative",
     "input": {
-      "productSalesOrDisplayOnSite": true
+      "productSalesOrDisplayOnSite": true,
+      "useCategory": "general"
     },
     "expectedPass": false,
-    "rationale": "On-site product sales or display violate the statement that home occupations involving 'the display or sale of products or merchandise are not permitted from the site'."
+    "rationale": "On-site display or sale violates 'display or sale of products or merchandise are not permitted from the site.'"
+  },
+  {
+    "id": "T-25-03",
+    "requirementId": "R-25",
+    "kind": "exception",
+    "input": {
+      "productSalesOrDisplayOnSite": true,
+      "useCategory": "cottage_food"
+    },
+    "expectedPass": true,
+    "rationale": "The supplied logic expressly allows useCategory == 'cottage_food' even when on-site display or sale occurs."
+  },
+  {
+    "id": "T-25-04",
+    "requirementId": "R-25",
+    "kind": "negative",
+    "input": {
+      "productSalesOrDisplayOnSite": true,
+      "useCategory": "microenterprise_home_kitchen"
+    },
+    "expectedPass": false,
+    "rationale": "On-site display or sale is prohibited, and the supplied logic names only 'cottage_food' as an exempt category."
   },
   {
     "id": "T-26-01",
@@ -994,9 +1326,21 @@
     "id": "T-30-01",
     "requirementId": "R-30",
     "kind": "positive",
-    "input": {},
+    "input": {
+      "storesHazardousMaterials": false
+    },
     "expectedPass": true,
-    "rationale": "The requirement's logic is explicitly true and there are no available fields, so no application can violate it."
+    "rationale": "Under the ambiguity resolution, false meets the restriction to materials of the “types and quantities customarily found in connection with a dwelling unit” without separate verification."
+  },
+  {
+    "id": "T-30-02",
+    "requirementId": "R-30",
+    "kind": "negative",
+    "input": {
+      "storesHazardousMaterials": true
+    },
+    "expectedPass": false,
+    "rationale": "Under the ambiguity resolution, true reports storage or use beyond the “types and quantities customarily found in connection with a dwelling unit,” violating the prohibition."
   },
   {
     "id": "T-31-01",
@@ -1109,20 +1453,44 @@
     "requirementId": "R-36",
     "kind": "positive",
     "input": {
-      "usesNonHouseholdEquipment": false
+      "usesNonHouseholdEquipment": false,
+      "useCategory": "general"
     },
     "expectedPass": true,
-    "rationale": "Materials and mechanical equipment recognized as normal household or hobby use satisfy the prohibition on use of items not so recognized."
+    "rationale": "Using only ordinary household or hobby items satisfies the requirement that equipment be 'recognized as being part of the normal household or hobby use.'"
   },
   {
     "id": "T-36-02",
     "requirementId": "R-36",
     "kind": "negative",
     "input": {
-      "usesNonHouseholdEquipment": true
+      "usesNonHouseholdEquipment": true,
+      "useCategory": "general"
     },
     "expectedPass": false,
-    "rationale": "Using non-household equipment violates 'no use of material or mechanical equipment not recognized as being part of the normal household or hobby use,' with uncertain items excluded under the ambiguity resolution."
+    "rationale": "Non-household equipment violates 'no use of material or mechanical equipment not recognized as being part of the normal household or hobby use.'"
+  },
+  {
+    "id": "T-36-03",
+    "requirementId": "R-36",
+    "kind": "exception",
+    "input": {
+      "usesNonHouseholdEquipment": true,
+      "useCategory": "cottage_food"
+    },
+    "expectedPass": true,
+    "rationale": "The supplied logic explicitly permits useCategory == 'cottage_food' even when usesNonHouseholdEquipment is true."
+  },
+  {
+    "id": "T-36-04",
+    "requirementId": "R-36",
+    "kind": "positive",
+    "input": {
+      "usesNonHouseholdEquipment": false,
+      "useCategory": "cottage_food"
+    },
+    "expectedPass": true,
+    "rationale": "Ordinary household or hobby equipment satisfies 'normal household or hobby use,' and the supplied logic also permits cottage_food."
   },
   {
     "id": "T-37-01",

@@ -50,11 +50,19 @@ Every model response is cached in `.cache/`, so reruns are instant and free.
 
 **Where outputs live:** `data/runs/<id>/` per run; the latest published run is in `data/latest/` and copied to `app/src/data/latest/` for the UI. Files: `clauses.json`, `requirements.json`, `tests.json`, `test-results.json`, `trace.json`, `catches.json`, `scoreboard.json`, `code.json`, `rules/` (the generated code).
 
-**Latest run** (law: Alhambra, CA Municipal Code §23.22.170, model `gpt-6.1-sol`): 43 clauses, 57 requirements, 172 tests (172 passing), 100% of operative clauses traced to code and tests, 28 catches.
+**Latest run** (law: Alhambra, CA Municipal Code §23.22.170, model `gpt-6.1-sol`, factory v3): 43 clauses, 57 requirements, 197 tests (197 passing), 100% of operative clauses traced to code and tests, 11 requirement corrections by the independent reviewer, 17 ambiguities surfaced (1 answered by staff).
 
-**Scoreboard** on 28 human-written golden cases (same model for both, `npm run compare`): single agent **27/28**, factory **27/28** (exact McNemar p = 1.00). Strict scoring, which also fails a case if any unrelated issue is raised: single **27/28**, factory **26/28** (p = 1.00). The factory does not beat the single agent on accuracy; what it adds is traceability, flagged ambiguities and the catches below. On a smaller model (`gpt-5.4-mini`) the factory is significantly worse under strict scoring (7/28 vs 24/28, p < 0.001) because one wrongly extracted requirement raises a spurious issue on most applications; see `docs/experiment-small-model.md`. The one significant improvement we measured: a single human answer to a flagged ambiguity (R-30) moved the factory from 19/28 to 27/28 (p = 0.008).
+**Scoreboard** on 28 human-written golden cases (`npm run compare`, exact McNemar tests):
 
-**Known gaps.** 17 requirements have the literal logic `true`: 16 cannot fail on any application (they point to another law, or the form has no field for them) and the review page lists them under "Staff must verify" instead of counting them as met; R-30's code implements the staff answer while its requirement record still says `true`. The shipped checker still rejects golden case G-16 (a requirement-review correction on §(E)(3) fixed G-17 and broke G-16). No saved cases, staff sign-off or server-side input validation yet.
+| | gpt-6.1-sol | gpt-5.4-mini |
+|---|---|---|
+| Single agent | 27/28 (strict 27) | 24/28 (strict 24) |
+| Factory v2 | 27/28 (strict 26) | 20/28 (strict 7) |
+| Factory v3 | **28/28 (strict 28)** | **25/28 (strict 25)** |
+
+Strict scoring also fails a case if any unrelated issue is raised. Factory v3 vs the single agent is **not** a significant difference on either model (p = 1.00): the factory does not make the model more accurate. What it adds is traceability, flagged ambiguities, and a record precise enough to find and fix its own mistakes: v2 → v3 on the small model fixed 18 cases and broke none (p < 0.001), and one staff answer to a flagged ambiguity moved v1 from 19/28 to 27/28 (p = 0.008). What changed in v3 and why: `docs/factory-v3-fixes.md`. **Caveat:** the v3 fixes were found by studying golden failures, so the 28 cases are no longer a held-out test for v3; new cases from someone who has not seen them are needed for a fair number.
+
+**Known gaps.** 14 requirements cannot fail on any application (they point to another law, or the form has no field for them); `review()` lists them under "Staff must verify" and never counts them as met. 16 of 17 ambiguities still use a conservative default until staff answer them. Signed reviews are saved in the browser only (no case system yet). On the small model, v3 still misses 3 cases (it never checks §(E)(1), and its reviewer made one wrong correction to §(E)(2)).
 
 ## What the factory caught
 

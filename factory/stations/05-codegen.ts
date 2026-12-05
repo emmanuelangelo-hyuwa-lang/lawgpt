@@ -68,24 +68,33 @@ export const codegenStation: Station = {
     writeFileSync(join(dir, "types.ts"), TYPES_TS);
     for (const req of reqs) writeFileSync(join(dir, `${fileOf(req)}.ts`), codes.get(req.id)!);
 
-    // Compile gate with one LLM fix round per broken file.
+    // Compile gate: up to 2 LLM fix rounds per broken file. A catch is logged only once the file really compiles.
     const ruleFiles = reqs.map((r) => `${fileOf(r)}.ts`);
-    const errs = compileErrors(dir, ["types.ts", ...ruleFiles]);
     const fixSystem = loadPrompt("codegen-fix");
+    const firstErrors = new Map<string, { before: string; errors: string[] }>();
+    let errs = compileErrors(dir, ["types.ts", ...ruleFiles]);
+    for (let round = 1; round <= 2 && errs.size; round++) {
+      for (const req of reqs) {
+        const e = errs.get(`${fileOf(req)}.ts`);
+        if (!e) continue;
+        const current = codes.get(req.id)!;
+        if (!firstErrors.has(req.id)) firstErrors.set(req.id, { before: current, errors: e });
+        const out = await callJSON(Out(req), fixSystem, JSON.stringify({ requirement: { id: req.id, logic: req.logic, citation: req.citation }, code: current, errors: e, round }), { station: "5-codegen", requirementId: req.id });
+        const after = normalize(out.code, req);
+        codes.set(req.id, after);
+        writeFileSync(join(dir, `${fileOf(req)}.ts`), after);
+      }
+      errs = compileErrors(dir, ["types.ts", ...ruleFiles]);
+    }
     for (const req of reqs) {
-      const e = errs.get(`${fileOf(req)}.ts`);
-      if (!e) continue;
-      const before = codes.get(req.id)!;
-      const out = await callJSON(Out(req), fixSystem, JSON.stringify({ requirement: { id: req.id, logic: req.logic, citation: req.citation }, code: before, errors: e }), { station: "5-codegen", requirementId: req.id });
-      const after = normalize(out.code, req);
-      codes.set(req.id, after);
-      writeFileSync(join(dir, `${fileOf(req)}.ts`), after);
+      const first = firstErrors.get(req.id);
+      if (!first || errs.has(`${fileOf(req)}.ts`)) continue;
       logCatch({
         station: "5-codegen", type: "compile_error_repaired", requirementId: req.id, clauseId: req.clauseIds[0],
-        summary: `The code generator wrote ${req.id} with a compile error; fixed on retry.`, evidence: e.join("\n"), before, after,
+        summary: `The code generator wrote ${req.id} with a compile error; the compile gate caught it and the fix compiled.`, evidence: first.errors.join("\n"), before: first.before, after: codes.get(req.id)!,
       });
     }
-    const still = compileErrors(dir, ["types.ts", ...ruleFiles]);
+    const still = errs;
 
     writeFileSync(join(dir, "index.ts"), generateIndex({ reqs, lawTitle: ctx.law.title, lawVersion: ctx.law.version }));
     const codeJson = ["types.ts", ...ruleFiles, "index.ts"].map((f) => ({ file: `rules/${f}`, content: readFileSync(join(dir, f), "utf8") }));

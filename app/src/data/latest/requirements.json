@@ -170,8 +170,10 @@
     "kind": "exception",
     "summary": "Microenterprise home kitchens are exempt from the general home occupation standards but remain subject to their specific standards.",
     "sourceQuote": "shall not require a permit to operate from the city, but shall be subject to the following standards:",
-    "fields": [],
-    "logic": "false",
+    "fields": [
+      "useCategory"
+    ],
+    "logic": "useCategory == 'microenterprise_home_kitchen'",
     "overrides": [
       "R-11",
       "R-12",
@@ -275,10 +277,9 @@
     "sourceQuote": "shall abstain from posting signage or other outdoor displays advertising the microenterprise home kitchen operation.",
     "fields": [
       "useCategory",
-      "exteriorSigns",
-      "otherExteriorIndication"
+      "exteriorSigns"
     ],
-    "logic": "useCategory != 'microenterprise_home_kitchen' || (!exteriorSigns && !otherExteriorIndication)",
+    "logic": "useCategory != 'microenterprise_home_kitchen' || !exteriorSigns",
     "overrides": [],
     "ambiguity": {
       "flagged": false,
@@ -397,9 +398,10 @@
     "summary": "All home occupation activities must occur within the residential unit.",
     "sourceQuote": "All home occupation activities shall be conducted entirely within the residential unit",
     "fields": [
-      "activitiesOutsideUnit"
+      "activitiesOutsideUnit",
+      "outsideActivityIsCraftOrLimitedStorage"
     ],
-    "logic": "!activitiesOutsideUnit",
+    "logic": "!activitiesOutsideUnit || outsideActivityIsCraftOrLimitedStorage",
     "overrides": [],
     "ambiguity": {
       "flagged": false,
@@ -465,10 +467,11 @@
     "fields": [
       "roomsUsed",
       "activitiesOutsideUnit",
-      "floorAreaPercentOfFloor",
-      "floorAreaSqFt"
+      "outsideActivityIsCraftOrLimitedStorage",
+      "floorAreaSqFt",
+      "floorAreaPercentOfFloor"
     ],
-    "logic": "roomsUsed <= 1 && !activitiesOutsideUnit && floorAreaPercentOfFloor <= 25 && floorAreaSqFt <= 100",
+    "logic": "(roomsUsed <= 1 || (activitiesOutsideUnit && outsideActivityIsCraftOrLimitedStorage)) && (!activitiesOutsideUnit || outsideActivityIsCraftOrLimitedStorage) && floorAreaSqFt <= 100 && floorAreaPercentOfFloor <= 25",
     "overrides": [],
     "ambiguity": {
       "flagged": false,
@@ -487,10 +490,13 @@
     "summary": "The home occupation must occupy no more than 100 square feet.",
     "sourceQuote": "or 100 square feet, whichever is less.",
     "fields": [
+      "roomsUsed",
       "floorAreaSqFt",
-      "floorAreaPercentOfFloor"
+      "floorAreaPercentOfFloor",
+      "activitiesOutsideUnit",
+      "outsideActivityIsCraftOrLimitedStorage"
     ],
-    "logic": "floorAreaSqFt <= 100 && floorAreaPercentOfFloor <= 25",
+    "logic": "roomsUsed <= 1 && floorAreaSqFt <= 100 && floorAreaPercentOfFloor <= 25 && (!activitiesOutsideUnit || outsideActivityIsCraftOrLimitedStorage)",
     "overrides": [],
     "ambiguity": {
       "flagged": false,
@@ -509,10 +515,13 @@
     "summary": "The home occupation must occupy no more than 25 percent of the gross area of one floor.",
     "sourceQuote": "shall not occupy an area equivalent to more than 25% of the gross area of one floor thereof",
     "fields": [
+      "roomsUsed",
       "floorAreaPercentOfFloor",
-      "floorAreaSqFt"
+      "floorAreaSqFt",
+      "activitiesOutsideUnit",
+      "outsideActivityIsCraftOrLimitedStorage"
     ],
-    "logic": "floorAreaPercentOfFloor <= 25 && floorAreaSqFt <= 100",
+    "logic": "roomsUsed <= 1 && floorAreaPercentOfFloor <= 25 && floorAreaSqFt <= 100 && (!activitiesOutsideUnit || outsideActivityIsCraftOrLimitedStorage)",
     "overrides": [],
     "ambiguity": {
       "flagged": false,
@@ -552,9 +561,10 @@
     "summary": "Employees and independent contractors working at the home occupation must reside in the dwelling.",
     "sourceQuote": "No employees or independent contractors other than residents of the dwelling unit shall be permitted to work at the location of a home occupation",
     "fields": [
+      "useCategory",
       "nonResidentWorkers"
     ],
-    "logic": "nonResidentWorkers == 0",
+    "logic": "useCategory == 'cottage_food' || nonResidentWorkers == 0",
     "overrides": [],
     "ambiguity": {
       "flagged": false,
@@ -639,9 +649,10 @@
     "summary": "Products and merchandise must not be displayed or sold on site.",
     "sourceQuote": "Home occupations involving the display or sale of products or merchandise are not permitted from the site",
     "fields": [
-      "productSalesOrDisplayOnSite"
+      "productSalesOrDisplayOnSite",
+      "useCategory"
     ],
-    "logic": "!productSalesOrDisplayOnSite",
+    "logic": "!productSalesOrDisplayOnSite || useCategory == 'cottage_food'",
     "overrides": [],
     "ambiguity": {
       "flagged": false,
@@ -742,8 +753,10 @@
     "kind": "procedure",
     "summary": "Toxic or hazardous materials may only be stored or used in types and quantities customary for a dwelling, which the available fields cannot distinguish.",
     "sourceQuote": "There shall be no storage or use of toxic or hazardous materials other than the types and quantities customarily found in connection with a dwelling unit.",
-    "fields": [],
-    "logic": "true",
+    "fields": [
+      "storesHazardousMaterials"
+    ],
+    "logic": "!storesHazardousMaterials",
     "overrides": [],
     "ambiguity": {
       "flagged": true,
@@ -863,14 +876,15 @@
     "summary": "Materials and mechanical equipment must be recognized as normal household or hobby use.",
     "sourceQuote": "There shall be no use of material or mechanical equipment not recognized as being part of the normal household or hobby use",
     "fields": [
-      "usesNonHouseholdEquipment"
+      "usesNonHouseholdEquipment",
+      "useCategory"
     ],
-    "logic": "!usesNonHouseholdEquipment",
+    "logic": "!usesNonHouseholdEquipment || useCategory == 'cottage_food'",
     "overrides": [],
     "ambiguity": {
       "flagged": true,
       "question": "Which materials and equipment are recognized as normal household or hobby use?",
-      "resolution": "Allow only materials and mechanical equipment clearly recognized as part of normal household activities or hobbies, and exclude items whose status is uncertain.",
+      "resolution": "Allow only materials and mechanical equipment clearly recognized as ordinary household or hobby items, excluding commercial or industrial types not normally used for those purposes.",
       "resolvedBy": "default-assumption"
     }
   },

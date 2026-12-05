@@ -6,6 +6,6 @@ export function r30(app: Application): RuleResult {
   const pass = !storesHazardousMaterials;
   const reason = pass
     ? "No toxic or hazardous materials beyond customary dwelling types and quantities are reported."
-    : "Toxic or hazardous materials beyond customary dwelling types or quantities are reported; only customary dwelling types and quantities are allowed.";
+    : "Toxic or hazardous materials exceed customary dwelling types or quantities. Only customary dwelling types and quantities are allowed.";
   return { requirementId: "R-30", citation: "§23.22.170(E)(8)", applies, pass, reason };
 }

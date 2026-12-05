@@ -63,7 +63,8 @@ export default function LawToCode({ clauses }: { clauses: ClauseView[] }) {
         <p className="mt-3 text-stone-800">{r.summary}</p>
         <p className="mt-2 text-sm text-stone-500">Read from: <mark className="rounded bg-amber-100 px-1 text-stone-800">“{r.sourceQuote}”</mark></p>
         <div className="mono mt-4 rounded-lg bg-stone-100 px-4 py-3 text-[15px] text-stone-900">{r.logic}</div>
-        {r.ambiguity.resolvedBy === "human" && <p className="mt-2 text-sm text-stone-600">The extractor could not decide this from the law alone, so it wrote <span className="mono">true</span> and flagged it. The staff answer below is what the tests and code implement.</p>}
+        {r.ambiguity.resolvedBy === "human" && <p className="mt-2 text-sm text-stone-600">The extractor could not decide this from the law alone and flagged it. The logic above was rewritten from the staff answer below; the tests and code implement it.</p>}
+        {r.logic.trim() === "true" && r.kind !== "definition" && r.kind !== "exception" && <p className="mt-2 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-900">No application field can fail this requirement (it points to another law, or the form has no field for it). The copilot never counts it as met: it lists it for staff to verify.</p>}
         {r.overrides.length > 0 && <p className="mt-2 text-sm text-stone-600">Exception: when this holds it overrides <span className="mono">{r.overrides.slice(0, 6).join(", ")}{r.overrides.length > 6 ? ` +${r.overrides.length - 6}` : ""}</span></p>}
         {r.ambiguity.flagged && <div className={`mt-4 rounded-lg border p-4 text-sm ${r.ambiguity.resolvedBy === "human" ? "border-teal-200 bg-teal-50" : "border-amber-200 bg-amber-50"}`}>
           <p className="font-semibold text-stone-900">Undefined term flagged to a human</p>

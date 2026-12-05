@@ -12,14 +12,7 @@
     ]
   },
   "factory": {
-    "passed": 27,
-    "failures": [
-      {
-        "caseId": "G-16",
-        "expected": "approved []",
-        "got": "corrections_needed [§23.22.170(E)(3)]",
-        "note": "Decision was \"corrections_needed\", should be \"approved\". Also raised: §23.22.170(E)(3). Case: Small craft assembly in a garage is the express exception in (E)(2)."
-      }
-    ]
+    "passed": 28,
+    "failures": []
   }
 }

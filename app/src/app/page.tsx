@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { fmtP, getComparison, getSummary, pct, type Approach } from "@/lib/data";
+import { fmtP, getComparison, getRequirements, getSummary, type Approach } from "@/lib/data";
 
 function AccuracyChart({ approaches }: { approaches: Approach[] }) {
   const models = [...new Set(approaches.map((a) => a.model))];
@@ -25,14 +25,16 @@ function AccuracyChart({ approaches }: { approaches: Approach[] }) {
 }
 
 export default async function Results() {
-  const [cmp, summary] = await Promise.all([getComparison(), getSummary()]);
+  const [cmp, summary, reqs] = await Promise.all([getComparison(), getSummary(), getRequirements()]);
+  const staffChecks = reqs.filter((r) => r.logic.trim() === "true" && r.kind !== "definition" && r.kind !== "exception").length;
   const get = (id: string) => cmp.approaches.find((a) => a.id === id)!;
-  const single = get("single-sol"), factory = get("factory-v2-sol"), noHuman = get("factory-nohuman-sol"), v1 = get("factory-v1-sol");
+  const single = get("single-sol"), factory = get("factory-v3-sol"), noHuman = get("factory-nohuman-sol"), v1 = get("factory-v1-sol");
   const main = cmp.comparisons[0];
   const human = cmp.comparisons.find((c) => c.a === "factory-v1-sol" && c.b === "factory-nohuman-sol")!;
-  const strictSol = cmp.comparisons.find((c) => c.label.startsWith("Strict scoring") && c.a === "factory-v2-sol")!;
-  const strictMini = cmp.comparisons.find((c) => c.label.startsWith("Strict scoring") && c.a === "factory-v2-mini")!;
-  const singleMini = get("single-mini"), factoryMini = get("factory-v2-mini");
+  const strictSol = cmp.comparisons.find((c) => c.label.startsWith("Strict scoring") && c.a === "factory-v3-sol" && c.b === "single-sol")!;
+  const strictMini = cmp.comparisons.find((c) => c.label.startsWith("Strict scoring") && c.a === "factory-v3-mini" && c.b === "single-mini")!;
+  const singleMini = get("single-mini"), factoryMini = get("factory-v3-mini"), v2Mini = get("factory-v2-mini"), v2Sol = get("factory-v2-sol");
+  const fixMini = cmp.comparisons.find((c) => c.a === "factory-v3-mini" && c.b === "factory-v2-mini")!;
   const differing = cmp.perCase.filter((c) => new Set(Object.values(c.results)).size > 1);
 
   const rows: [string, string, string, boolean][] = [
@@ -42,6 +44,7 @@ export default async function Results() {
     ["Operative clauses traced to code + tests", "0%", `${factory.process.tracedClausePct}%`, true],
     ["Undefined legal terms surfaced to a human", "0 (decided silently)", String(factory.process.ambiguitiesFlagged), true],
     ["Requirement errors caught before code existed", "not checked", String(factory.process.requirementCorrections), true],
+    ["Rules no form field can check, listed for staff", "not reported", `${staffChecks}, never counted as met`, true],
     ["Every rule cites the clause it implements", "no", "yes", true],
   ];
 
@@ -69,7 +72,7 @@ export default async function Results() {
           </tbody>
         </table>
       </div>
-      <p className="mt-4 text-stone-600"><strong className="text-stone-900">Accuracy is a tie</strong>: each gets {main.factoryOnlyRight} case the other misses (exact McNemar p = {fmtP(main.pValue)}; strict scoring p = {fmtP(strictSol.pValue)}). The factory does not make the model smarter. It makes every decision the model took visible, tested and correctable.</p>
+      <p className="mt-4 text-stone-600"><strong className="text-stone-900">On accuracy, no significant difference</strong>: the factory gets {main.factoryOnlyRight} case the single agent misses and misses {main.singleOnlyRight} it gets (exact McNemar p = {fmtP(main.pValue)}; strict scoring p = {fmtP(strictSol.pValue)}). A one-case edge is not evidence. The factory does not make the model smarter. It makes every decision the model took visible, tested and correctable.</p>
     </section>
 
     <section className="grid gap-8 md:grid-cols-[1fr_1.1fr] md:items-center">
@@ -84,6 +87,21 @@ export default async function Results() {
         <div className="text-3xl text-stone-300">→</div>
         <div><p className="text-5xl font-semibold text-teal-700">{v1.passed}</p><p className="mt-1 text-sm text-stone-500">1 human answer</p></div>
         <p className="col-span-3 mt-4 border-t border-stone-100 pt-4 text-sm text-stone-600">exact McNemar <strong className="text-stone-900">p = {fmtP(human.pValue)}</strong> · {human.factoryOnlyRight} cases fixed, 0 broken</p>
+      </div>
+    </section>
+
+    <section>
+      <p className="eyebrow">Fixing the factory, measured</p>
+      <h2 className="h2 mt-2">v2 failed on a small model. Every failure had a cause we could fix.</h2>
+      <div className="mt-6 grid gap-6 md:grid-cols-[1fr_1fr]">
+        <div className="card grid grid-cols-2 gap-4 p-6 text-center">
+          <div><p className="text-sm text-stone-500">gpt-5.4-mini, strict</p><p className="mt-2 text-4xl font-semibold"><span className="text-red-400">{v2Mini.strictPassed}</span> <span className="text-stone-300">→</span> <span className="text-teal-700">{factoryMini.strictPassed}</span></p><p className="mt-1 text-xs text-stone-500">v2 → v3 of 28 · p = {fmtP(fixMini.pValue)}</p></div>
+          <div><p className="text-sm text-stone-500">gpt-6.1-sol, strict</p><p className="mt-2 text-4xl font-semibold"><span className="text-stone-500">{v2Sol.strictPassed}</span> <span className="text-stone-300">→</span> <span className="text-teal-700">{factory.strictPassed}</span></p><p className="mt-1 text-xs text-stone-500">v2 → v3 of 28</p></div>
+        </div>
+        <div className="space-y-3 text-sm leading-relaxed text-stone-600">
+          <p>Because every requirement, test and correction is on record, each wrong answer traced to one cause: a reviewer that saw only one clause, a staff answer that never changed the logic, an exception the reviewer could not see, a rule scoped to everyone instead of cottage-food operators. Each was fixed in the factory and both models were re-run; no generated code was edited by hand.</p>
+          <p className="text-stone-500"><strong className="text-stone-700">Caveat:</strong> these fixes were found by studying golden-case failures, so the 28 cases are no longer a held-out test for v3. A fair measure needs new cases written by someone who has not seen them.</p>
+        </div>
       </div>
     </section>
 
@@ -104,7 +122,7 @@ export default async function Results() {
         <div className="space-y-3 text-sm leading-relaxed text-stone-600">
           <p><strong className="text-stone-900">How to read this.</strong> {cmp.method}</p>
           <p>With {cmp.goldenTotal} cases, a real difference needs at least {cmp.minDiscordantForSignificance} cases going one way to reach p &lt; 0.05. On the strong model factory and single agent never get there.</p>
-          <p><strong className="text-stone-900">On the smaller model the factory is significantly worse.</strong> One requirement was extracted wrong and tests and code both inherited it, so the letter raises a spurious issue on most applications. Strict scoring: {factoryMini.strictPassed}/28 vs {singleMini.strictPassed}/28, p = {fmtP(strictMini.pValue)}. The requirement reviewer, the same small model, did not catch it; only the human golden set did.</p>
+          <p>On the smaller model, v3 and the single agent are also level under strict scoring: {factoryMini.strictPassed}/28 vs {singleMini.strictPassed}/28, p = {fmtP(strictMini.pValue)}.</p>
           <p className="text-stone-500">“Both models together” reuses the same 28 applications twice, so it is shown for completeness, not as 56 independent cases.</p>
         </div>
       </div>

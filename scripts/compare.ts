@@ -15,10 +15,12 @@ const A: Approach[] = [
   { id: "single-sol", label: "Single agent", model: "gpt-6.1-sol", kind: "single", source: "data/baseline/review.gpt-6.1-sol.ts", note: "One prompt: law + fields in, checker out. No tests, no review." },
   { id: "factory-nohuman-sol", label: "Factory, no human answers", model: "gpt-6.1-sol", kind: "factory", source: "data/runs/run-20261205-171249", note: "All 17 ambiguities left to the model's conservative default." },
   { id: "factory-v1-sol", label: "Factory v1", model: "gpt-6.1-sol", kind: "factory", source: "data/runs/run-20261205-172534", note: "8 stations + 1 human ambiguity answer (R-30)." },
-  { id: "factory-v2-sol", label: "Factory v2 (shipped)", model: "gpt-6.1-sol", kind: "factory", source: "data/latest", note: "v1 + independent requirement reviewer." },
+  { id: "factory-v2-sol", label: "Factory v2", model: "gpt-6.1-sol", kind: "factory", source: "data/runs/run-20261205-173608", note: "v1 + independent requirement reviewer." },
+  { id: "factory-v3-sol", label: "Factory v3 (shipped)", model: "gpt-6.1-sol", kind: "factory", source: "data/runs/run-20261205-184944", note: "v2 + reviewer sees every cited clause and related exceptions, staff answers rewrite the logic, unfailable rules go to staff." },
   { id: "single-mini", label: "Single agent", model: "gpt-5.4-mini", kind: "single", source: "data/baseline/review.gpt-5.4-mini.ts", note: "Same single prompt on a smaller model." },
   { id: "factory-v1-mini", label: "Factory v1", model: "gpt-5.4-mini", kind: "factory", source: "data/runs/run-20261205-172440", note: "8 stations on the smaller model." },
   { id: "factory-v2-mini", label: "Factory v2", model: "gpt-5.4-mini", kind: "factory", source: "data/runs/run-20261205-172704", note: "v1 + independent requirement reviewer, smaller model." },
+  { id: "factory-v3-mini", label: "Factory v3", model: "gpt-5.4-mini", kind: "factory", source: "data/runs/run-20261205-184942", note: "v3 factory on the smaller model." },
 ];
 
 // --- statistics -------------------------------------------------------------
@@ -101,6 +103,9 @@ for (const a of A) {
       mkdirSync(dst, { recursive: true });
       for (const f of ["summary.json", "catches.json", "requirements.json", "tests.json", "rules"]) cpSync(`${a.source}/${f}`, `${dst}/${f}`, { recursive: true });
     }
+    const appDst = `app/src/data/approaches/${a.id}`;
+    mkdirSync(appDst, { recursive: true });
+    for (const f of ["summary.json", "catches.json"]) cpSync(`${dst}/${f}`, `${appDst}/${f}`);
   }
   approaches.push({ ...a, source: a.kind === "factory" ? `data/approaches/${a.id}` : a.source, passed, total: golden.length, accuracy: passed / golden.length, ci95: wilson(passed, golden.length), strictPassed, strictCi95: wilson(strictPassed, golden.length), process });
 }
@@ -113,19 +118,23 @@ const pair = (x: string, y: string, label: string, R: Record<string, boolean[]> 
   return { label, a: x, b: y, factoryOnlyRight: b, singleOnlyRight: c, n: X.length, diff: (X.filter(Boolean).length - Y.filter(Boolean).length) / X.length, pValue: mcnemar(b, c) };
 };
 const comparisons = [
+  pair("factory-v3-sol", "single-sol", "Factory v3 vs single agent (gpt-6.1-sol)"),
   pair("factory-v2-sol", "single-sol", "Factory v2 vs single agent (gpt-6.1-sol)"),
   pair("factory-v1-sol", "single-sol", "Factory v1 vs single agent (gpt-6.1-sol)"),
   pair("factory-nohuman-sol", "single-sol", "Factory without human answers vs single agent (gpt-6.1-sol)"),
+  pair("factory-v3-mini", "single-mini", "Factory v3 vs single agent (gpt-5.4-mini)"),
   pair("factory-v2-mini", "single-mini", "Factory v2 vs single agent (gpt-5.4-mini)"),
   pair("factory-v1-mini", "single-mini", "Factory v1 vs single agent (gpt-5.4-mini)"),
   pair("factory-v1-sol", "factory-nohuman-sol", "One human answer (R-30) vs none"),
-  pair("factory-v2-sol", "single-sol", "Strict scoring: factory v2 vs single agent (gpt-6.1-sol)", strictResults),
-  pair("factory-v2-mini", "single-mini", "Strict scoring: factory v2 vs single agent (gpt-5.4-mini)", strictResults),
+  pair("factory-v3-sol", "single-sol", "Strict scoring: factory v3 vs single agent (gpt-6.1-sol)", strictResults),
+  pair("factory-v3-mini", "single-mini", "Strict scoring: factory v3 vs single agent (gpt-5.4-mini)", strictResults),
+  pair("factory-v3-sol", "factory-v2-sol", "Strict scoring: factory v3 vs v2 (gpt-6.1-sol)", strictResults),
+  pair("factory-v3-mini", "factory-v2-mini", "Strict scoring: factory v3 vs v2 (gpt-5.4-mini)", strictResults),
 ];
 { // pooled: the same 28 applications under two models. 56 pairs, but NOT 56 independent applications.
-  const X = [...results["factory-v2-sol"], ...results["factory-v2-mini"]], Y = [...results["single-sol"], ...results["single-mini"]];
+  const X = [...results["factory-v3-sol"], ...results["factory-v3-mini"]], Y = [...results["single-sol"], ...results["single-mini"]];
   let b = 0, c = 0; X.forEach((v, i) => { if (v && !Y[i]) b++; if (!v && Y[i]) c++; });
-  comparisons.push({ label: "Both models together (same 28 applications twice, not independent)", a: "factory-v2", b: "single", factoryOnlyRight: b, singleOnlyRight: c, n: X.length, diff: (X.filter(Boolean).length - Y.filter(Boolean).length) / X.length, pValue: mcnemar(b, c) });
+  comparisons.push({ label: "Both models together (same 28 applications twice, not independent)", a: "factory-v3", b: "single", factoryOnlyRight: b, singleOnlyRight: c, n: X.length, diff: (X.filter(Boolean).length - Y.filter(Boolean).length) / X.length, pValue: mcnemar(b, c) });
 }
 
 const out = {

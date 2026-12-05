@@ -51,6 +51,12 @@ const ReviewOut = z.object({ ok: z.boolean(), problem: z.string(), correctedLogi
 /** Independent gate: a second agent re-reads each clause and checks the requirement's logic (applicability, limits, boundaries). */
 async function reviewDrafts(drafts: Draft[], clauses: Clause[], fields: ReturnType<typeof loadFields>, fieldNames: Set<string>): Promise<string[]> {
   const byId = new Map(clauses.map((c) => [c.id, c]));
+  // Snapshot the exceptions before any correction in this pass: reviews run concurrently, and a view that changed with timing
+  // would make the run non-deterministic (and miss the cache).
+  const exceptions = drafts.filter((x) => x.kind === "exception").map((x) => ({
+    draft: x, fields: [...x.fields], waives: [...x.overrides],
+    view: { citation: x.clauseIds.map((id) => byId.get(id)?.citation).join(", "), sourceQuote: x.sourceQuote, appliesWhen: x.logic },
+  }));
   const chain = (id: string): string[] => {
     const out: string[] = [];
     for (let c = byId.get(id); c; c = c.parent ? byId.get(c.parent) : undefined) out.unshift(`${c.citation}: ${c.text}`);
@@ -59,8 +65,25 @@ async function reviewDrafts(drafts: Draft[], clauses: Clause[], fields: ReturnTy
   const system = loadPrompt("review-req");
   const failures: string[] = [];
   await mapLimit(drafts.filter((d) => d.logic.trim() !== "true"), 6, async (d) => {
+    // Every clause the requirement cites (not only the first), with its parents, so a quote from a child clause is never judged
+    // against its parent alone. Plus the exceptions elsewhere in the law that test the same facts, so a correction does not
+    // forbid what another clause expressly permits.
+    const clauseChain = [...new Set(d.clauseIds.flatMap(chain))];
+    // Every exception in the law that does not already waive this requirement, not only those sharing fields: a correction
+    // may add a field the original logic lacked.
+    // Exceptions that already waive this requirement are handled by the override mechanism; showing them only invites the
+    // reviewer to copy them into the rule (a redundant "correction" that would inflate the catch log).
+    const relatedExceptions = exceptions.filter((x) => x.draft !== d && !x.waives.includes("*") && !x.waives.includes(d.key)).map((x) => x.view);
+    // Deterministic applicability check: the clause (or a parent) names a category from a field's options, but the logic
+    // never tests that field. Weak reviewers miss this; a pointed question does not.
+    const ownText = d.clauseIds.flatMap(chain).join(" ").toLowerCase();
+    const scopes = fields.filter((f) => f.options).flatMap((f) =>
+      f.options!.filter((o) => ownText.includes(o.replaceAll("_", " ")) && !identifiers(d.logic).includes(f.name)).map((o) => `${f.name} == '${o}'`));
+    const applicabilityHint = scopes.length
+      ? `The clause text names ${scopes.map((x) => x.split("'")[1].replaceAll("_", " ")).join(", ")}, but the logic never tests ${[...new Set(scopes.map((x) => x.split(" ")[0]))].join(", ")}. If the clause governs only that kind of operation, the logic must be an implication (e.g. \`${scopes[0].replace("==", "!=")} || <compliance>\`); if it governs every application, say so and return ok.`
+      : undefined;
     const view = {
-      clauseChain: chain(d.clauseIds[0]),
+      clauseChain, relatedExceptions, ...(applicabilityHint ? { applicabilityHint } : {}),
       kind: d.kind, sourceQuote: d.sourceQuote, fields: d.fields, logic: d.logic,
       fieldDefinitions: fields.map(({ name, type, unit, options }) => ({ name, type, unit, options })),
     };
@@ -73,6 +96,12 @@ async function reviewDrafts(drafts: Draft[], clauses: Clause[], fields: ReturnTy
       const ids = identifiers(out.correctedLogic);
       const valid = ids.every((i) => fieldNames.has(i)) && out.correctedFields.every((f) => fieldNames.has(f)) && ids.every((i) => out.correctedFields.includes(i));
       if (!valid) { note = "\n\nYour correctedLogic must use only field names from fieldDefinitions and list exactly those in correctedFields."; continue; }
+      // A bare constant is a placeholder, not a correction: it would make a real rule never apply (or never fail).
+      const tautology = /\|\|\s*true\b|\btrue\s*\|\||&&\s*false\b|\bfalse\s*&&/.test(out.correctedLogic);
+      if (tautology || (/^(true|false)$/.test(out.correctedLogic.trim()) && !/^(true|false)$/.test(d.logic.trim()))) {
+        note = "\n\nA constant true/false is not a correction. Write the clause's condition with the available fields, or return ok: true if the original logic is the best available expression.";
+        continue;
+      }
       logCatch({
         station: "2-extract", type: "uncovered_clause", clauseId: d.clauseIds[0],
         summary: `The extractor mis-stated the logic of ${byId.get(d.clauseIds[0])?.citation}; the independent requirement review caught it and corrected it.`,

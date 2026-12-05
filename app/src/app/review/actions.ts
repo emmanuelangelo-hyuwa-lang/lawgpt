@@ -2,25 +2,51 @@
 
 import { review } from "@/data/latest/rules/index";
 import fieldsJson from "@/fields.json";
-import requirements from "@/data/latest/requirements.json";
 
-// Requirements whose logic is literally `true` cannot fail on any application: either they point to another law,
-// or the form has no field for them. They are listed for staff instead of being counted as met.
-const NOT_CHECKED = (requirements as { id: string; citation: string; summary: string; logic: string; ambiguity: { resolvedBy: string | null } }[])
-  .filter((r) => r.logic.trim() === "true" && r.ambiguity.resolvedBy !== "human")
-  .map(({ id, citation, summary }) => ({ requirementId: id, citation, summary }));
+type Field = { name: string; label: string; type: string; options?: string[] };
+type Issue = { requirementId: string; citation: string; reason: string };
+type Verify = { requirementId: string; citation: string; summary: string };
 
-export type ReviewState = { decision: "approved" | "corrections_needed"; issues: { requirementId: string; citation: string; reason: string }[]; verify: { requirementId: string; citation: string; summary: string }[]; letter: string } | null;
+export type ReviewState =
+  | { ok: false; errors: Record<string, string> }
+  | { ok: true; application: Record<string, string | number | boolean>; decision: "approved" | "corrections_needed"; issues: Issue[]; verify: Verify[]; letter: string }
+  | null;
+
+/** Server-side validation: never run the rules on input the form could not have produced. */
+function parse(formData: FormData) {
+  const application: Record<string, string | number | boolean> = {};
+  const errors: Record<string, string> = {};
+  for (const field of fieldsJson.fields as Field[]) {
+    const raw = formData.get(field.name);
+    if (field.type === "boolean") {
+      if (raw !== null && raw !== "on") errors[field.name] = "must be a checkbox value";
+      application[field.name] = raw === "on";
+    } else if (field.type === "number" || field.type === "integer") {
+      const text = typeof raw === "string" ? raw.trim() : "";
+      const n = Number(text);
+      if (text === "" || !Number.isFinite(n)) errors[field.name] = "a number is required";
+      else if (n < 0) errors[field.name] = "cannot be negative";
+      else if (field.type === "integer" && !Number.isInteger(n)) errors[field.name] = "must be a whole number";
+      application[field.name] = n;
+    } else {
+      const text = typeof raw === "string" ? raw : "";
+      if (field.options && !field.options.includes(text)) errors[field.name] = `must be one of: ${field.options.join(", ")}`;
+      application[field.name] = text;
+    }
+  }
+  return { application, errors };
+}
 
 export async function submitReview(_previous: ReviewState, formData: FormData): Promise<ReviewState> {
-  const application: Record<string, string | number | boolean> = {};
-  for (const field of fieldsJson.fields) {
-    const raw = formData.get(field.name);
-    if (field.type === "boolean") application[field.name] = raw === "on";
-    else if (field.type === "number" || field.type === "integer") application[field.name] = Number(raw);
-    else application[field.name] = String(raw ?? "");
-  }
+  const { application, errors } = parse(formData);
+  if (Object.keys(errors).length) return { ok: false, errors };
   const result = review(application);
-  const letter = `${result.letter}\n\nNot checked automatically (staff must verify):\n${NOT_CHECKED.map((v) => `- ${v.summary} (${v.citation})`).join("\n")}`;
-  return { decision: result.decision as "approved" | "corrections_needed", issues: result.issues.map(({ requirementId, citation, reason }) => ({ requirementId, citation, reason })), verify: NOT_CHECKED, letter };
+  return {
+    ok: true,
+    application,
+    decision: result.decision as "approved" | "corrections_needed",
+    issues: result.issues.map(({ requirementId, citation, reason }) => ({ requirementId, citation, reason })),
+    verify: result.verify,
+    letter: result.letter,
+  };
 }

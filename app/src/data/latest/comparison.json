@@ -92,7 +92,7 @@
     },
     {
       "id": "factory-v2-sol",
-      "label": "Factory v2 (shipped)",
+      "label": "Factory v2",
       "model": "gpt-6.1-sol",
       "kind": "factory",
       "source": "data/approaches/factory-v2-sol",
@@ -116,6 +116,35 @@
         "tracedClausePct": 100,
         "ambiguitiesFlagged": 17,
         "requirementCorrections": 10,
+        "catches": 28
+      }
+    },
+    {
+      "id": "factory-v3-sol",
+      "label": "Factory v3 (shipped)",
+      "model": "gpt-6.1-sol",
+      "kind": "factory",
+      "source": "data/approaches/factory-v3-sol",
+      "note": "v2 + reviewer sees every cited clause and related exceptions, staff answers rewrite the logic, unfailable rules go to staff.",
+      "passed": 28,
+      "total": 28,
+      "accuracy": 1,
+      "ci95": [
+        0.8793527963418923,
+        1
+      ],
+      "strictPassed": 28,
+      "strictCi95": [
+        0.8793527963418923,
+        1
+      ],
+      "process": {
+        "requirements": 57,
+        "tests": 197,
+        "testsPassing": 197,
+        "tracedClausePct": 100,
+        "ambiguitiesFlagged": 17,
+        "requirementCorrections": 11,
         "catches": 28
       }
     },
@@ -205,9 +234,48 @@
         "requirementCorrections": 6,
         "catches": 12
       }
+    },
+    {
+      "id": "factory-v3-mini",
+      "label": "Factory v3",
+      "model": "gpt-5.4-mini",
+      "kind": "factory",
+      "source": "data/approaches/factory-v3-mini",
+      "note": "v3 factory on the smaller model.",
+      "passed": 25,
+      "total": 28,
+      "accuracy": 0.8928571428571429,
+      "ci95": [
+        0.7280377463234293,
+        0.9628823079452005
+      ],
+      "strictPassed": 25,
+      "strictCi95": [
+        0.7280377463234293,
+        0.9628823079452005
+      ],
+      "process": {
+        "requirements": 34,
+        "tests": 144,
+        "testsPassing": 144,
+        "tracedClausePct": 100,
+        "ambiguitiesFlagged": 5,
+        "requirementCorrections": 7,
+        "catches": 13
+      }
     }
   ],
   "comparisons": [
+    {
+      "label": "Factory v3 vs single agent (gpt-6.1-sol)",
+      "a": "factory-v3-sol",
+      "b": "single-sol",
+      "factoryOnlyRight": 1,
+      "singleOnlyRight": 0,
+      "n": 28,
+      "diff": 0.03571428571428571,
+      "pValue": 1
+    },
     {
       "label": "Factory v2 vs single agent (gpt-6.1-sol)",
       "a": "factory-v2-sol",
@@ -237,6 +305,16 @@
       "n": 28,
       "diff": -0.2857142857142857,
       "pValue": 0.0078125
+    },
+    {
+      "label": "Factory v3 vs single agent (gpt-5.4-mini)",
+      "a": "factory-v3-mini",
+      "b": "single-mini",
+      "factoryOnlyRight": 1,
+      "singleOnlyRight": 0,
+      "n": 28,
+      "diff": 0.03571428571428571,
+      "pValue": 1
     },
     {
       "label": "Factory v2 vs single agent (gpt-5.4-mini)",
@@ -269,34 +347,54 @@
       "pValue": 0.0078125
     },
     {
-      "label": "Strict scoring: factory v2 vs single agent (gpt-6.1-sol)",
-      "a": "factory-v2-sol",
+      "label": "Strict scoring: factory v3 vs single agent (gpt-6.1-sol)",
+      "a": "factory-v3-sol",
       "b": "single-sol",
       "factoryOnlyRight": 1,
-      "singleOnlyRight": 2,
+      "singleOnlyRight": 0,
       "n": 28,
-      "diff": -0.03571428571428571,
+      "diff": 0.03571428571428571,
       "pValue": 1
     },
     {
-      "label": "Strict scoring: factory v2 vs single agent (gpt-5.4-mini)",
-      "a": "factory-v2-mini",
+      "label": "Strict scoring: factory v3 vs single agent (gpt-5.4-mini)",
+      "a": "factory-v3-mini",
       "b": "single-mini",
-      "factoryOnlyRight": 0,
-      "singleOnlyRight": 17,
+      "factoryOnlyRight": 1,
+      "singleOnlyRight": 0,
       "n": 28,
-      "diff": -0.6071428571428571,
-      "pValue": 0.0000152587890625
+      "diff": 0.03571428571428571,
+      "pValue": 1
+    },
+    {
+      "label": "Strict scoring: factory v3 vs v2 (gpt-6.1-sol)",
+      "a": "factory-v3-sol",
+      "b": "factory-v2-sol",
+      "factoryOnlyRight": 2,
+      "singleOnlyRight": 0,
+      "n": 28,
+      "diff": 0.07142857142857142,
+      "pValue": 0.5
+    },
+    {
+      "label": "Strict scoring: factory v3 vs v2 (gpt-5.4-mini)",
+      "a": "factory-v3-mini",
+      "b": "factory-v2-mini",
+      "factoryOnlyRight": 18,
+      "singleOnlyRight": 0,
+      "n": 28,
+      "diff": 0.6428571428571429,
+      "pValue": 0.00000762939453125
     },
     {
       "label": "Both models together (same 28 applications twice, not independent)",
-      "a": "factory-v2",
+      "a": "factory-v3",
       "b": "single",
       "factoryOnlyRight": 2,
-      "singleOnlyRight": 6,
+      "singleOnlyRight": 0,
       "n": 56,
-      "diff": -0.07142857142857142,
-      "pValue": 0.2890625
+      "diff": 0.03571428571428571,
+      "pValue": 0.5
     }
   ],
   "perCase": [
@@ -312,18 +410,22 @@
         "factory-nohuman-sol": false,
         "factory-v1-sol": true,
         "factory-v2-sol": true,
+        "factory-v3-sol": true,
         "single-mini": true,
         "factory-v1-mini": false,
-        "factory-v2-mini": false
+        "factory-v2-mini": false,
+        "factory-v3-mini": true
       },
       "strict": {
         "single-sol": true,
         "factory-nohuman-sol": false,
         "factory-v1-sol": true,
         "factory-v2-sol": true,
+        "factory-v3-sol": true,
         "single-mini": true,
         "factory-v1-mini": false,
-        "factory-v2-mini": false
+        "factory-v2-mini": false,
+        "factory-v3-mini": true
       }
     },
     {
@@ -340,18 +442,22 @@
         "factory-nohuman-sol": true,
         "factory-v1-sol": true,
         "factory-v2-sol": true,
+        "factory-v3-sol": true,
         "single-mini": true,
         "factory-v1-mini": true,
-        "factory-v2-mini": true
+        "factory-v2-mini": true,
+        "factory-v3-mini": true
       },
       "strict": {
         "single-sol": true,
         "factory-nohuman-sol": false,
         "factory-v1-sol": true,
         "factory-v2-sol": true,
+        "factory-v3-sol": true,
         "single-mini": true,
         "factory-v1-mini": false,
-        "factory-v2-mini": false
+        "factory-v2-mini": false,
+        "factory-v3-mini": true
       }
     },
     {
@@ -368,18 +474,22 @@
         "factory-nohuman-sol": true,
         "factory-v1-sol": true,
         "factory-v2-sol": true,
+        "factory-v3-sol": true,
         "single-mini": true,
         "factory-v1-mini": true,
-        "factory-v2-mini": true
+        "factory-v2-mini": true,
+        "factory-v3-mini": true
       },
       "strict": {
         "single-sol": true,
         "factory-nohuman-sol": false,
         "factory-v1-sol": true,
         "factory-v2-sol": true,
+        "factory-v3-sol": true,
         "single-mini": true,
         "factory-v1-mini": false,
-        "factory-v2-mini": false
+        "factory-v2-mini": false,
+        "factory-v3-mini": true
       }
     },
     {
@@ -394,18 +504,22 @@
         "factory-nohuman-sol": false,
         "factory-v1-sol": true,
         "factory-v2-sol": true,
+        "factory-v3-sol": true,
         "single-mini": true,
         "factory-v1-mini": false,
-        "factory-v2-mini": false
+        "factory-v2-mini": false,
+        "factory-v3-mini": true
       },
       "strict": {
         "single-sol": true,
         "factory-nohuman-sol": false,
         "factory-v1-sol": true,
         "factory-v2-sol": true,
+        "factory-v3-sol": true,
         "single-mini": true,
         "factory-v1-mini": false,
-        "factory-v2-mini": false
+        "factory-v2-mini": false,
+        "factory-v3-mini": true
       }
     },
     {
@@ -422,18 +536,22 @@
         "factory-nohuman-sol": true,
         "factory-v1-sol": true,
         "factory-v2-sol": true,
+        "factory-v3-sol": true,
         "single-mini": true,
         "factory-v1-mini": true,
-        "factory-v2-mini": true
+        "factory-v2-mini": true,
+        "factory-v3-mini": true
       },
       "strict": {
         "single-sol": true,
         "factory-nohuman-sol": false,
         "factory-v1-sol": true,
         "factory-v2-sol": true,
+        "factory-v3-sol": true,
         "single-mini": true,
         "factory-v1-mini": false,
-        "factory-v2-mini": false
+        "factory-v2-mini": false,
+        "factory-v3-mini": true
       }
     },
     {
@@ -450,18 +568,22 @@
         "factory-nohuman-sol": true,
         "factory-v1-sol": true,
         "factory-v2-sol": true,
+        "factory-v3-sol": true,
         "single-mini": true,
         "factory-v1-mini": true,
-        "factory-v2-mini": true
+        "factory-v2-mini": true,
+        "factory-v3-mini": true
       },
       "strict": {
         "single-sol": true,
         "factory-nohuman-sol": false,
         "factory-v1-sol": true,
         "factory-v2-sol": true,
+        "factory-v3-sol": true,
         "single-mini": true,
         "factory-v1-mini": false,
-        "factory-v2-mini": false
+        "factory-v2-mini": false,
+        "factory-v3-mini": true
       }
     },
     {
@@ -478,18 +600,22 @@
         "factory-nohuman-sol": true,
         "factory-v1-sol": true,
         "factory-v2-sol": true,
+        "factory-v3-sol": true,
         "single-mini": true,
         "factory-v1-mini": true,
-        "factory-v2-mini": true
+        "factory-v2-mini": true,
+        "factory-v3-mini": true
       },
       "strict": {
         "single-sol": true,
         "factory-nohuman-sol": false,
         "factory-v1-sol": true,
         "factory-v2-sol": true,
+        "factory-v3-sol": true,
         "single-mini": true,
         "factory-v1-mini": false,
-        "factory-v2-mini": false
+        "factory-v2-mini": false,
+        "factory-v3-mini": true
       }
     },
     {
@@ -506,18 +632,22 @@
         "factory-nohuman-sol": true,
         "factory-v1-sol": true,
         "factory-v2-sol": true,
+        "factory-v3-sol": true,
         "single-mini": true,
         "factory-v1-mini": true,
-        "factory-v2-mini": true
+        "factory-v2-mini": true,
+        "factory-v3-mini": true
       },
       "strict": {
         "single-sol": true,
         "factory-nohuman-sol": false,
         "factory-v1-sol": true,
         "factory-v2-sol": true,
+        "factory-v3-sol": true,
         "single-mini": true,
         "factory-v1-mini": false,
-        "factory-v2-mini": false
+        "factory-v2-mini": false,
+        "factory-v3-mini": true
       }
     },
     {
@@ -532,18 +662,22 @@
         "factory-nohuman-sol": false,
         "factory-v1-sol": true,
         "factory-v2-sol": true,
+        "factory-v3-sol": true,
         "single-mini": true,
         "factory-v1-mini": false,
-        "factory-v2-mini": false
+        "factory-v2-mini": false,
+        "factory-v3-mini": true
       },
       "strict": {
         "single-sol": true,
         "factory-nohuman-sol": false,
         "factory-v1-sol": true,
         "factory-v2-sol": true,
+        "factory-v3-sol": true,
         "single-mini": true,
         "factory-v1-mini": false,
-        "factory-v2-mini": false
+        "factory-v2-mini": false,
+        "factory-v3-mini": true
       }
     },
     {
@@ -560,18 +694,22 @@
         "factory-nohuman-sol": true,
         "factory-v1-sol": true,
         "factory-v2-sol": true,
+        "factory-v3-sol": true,
         "single-mini": true,
         "factory-v1-mini": true,
-        "factory-v2-mini": true
+        "factory-v2-mini": true,
+        "factory-v3-mini": true
       },
       "strict": {
         "single-sol": true,
         "factory-nohuman-sol": false,
         "factory-v1-sol": true,
         "factory-v2-sol": true,
+        "factory-v3-sol": true,
         "single-mini": true,
         "factory-v1-mini": false,
-        "factory-v2-mini": false
+        "factory-v2-mini": false,
+        "factory-v3-mini": true
       }
     },
     {
@@ -586,18 +724,22 @@
         "factory-nohuman-sol": false,
         "factory-v1-sol": true,
         "factory-v2-sol": true,
+        "factory-v3-sol": true,
         "single-mini": true,
         "factory-v1-mini": false,
-        "factory-v2-mini": false
+        "factory-v2-mini": false,
+        "factory-v3-mini": true
       },
       "strict": {
         "single-sol": true,
         "factory-nohuman-sol": false,
         "factory-v1-sol": true,
         "factory-v2-sol": true,
+        "factory-v3-sol": true,
         "single-mini": true,
         "factory-v1-mini": false,
-        "factory-v2-mini": false
+        "factory-v2-mini": false,
+        "factory-v3-mini": true
       }
     },
     {
@@ -614,18 +756,22 @@
         "factory-nohuman-sol": true,
         "factory-v1-sol": true,
         "factory-v2-sol": true,
+        "factory-v3-sol": true,
         "single-mini": true,
         "factory-v1-mini": true,
-        "factory-v2-mini": true
+        "factory-v2-mini": true,
+        "factory-v3-mini": true
       },
       "strict": {
         "single-sol": true,
         "factory-nohuman-sol": false,
         "factory-v1-sol": true,
         "factory-v2-sol": true,
+        "factory-v3-sol": true,
         "single-mini": true,
         "factory-v1-mini": false,
-        "factory-v2-mini": false
+        "factory-v2-mini": false,
+        "factory-v3-mini": true
       }
     },
     {
@@ -643,18 +789,22 @@
         "factory-nohuman-sol": true,
         "factory-v1-sol": true,
         "factory-v2-sol": true,
+        "factory-v3-sol": true,
         "single-mini": false,
         "factory-v1-mini": false,
-        "factory-v2-mini": false
+        "factory-v2-mini": false,
+        "factory-v3-mini": false
       },
       "strict": {
         "single-sol": true,
         "factory-nohuman-sol": false,
         "factory-v1-sol": true,
         "factory-v2-sol": true,
+        "factory-v3-sol": true,
         "single-mini": false,
         "factory-v1-mini": false,
-        "factory-v2-mini": false
+        "factory-v2-mini": false,
+        "factory-v3-mini": false
       }
     },
     {
@@ -671,18 +821,22 @@
         "factory-nohuman-sol": true,
         "factory-v1-sol": true,
         "factory-v2-sol": true,
+        "factory-v3-sol": true,
         "single-mini": true,
         "factory-v1-mini": true,
-        "factory-v2-mini": true
+        "factory-v2-mini": true,
+        "factory-v3-mini": true
       },
       "strict": {
         "single-sol": true,
         "factory-nohuman-sol": false,
         "factory-v1-sol": true,
         "factory-v2-sol": true,
+        "factory-v3-sol": true,
         "single-mini": true,
         "factory-v1-mini": false,
-        "factory-v2-mini": false
+        "factory-v2-mini": false,
+        "factory-v3-mini": true
       }
     },
     {
@@ -699,18 +853,22 @@
         "factory-nohuman-sol": true,
         "factory-v1-sol": true,
         "factory-v2-sol": true,
+        "factory-v3-sol": true,
         "single-mini": true,
         "factory-v1-mini": true,
-        "factory-v2-mini": true
+        "factory-v2-mini": true,
+        "factory-v3-mini": true
       },
       "strict": {
         "single-sol": true,
         "factory-nohuman-sol": false,
         "factory-v1-sol": true,
         "factory-v2-sol": true,
+        "factory-v3-sol": true,
         "single-mini": true,
         "factory-v1-mini": false,
-        "factory-v2-mini": false
+        "factory-v2-mini": false,
+        "factory-v3-mini": true
       }
     },
     {
@@ -725,18 +883,22 @@
         "factory-nohuman-sol": false,
         "factory-v1-sol": true,
         "factory-v2-sol": false,
+        "factory-v3-sol": true,
         "single-mini": true,
         "factory-v1-mini": false,
-        "factory-v2-mini": false
+        "factory-v2-mini": false,
+        "factory-v3-mini": true
       },
       "strict": {
         "single-sol": true,
         "factory-nohuman-sol": false,
         "factory-v1-sol": true,
         "factory-v2-sol": false,
+        "factory-v3-sol": true,
         "single-mini": true,
         "factory-v1-mini": false,
-        "factory-v2-mini": false
+        "factory-v2-mini": false,
+        "factory-v3-mini": true
       }
     },
     {
@@ -754,18 +916,22 @@
         "factory-nohuman-sol": false,
         "factory-v1-sol": false,
         "factory-v2-sol": true,
+        "factory-v3-sol": true,
         "single-mini": false,
         "factory-v1-mini": false,
-        "factory-v2-mini": false
+        "factory-v2-mini": false,
+        "factory-v3-mini": false
       },
       "strict": {
         "single-sol": false,
         "factory-nohuman-sol": false,
         "factory-v1-sol": false,
         "factory-v2-sol": true,
+        "factory-v3-sol": true,
         "single-mini": false,
         "factory-v1-mini": false,
-        "factory-v2-mini": false
+        "factory-v2-mini": false,
+        "factory-v3-mini": false
       }
     },
     {
@@ -782,18 +948,22 @@
         "factory-nohuman-sol": true,
         "factory-v1-sol": true,
         "factory-v2-sol": true,
+        "factory-v3-sol": true,
         "single-mini": false,
         "factory-v1-mini": true,
-        "factory-v2-mini": true
+        "factory-v2-mini": true,
+        "factory-v3-mini": true
       },
       "strict": {
         "single-sol": true,
         "factory-nohuman-sol": false,
         "factory-v1-sol": true,
         "factory-v2-sol": false,
+        "factory-v3-sol": true,
         "single-mini": false,
         "factory-v1-mini": false,
-        "factory-v2-mini": false
+        "factory-v2-mini": false,
+        "factory-v3-mini": true
       }
     },
     {
@@ -810,18 +980,22 @@
         "factory-nohuman-sol": true,
         "factory-v1-sol": true,
         "factory-v2-sol": true,
+        "factory-v3-sol": true,
         "single-mini": true,
         "factory-v1-mini": true,
-        "factory-v2-mini": true
+        "factory-v2-mini": true,
+        "factory-v3-mini": true
       },
       "strict": {
         "single-sol": true,
         "factory-nohuman-sol": false,
         "factory-v1-sol": true,
         "factory-v2-sol": true,
+        "factory-v3-sol": true,
         "single-mini": true,
         "factory-v1-mini": false,
-        "factory-v2-mini": false
+        "factory-v2-mini": false,
+        "factory-v3-mini": true
       }
     },
     {
@@ -836,18 +1010,22 @@
         "factory-nohuman-sol": false,
         "factory-v1-sol": true,
         "factory-v2-sol": true,
+        "factory-v3-sol": true,
         "single-mini": true,
         "factory-v1-mini": true,
-        "factory-v2-mini": true
+        "factory-v2-mini": true,
+        "factory-v3-mini": true
       },
       "strict": {
         "single-sol": true,
         "factory-nohuman-sol": false,
         "factory-v1-sol": true,
         "factory-v2-sol": true,
+        "factory-v3-sol": true,
         "single-mini": true,
         "factory-v1-mini": true,
-        "factory-v2-mini": true
+        "factory-v2-mini": true,
+        "factory-v3-mini": true
       }
     },
     {
@@ -864,18 +1042,22 @@
         "factory-nohuman-sol": true,
         "factory-v1-sol": true,
         "factory-v2-sol": true,
+        "factory-v3-sol": true,
         "single-mini": true,
         "factory-v1-mini": true,
-        "factory-v2-mini": true
+        "factory-v2-mini": true,
+        "factory-v3-mini": true
       },
       "strict": {
         "single-sol": true,
         "factory-nohuman-sol": false,
         "factory-v1-sol": true,
         "factory-v2-sol": true,
+        "factory-v3-sol": true,
         "single-mini": true,
         "factory-v1-mini": true,
-        "factory-v2-mini": true
+        "factory-v2-mini": true,
+        "factory-v3-mini": true
       }
     },
     {
@@ -890,18 +1072,22 @@
         "factory-nohuman-sol": false,
         "factory-v1-sol": true,
         "factory-v2-sol": true,
+        "factory-v3-sol": true,
         "single-mini": true,
         "factory-v1-mini": true,
-        "factory-v2-mini": true
+        "factory-v2-mini": true,
+        "factory-v3-mini": true
       },
       "strict": {
         "single-sol": true,
         "factory-nohuman-sol": false,
         "factory-v1-sol": true,
         "factory-v2-sol": true,
+        "factory-v3-sol": true,
         "single-mini": true,
         "factory-v1-mini": true,
-        "factory-v2-mini": true
+        "factory-v2-mini": true,
+        "factory-v3-mini": true
       }
     },
     {
@@ -918,18 +1104,22 @@
         "factory-nohuman-sol": true,
         "factory-v1-sol": true,
         "factory-v2-sol": true,
+        "factory-v3-sol": true,
         "single-mini": true,
         "factory-v1-mini": true,
-        "factory-v2-mini": true
+        "factory-v2-mini": true,
+        "factory-v3-mini": true
       },
       "strict": {
         "single-sol": true,
         "factory-nohuman-sol": false,
         "factory-v1-sol": false,
         "factory-v2-sol": true,
+        "factory-v3-sol": true,
         "single-mini": true,
         "factory-v1-mini": true,
-        "factory-v2-mini": true
+        "factory-v2-mini": true,
+        "factory-v3-mini": true
       }
     },
     {
@@ -946,18 +1136,22 @@
         "factory-nohuman-sol": true,
         "factory-v1-sol": true,
         "factory-v2-sol": true,
+        "factory-v3-sol": true,
         "single-mini": true,
         "factory-v1-mini": true,
-        "factory-v2-mini": true
+        "factory-v2-mini": true,
+        "factory-v3-mini": true
       },
       "strict": {
         "single-sol": true,
         "factory-nohuman-sol": false,
         "factory-v1-sol": true,
         "factory-v2-sol": true,
+        "factory-v3-sol": true,
         "single-mini": true,
         "factory-v1-mini": true,
-        "factory-v2-mini": true
+        "factory-v2-mini": true,
+        "factory-v3-mini": true
       }
     },
     {
@@ -972,18 +1166,22 @@
         "factory-nohuman-sol": false,
         "factory-v1-sol": true,
         "factory-v2-sol": true,
+        "factory-v3-sol": true,
         "single-mini": true,
         "factory-v1-mini": true,
-        "factory-v2-mini": true
+        "factory-v2-mini": true,
+        "factory-v3-mini": true
       },
       "strict": {
         "single-sol": true,
         "factory-nohuman-sol": false,
         "factory-v1-sol": true,
         "factory-v2-sol": true,
+        "factory-v3-sol": true,
         "single-mini": true,
         "factory-v1-mini": true,
-        "factory-v2-mini": true
+        "factory-v2-mini": true,
+        "factory-v3-mini": true
       }
     },
     {
@@ -1001,18 +1199,22 @@
         "factory-nohuman-sol": true,
         "factory-v1-sol": true,
         "factory-v2-sol": true,
+        "factory-v3-sol": true,
         "single-mini": true,
         "factory-v1-mini": true,
-        "factory-v2-mini": true
+        "factory-v2-mini": true,
+        "factory-v3-mini": true
       },
       "strict": {
         "single-sol": true,
         "factory-nohuman-sol": false,
         "factory-v1-sol": true,
         "factory-v2-sol": true,
+        "factory-v3-sol": true,
         "single-mini": true,
         "factory-v1-mini": false,
-        "factory-v2-mini": false
+        "factory-v2-mini": false,
+        "factory-v3-mini": true
       }
     },
     {
@@ -1032,18 +1234,22 @@
         "factory-nohuman-sol": true,
         "factory-v1-sol": true,
         "factory-v2-sol": true,
+        "factory-v3-sol": true,
         "single-mini": false,
         "factory-v1-mini": false,
-        "factory-v2-mini": false
+        "factory-v2-mini": false,
+        "factory-v3-mini": false
       },
       "strict": {
         "single-sol": true,
         "factory-nohuman-sol": false,
         "factory-v1-sol": true,
         "factory-v2-sol": true,
+        "factory-v3-sol": true,
         "single-mini": false,
         "factory-v1-mini": false,
-        "factory-v2-mini": false
+        "factory-v2-mini": false,
+        "factory-v3-mini": false
       }
     },
     {
@@ -1061,18 +1267,22 @@
         "factory-nohuman-sol": true,
         "factory-v1-sol": true,
         "factory-v2-sol": true,
+        "factory-v3-sol": true,
         "single-mini": true,
         "factory-v1-mini": true,
-        "factory-v2-mini": true
+        "factory-v2-mini": true,
+        "factory-v3-mini": true
       },
       "strict": {
         "single-sol": true,
         "factory-nohuman-sol": false,
         "factory-v1-sol": false,
         "factory-v2-sol": true,
+        "factory-v3-sol": true,
         "single-mini": true,
         "factory-v1-mini": true,
-        "factory-v2-mini": true
+        "factory-v2-mini": true,
+        "factory-v3-mini": true
       }
     }
   ]

@@ -4,13 +4,13 @@ import { getCatches, getComparison, getSummary, type Catch } from "@/lib/data";
 
 const SEES: Record<string, [string, string]> = {
   "1-parse": ["Law text", "Deterministic. Splits the ordinance into clauses and marks which ones are operative."],
-  "2-extract": ["Clauses + field list", "Turns each clause into a requirement with exact source quote and boolean logic. A second, independent agent re-reads every clause and corrects the logic."],
-  "3-ambiguity": ["Requirements", "Every term the law never defines goes to a human. Unanswered ones get a conservative default, written down."],
+  "2-extract": ["Clauses + field list", "Turns each clause into a requirement with exact source quote and boolean logic. A second, independent agent re-reads every cited clause and every exception in the law and corrects the logic; a deterministic check asks it about scope when a clause names a category the logic ignores."],
+  "3-ambiguity": ["Requirements", "Every term the law never defines goes to a human. A staff answer rewrites the requirement's logic; unanswered ones get a conservative default, written down."],
   "4-tests": ["Requirements only, never code", "Writes positive, negative and boundary tests. A deterministic gate rejects contradictory or impossible tests."],
   "5-codegen": ["Requirements only, never tests", "One TypeScript function per requirement, each tagged @implements. Must compile."],
   "6-run-and-repair": ["Code + test results", "Runs every test. Up to 3 repair rounds; disputed tests go to a blind adjudicator; any repair that breaks a passing test is reverted."],
   "7-trace": ["Code AST", "Every operative clause must reach a requirement, a test and code. Untraced code is deleted."],
-  "8-publish": ["Verified rules", "Publishes the rule set and the review function the permit copilot calls."],
+  "8-publish": ["Verified rules", "Publishes the rule set and the review function the copilot calls. Rules no application field can fail are listed for staff, never counted as met."],
 };
 
 const TYPE: Record<string, string> = {
