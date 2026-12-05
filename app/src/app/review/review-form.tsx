@@ -19,6 +19,7 @@ export default function ReviewForm({ fields, samples, clauses }: { fields: Field
   const [values, setValues] = useState<Record<string, string | number | boolean>>(samples[0].input);
   const [sampleId, setSampleId] = useState(samples[0].id);
   const [state, formAction, pending] = useActionState(submitReview, null);
+  const [storageError, setStorageError] = useState("");
   const [copied, setCopied] = useState(false);
   const [saved, setSaved] = useState<Saved[]>([]);
   const [viewing, setViewing] = useState<Saved | null>(null);
@@ -35,60 +36,108 @@ export default function ReviewForm({ fields, samples, clauses }: { fields: Field
   const result = viewing ?? currentDraft;
 
   function update(name: string, value: string | number | boolean) { setValues((current) => ({ ...current, [name]: value })); setSampleId(""); }
-  async function copyLetter(text: string) { await navigator.clipboard.writeText(text); setCopied(true); window.setTimeout(() => setCopied(false), 2000); }
+  async function copyLetter(text: string) {
+    try { await navigator.clipboard.writeText(text); setCopied(true); window.setTimeout(() => setCopied(false), 2000); }
+    catch { setStorageError("Clipboard unavailable. Select and copy the letter text."); }
+  }
   function signAndSave() {
     if (!state?.ok || !signedBy.trim()) return;
     const entry: Saved = { ...state, id: crypto.randomUUID(), savedAt: new Date().toISOString(), signedBy: signedBy.trim(), staffDecision, notes: notes.trim(), verified };
     const next = [entry, ...load()];
-    localStorage.setItem(KEY, JSON.stringify(next));
+    try { localStorage.setItem(KEY, JSON.stringify(next)); } catch { setStorageError("This browser could not save the review."); return; }
     setSaved(next);
     setViewing(entry);
   }
   function remove(id: string) { const next = load().filter((s) => s.id !== id); localStorage.setItem(KEY, JSON.stringify(next)); setSaved(next); if (viewing?.id === id) setViewing(null); }
   const signedLetter = (s: Saved) => `${s.letter}\n\nStaff review: ${s.staffDecision === "agree" ? "agrees with the draft decision" : "overrides the draft decision"}. Verified by staff: ${s.verified.length}/${s.verify.length} listed items.${s.notes ? `\nNotes: ${s.notes}` : ""}\nSigned: ${s.signedBy}, ${new Date(s.savedAt).toLocaleString()}`;
 
-  return <div className="mt-8 grid items-start gap-6 xl:grid-cols-[1.15fr_0.85fr]">
-    <form action={formAction} className="card p-6"><div className="flex flex-wrap items-center justify-between gap-3"><div><h2 className="text-xl font-semibold">Application facts</h2><p className="mt-1 text-sm text-stone-500">Choose an application or edit its facts.</p></div><div className="flex flex-wrap gap-2">{samples.map((sample) => <button key={sample.id} type="button" onClick={() => { setValues(sample.input); setSampleId(sample.id); }} title={sample.note} className={`rounded-lg border px-3 py-2 text-sm font-semibold ${sampleId === sample.id ? "border-teal-700 bg-teal-50 text-teal-900" : "border-stone-200 hover:border-teal-500"}`}>{sample.name}</button>)}</div></div><div className="mt-2 text-xs text-stone-500">{samples.find((sample) => sample.id === sampleId)?.note ?? "Custom application"}</div>
-      {Object.keys(errors).length > 0 && <div className="mt-4 rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-800">The server rejected {Object.keys(errors).length} field{Object.keys(errors).length > 1 ? "s" : ""}; nothing was reviewed. Fix the fields marked below.</div>}
-      <details className="mt-4" open={Object.keys(errors).length > 0 || undefined}><summary>Edit application facts ({fields.length})</summary><div className="mt-6 grid gap-4 md:grid-cols-2">{fields.map((field) => <label key={field.name} className={`block rounded-xl border p-4 ${errors[field.name] ? "border-red-300 bg-red-50" : "border-stone-100 bg-stone-50"}`}><span className="block text-sm font-semibold leading-snug text-stone-800">{field.label}</span><span className="mt-1 block text-xs leading-relaxed text-stone-500">{field.help}</span>{field.type === "boolean" ? <span className="mt-3 flex items-center gap-2"><input name={field.name} type="checkbox" checked={Boolean(values[field.name])} onChange={(event) => update(field.name, event.target.checked)} className="h-5 w-5 accent-teal-700" /><span className="text-sm">Yes</span></span> : field.options ? <select name={field.name} value={String(values[field.name] ?? "")} onChange={(event) => update(field.name, event.target.value)} className="mt-3 w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-sm focus:border-teal-600 focus:outline-none">{field.options.map((option) => <option key={option} value={option}>{option.replaceAll("_", " ")}</option>)}</select> : <div className="mt-3 flex items-center gap-2"><input name={field.name} type={field.type === "integer" || field.type === "number" ? "number" : "text"} step={field.type === "integer" ? "1" : "any"} min={field.type === "integer" || field.type === "number" ? "0" : undefined} required value={String(values[field.name] ?? "")} onChange={(event) => update(field.name, event.target.value)} className="min-w-0 w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-sm focus:border-teal-600 focus:outline-none" />{field.unit && <span className="text-xs text-stone-500">{field.unit}</span>}</div>}{errors[field.name] && <span className="mt-2 block text-xs font-semibold text-red-700">{errors[field.name]}</span>}</label>)}</div></details>
-      <button type="submit" disabled={pending} className="button-primary mt-6 w-full disabled:opacity-60">{pending ? "Reviewing…" : "Review application →"}</button>
+
+  return <div className="review-grid">
+    <form action={formAction} noValidate className="application-panel">
+      <h2 className="h2">Application facts</h2>
+      <fieldset className="sample-list"><legend>Sample applications</legend>
+        {samples.map(sample => <button type="button" key={sample.id}
+          aria-pressed={sampleId === sample.id}
+          onClick={() => { setValues(sample.input); setSampleId(sample.id); setViewing(null); }}>
+          {sample.name}
+        </button>)}
+      </fieldset>
+      <p className="sample-note">{samples.find(sample => sample.id === sampleId)?.note ?? "Custom application"}</p>
+      {Object.keys(errors).length > 0 && <p role="alert">Check the fields marked below and submit again.</p>}
+      <details className="facts" open={Object.keys(errors).length > 0 || undefined}>
+        <summary>Edit application facts ({fields.length})</summary>
+        {fields.map(field => <div className="fact" key={field.name}>
+          <label htmlFor={field.name}>{field.label}{field.unit && ` (${field.unit})`}</label>
+          <p id={`help-${field.name}`}>{field.help}</p>
+          {field.type === "boolean" ? <input id={field.name} name={field.name} type="checkbox"
+            aria-describedby={`help-${field.name}`} checked={Boolean(values[field.name])}
+            onChange={e => update(field.name, e.target.checked)} /> :
+            field.options ? <select id={field.name} name={field.name} aria-describedby={`help-${field.name}`}
+              value={String(values[field.name] ?? "")} onChange={e => update(field.name, e.target.value)}>
+              {field.options.map(o => <option key={o} value={o}>{o.replaceAll("_", " ")}</option>)}
+            </select> : <input id={field.name} name={field.name} aria-invalid={Boolean(errors[field.name])}
+              aria-describedby={`help-${field.name}`} type={field.type === "string" ? "text" : "number"}
+              min={0} step={field.type === "integer" ? "1" : "any"} required
+              value={String(values[field.name] ?? "")} onChange={e => update(field.name, e.target.value)} />}
+          {errors[field.name] && <p role="alert">{errors[field.name]}</p>}
+        </div>)}
+      </details>
+      <button className="button-primary" disabled={pending}>{pending ? "Reviewing…" : "Review application →"}</button>
     </form>
 
-    <div className="space-y-6 xl:sticky xl:top-20">
-      <aside className="card p-6">
-        <div className="flex items-baseline justify-between"><p className="eyebrow">{viewing ? "Saved review" : "Draft review"}</p>{viewing && <button type="button" onClick={() => setViewing(null)} className="text-sm text-teal-700 underline">back to draft</button>}</div>
-        {result ? <>
-          <div className={`mt-3 inline-block rounded-xl px-4 py-2 text-2xl font-bold ${result.decision === "approved" ? "bg-teal-50 text-teal-800" : "bg-amber-50 text-amber-900"}`}>{result.decision === "approved" ? "Approved" : "Corrections needed"}</div>
-          <h2 className="mt-6 text-lg font-semibold">Issues ({result.issues.length})</h2>
-          {result.issues.length ? <ol className="mt-3 space-y-3">{result.issues.map((issue, index) => { const key = `${issue.requirementId}-${index}`; return <li key={key} className="rounded-lg border border-stone-200 p-4 text-sm"><span className="font-semibold">{index + 1}. {issue.reason}</span><Link href={`/trace?req=${encodeURIComponent(issue.requirementId)}`} className="next-link mt-2 block">Trace {issue.requirementId} · {issue.citation}</Link></li>; })}</ol> : <p className="mt-2 text-sm text-stone-500">No issues found by the rules that can be checked automatically.</p>}
-          {!viewing && <CorrectionForm key={JSON.stringify(result.application)} draft={result} clauses={clauses} />}
-          <h2 className="mt-6 text-lg font-semibold">Staff must verify ({result.verify.length})</h2>
-          <p className="mt-1 text-sm text-stone-500">No application field can fail these, so the rules never decide them. Tick each one you have checked.</p>
-          <ul className="mt-3 space-y-1.5 text-sm">{result.verify.map((v) => { const isSaved = "signedBy" in result; const ticked = isSaved ? (result as Saved).verified.includes(v.requirementId) : verified.includes(v.requirementId); return <li key={v.requirementId}><label className="flex gap-2 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2"><input type="checkbox" disabled={isSaved} checked={ticked} onChange={(e) => setVerified((cur) => e.target.checked ? [...cur, v.requirementId] : cur.filter((x) => x !== v.requirementId))} className="mt-0.5 accent-teal-700" /><span><span className="font-semibold text-amber-900">{v.citation}</span> <span className="text-stone-700">{v.summary}</span></span></label></li>; })}</ul>
-
-          {!viewing && <div className="mt-6 rounded-xl border border-stone-200 p-4">
-            <h2 className="font-semibold">Staff sign-off</h2>
-            <div className="mt-3 grid gap-3 sm:grid-cols-2">
-              <input value={signedBy} onChange={(e) => setSignedBy(e.target.value)} aria-label="Sign-off reviewer" placeholder="Reviewer initials or role" className="rounded-lg border border-stone-300 px-3 py-2 text-sm" />
-              <select aria-label="Staff decision" value={staffDecision} onChange={(e) => setStaffDecision(e.target.value as "agree" | "override")} className="rounded-lg border border-stone-300 px-3 py-2 text-sm"><option value="agree">Agree with draft decision</option><option value="override">Override draft decision</option></select>
+    <div className="review-document">
+      <div className="flex justify-between gap-3"><h2 className="h2">{viewing ? "Saved review" : "Draft review"}</h2>
+        {viewing && <button onClick={() => setViewing(null)} className="link-button">Back to draft</button>}
+      </div>
+      <p role="status" className="sr-only">{pending ? "Reviewing application" : result?.decision.replaceAll("_", " ")}</p>
+      {result ? <>
+        <div className={result.decision === "approved" ? "decision pass" : "decision verify"}>
+          <strong>{result.decision === "approved" ? "Approved" : "Corrections needed"}</strong>
+          <span>{result.issues.length} {result.issues.length === 1 ? "issue" : "issues"} in the automated checks</span>
+        </div>
+        {result.issues.length > 0 && <ol className="issue-list">{result.issues.map((issue,index) =>
+          <li key={issue.requirementId}><strong>{index + 1}.</strong><div>{issue.reason}
+            <Link href={`/trace?req=${encodeURIComponent(issue.requirementId)}`}>
+              Trace {issue.requirementId} · {issue.citation}
+            </Link></div></li>)}</ol>}
+        <details className="checklist"><summary>Staff must verify ({result.verify.length})</summary>
+          <p>Tick each item you have checked. These requirements depend on facts outside the form.</p>
+          {result.verify.map(v => <label className="verify-row" key={v.requirementId}>
+            <input type="checkbox" disabled={Boolean(viewing)} checked={(viewing?.verified ?? verified).includes(v.requirementId)}
+              onChange={e => setVerified(current => e.target.checked ? [...current, v.requirementId] : current.filter(id => id !== v.requirementId))} />
+            <span><code>{v.citation}</code> {v.summary}</span>
+          </label>)}
+        </details>
+        <div className="letter-heading"><h3>{viewing ? "Signed letter" : "Draft letter"}</h3>
+          <button className="link-button" onClick={() => copyLetter(viewing ? signedLetter(viewing) : result.letter)}>{copied ? "Copied" : "Copy letter"}</button>
+        </div>
+        <details className="letter"><summary>Read the full letter</summary>
+          <pre>{viewing ? signedLetter(viewing) : result.letter}</pre>
+        </details>
+        {!viewing && <>
+          <CorrectionForm key={JSON.stringify(result.application)} draft={result} clauses={clauses} />
+          <details className="signoff"><summary>Staff sign-off</summary>
+            <div className="feedback-form">
+              <label>Reviewer initials or role<input value={signedBy} onChange={e => setSignedBy(e.target.value)} /></label>
+              <label>Staff decision<select value={staffDecision} onChange={e => setStaffDecision(e.target.value as Saved["staffDecision"])}>
+                <option value="agree">Agree with draft decision</option><option value="override">Override draft decision</option>
+              </select></label>
+              <label>{staffDecision === "override" ? "Reason for overriding (required)" : "Notes (optional)"}
+                <textarea value={notes} onChange={e => setNotes(e.target.value)} rows={2} /></label>
+              <button type="button" className="button-primary" onClick={signAndSave} disabled={!signedBy.trim() || (staffDecision === "override" && !notes.trim())}>Sign and save review</button>
+              <p>Signed reviews are saved in this browser.</p>
             </div>
-            <textarea aria-label="Sign-off notes" value={notes} onChange={(e) => setNotes(e.target.value)} placeholder={staffDecision === "override" ? "Reason for overriding (required)" : "Notes (optional)"} rows={2} className="mt-3 w-full rounded-lg border border-stone-300 px-3 py-2 text-sm" />
-            <button type="button" onClick={signAndSave} disabled={!signedBy.trim() || (staffDecision === "override" && !notes.trim())} className="button-primary mt-3 w-full disabled:opacity-50">Sign and save review</button>
-            <p className="mt-2 text-xs text-stone-500">Saved in this browser only. A city deployment would store signed reviews in its case system.</p>
-          </div>}
-
-          <div className="mt-6 flex items-center justify-between gap-3"><h2 className="text-lg font-semibold">{viewing ? "Signed letter" : "Draft letter"}</h2><button type="button" onClick={() => copyLetter(viewing ? signedLetter(viewing) : result.letter)} className="button-secondary text-sm">{copied ? "Copied" : "Copy letter"}</button></div>
-          <pre className="mt-3 overflow-x-auto whitespace-pre-wrap rounded-xl border border-stone-200 bg-stone-50 p-5 font-mono text-sm leading-relaxed text-stone-800">{viewing ? signedLetter(viewing) : result.letter}</pre>
-        </> : <p className="mt-4 text-stone-500">Select Review application to draft a cited letter from the current facts.</p>}
-      </aside>
-
-      <aside className="card p-6">
-        <p className="eyebrow">Saved reviews ({saved.length})</p>
-        {saved.length ? <ul className="mt-3 divide-y divide-stone-100 text-sm">{saved.map((s) => <li key={s.id} className="flex items-center justify-between gap-3 py-2">
-          <button type="button" onClick={() => setViewing(s)} className="text-left"><span className={`font-semibold ${s.decision === "approved" ? "text-teal-800" : "text-amber-900"}`}>{s.decision === "approved" ? "Approved" : "Corrections needed"}</span>{s.staffDecision === "override" && <span className="ml-1 text-red-700">· overridden</span>}<br /><span className="text-stone-500">{s.signedBy} · {new Date(s.savedAt).toLocaleString()} · {s.verified.length}/{s.verify.length} verified</span></button>
-          <button type="button" onClick={() => remove(s.id)} className="text-xs text-stone-400 hover:text-red-600">remove</button>
-        </li>)}</ul> : <p className="mt-2 text-sm text-stone-500">Signed reviews appear here.</p>}
-      </aside>
+          </details>
+        </>}
+      </> : <p>Select Review application to draft a cited letter from the current facts.</p>}
+      {storageError && <p role="alert">{storageError}</p>}
+      <details className="saved"><summary>Saved reviews ({saved.length})</summary>
+        {saved.length ? <ul>{saved.map(s => <li key={s.id}>
+          <button className="link-button" onClick={() => setViewing(s)}>
+            {s.signedBy} · {new Date(s.savedAt).toLocaleString()} · {s.decision.replaceAll("_", " ")}{s.staffDecision === "override" ? " · overridden" : ""}
+          </button> <button className="link-button" onClick={() => remove(s.id)}>Remove</button>
+        </li>)}</ul> : <p>Signed reviews appear here.</p>}
+      </details>
     </div>
   </div>;
 }

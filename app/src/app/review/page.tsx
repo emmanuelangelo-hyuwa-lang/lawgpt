@@ -13,5 +13,11 @@ export default async function ReviewPage() {
     { id: "food", name: "Cottage food, two employees", note: "A Class A operation reports two full-time-equivalent employees.", input: { ...base, useCategory: "cottage_food", cottageFoodClass: "A", cottageFoodFteEmployees: 2 } },
     ...originalSamples.map((s, index) => ({ ...s, name: index === 0 ? "Indoor home business" : "Employees and visitors" })),
   ];
-  return <div><p className="eyebrow">City staff decision support</p><h1 className="mt-2 text-4xl font-bold tracking-tight text-slate-900">Permit review copilot</h1><p className="mt-3 max-w-3xl text-lg text-slate-600">Review a home occupation application against {summary.law.title}. Staff verify the cited issues and sign the final letter.</p><ReviewForm fields={fields.fields} samples={samples} clauses={clauses} /><Link href="/trace" className="next-link">Inspect the law and rules →</Link></div>;
+  return <div>
+    <header className="page-title"><div><h1 className="h1">Review a permit</h1>
+      <p className="lede">{summary.law.title}. Check the draft letter and the items that require staff judgment.</p>
+    </div></header>
+    <ReviewForm fields={fields.fields} samples={samples} clauses={clauses} />
+    <Link href="/trace" className="next-link">Inspect the law and rules →</Link>
+  </div>;
 }

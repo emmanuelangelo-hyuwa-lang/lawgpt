@@ -1,10 +1,10 @@
-import { getClauses, getCode, getRequirements, getTestResults, getTests, getTrace } from "@/lib/data";
+import { getClauses, getCode, getRequirements, getTestResults, getTests, getTrace, getSummary } from "@/lib/data";
 import Link from "next/link";
 import LawToCode, { type ClauseView } from "./law-to-code";
 
 export default async function TracePage({ searchParams }: { searchParams: Promise<{ req?: string; clause?: string }> }) {
   const query = await searchParams;
-  const [clauses, rows, reqs, tests, results, files] = await Promise.all([getClauses(), getTrace(), getRequirements(), getTests(), getTestResults(), getCode()]);
+  const [clauses, rows, reqs, tests, results, files, summary] = await Promise.all([getClauses(), getTrace(), getRequirements(), getTests(), getTestResults(), getCode(), getSummary()]);
   const pass = new Map(results.map((r) => [r.testId, r.pass]));
   const file = new Map(files.map((f) => [f.file, f.content]));
   const views: ClauseView[] = rows.filter((r) => r.requirementIds.length).map((row) => {
@@ -32,11 +32,11 @@ export default async function TracePage({ searchParams }: { searchParams: Promis
   const selected = requestedClause ?? views.find(c => c.reqs.some(r => r.ambiguity.resolvedBy === "human")) ?? views[0];
   const requirement = requested?.id ?? (!requestedClause ? selected?.reqs.find(r => r.ambiguity.resolvedBy === "human")?.id : undefined);
   return <div>
-    <p className="eyebrow">Every line of code answers to a line of law</p>
-    <h1 className="h1 mt-2">Law → Requirement → Tests → Code</h1>
-    <p className="lede mt-3 max-w-3xl">{covered} of {total} operative clauses are implemented. Pick a clause: the exact words it was read from, the logic the agents extracted, the tests a separate agent wrote without seeing code, and the code that passes them.</p>
+    <header className="page-title"><div><h1 className="h1">Law and code</h1>
+      <p className="lede">{covered} of {total} operative clauses link to requirements, tests and code. Select a clause to inspect its record.</p></div>
+      <Link href="/factory" className="button-secondary">Factory &amp; catches →</Link></header>
     {(query.req && !requested || query.clause && !requestedClause) && <p role="status">The requested trace is unavailable in this run.</p>}
-    {selected && <LawToCode clauses={views} selected={selected} requirement={requirement} />}
+    {selected && <LawToCode clauses={views} selected={selected} runId={summary.runId} requirement={requirement} />}
     <Link href="/factory" className="next-link">View factory &amp; catches →</Link>
   </div>;
 }

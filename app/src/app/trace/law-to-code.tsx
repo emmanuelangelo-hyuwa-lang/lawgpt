@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import AnswerForm from "./answer-form";
 import Link from "next/link";
 
 type T = { id: string; kind: string; input: Record<string, unknown>; expectedPass: boolean; rationale: string; pass: boolean };
@@ -17,30 +18,30 @@ function Quote({ text, quotes }: { text: string; quotes: string[] }) {
   const out: ReactNode[] = []; let at = 0;
   spans.forEach(([s, e], k) => { if (s < at) return; out.push(text.slice(at, s)); out.push(<mark key={k} className="rounded bg-amber-100 px-0.5 text-stone-900">{text.slice(s, e)}</mark>); at = e; });
   out.push(text.slice(at));
-  return <p className="text-lg leading-relaxed text-stone-700">{out}</p>;
+  return <p className="law-text">{out}</p>;
 }
 
 function Code({ content, fields, id }: { content: string; fields: string[]; id: string }) {
   const lines = content.replace(/\n$/, "").split("\n");
   const hot = (l: string) => l.includes(`@implements ${id}`) || /const (applies|pass) =/.test(l) || fields.some((f) => l.includes(f)) || /app\.\w+/.test(l);
-  return <pre className="mono overflow-x-auto rounded-lg bg-stone-900 py-3 text-[13px] leading-6 text-stone-300">
-    {lines.map((l, i) => <div key={i} className={`flex px-3 ${hot(l) ? "bg-teal-900/50 text-white" : ""}`}><span className="w-8 shrink-0 select-none text-right text-stone-500">{i + 1}</span><span className="pl-4">{l || " "}</span></div>)}
+  return <pre className="code-view mono overflow-x-auto bg-stone-900 py-3 leading-6 text-stone-200">
+    {lines.map((l, i) => <div key={i} className={`flex px-3 ${hot(l) ? "bg-teal-900/50 text-white" : ""}`}><span className="w-8 shrink-0 select-none text-right text-stone-300">{i + 1}</span><span className="pl-4">{l || " "}</span></div>)}
   </pre>;
 }
 
 const fmt = (v: unknown) => (typeof v === "string" ? `"${v}"` : String(v));
 
-export default function LawToCode({ clauses, selected: c, requirement }: { clauses: ClauseView[]; selected: ClauseView; requirement?: string }) {
+export default function LawToCode({ clauses, selected: c, requirement, runId }: { clauses: ClauseView[]; selected: ClauseView; requirement?: string; runId: string }) {
   const r = c.reqs.find(item => item.id === requirement) ?? c.reqs[0];
   const passing = r.tests.filter((t) => t.pass).length;
 
-  return <div className="mt-10 grid gap-8 lg:grid-cols-[220px_1fr]">
-    <nav className="lg:sticky lg:top-20 lg:max-h-[calc(100vh-6rem)] lg:overflow-y-auto">
-      <p className="eyebrow mb-2">Clauses</p>
+  return <div className="trace-grid">
+    <nav aria-label="Ordinance clauses" className="clause-index">
+      <h2>Clause index</h2>
       <ul className="space-y-0.5">{clauses.map((x) => {
         const flag = x.reqs.some((y) => y.ambiguity.flagged);
         return <li key={x.id}><Link prefetch={false} href={`/trace?clause=${encodeURIComponent(x.id)}`} scroll={false} aria-current={x.id === c.id ? "true" : undefined} className={`flex w-full items-center justify-between rounded-md px-2.5 py-1.5 text-left text-sm ${x.id === c.id ? "bg-teal-800 text-white" : "text-stone-700 hover:bg-stone-100"}`}>
-          <span className="mono">{x.citation.replace("§23.22.170", "")}</span>
+          <span className="mono">{x.citation.slice(x.citation.indexOf("("))}</span>
           <span className={`text-xs ${x.id === c.id ? "text-teal-100" : "text-stone-400"}`}>{flag ? "? " : ""}{x.reqs.length}R</span>
         </Link></li>;
       })}</ul>
@@ -48,30 +49,31 @@ export default function LawToCode({ clauses, selected: c, requirement }: { claus
     </nav>
 
     <div className="min-w-0 space-y-6">
-      <section className="card p-6">
-        <p className="eyebrow">1 · The law <span className="mono normal-case tracking-normal text-stone-500">{c.citation}</span></p>
-        <div className="mt-3"><Quote text={c.text} quotes={c.reqs.map((y) => y.sourceQuote)} /></div>
+      <section className="trace-section">
+        <h2>Clause <span className="mono normal-case tracking-normal text-stone-500">{c.citation}</span></h2>
+        <div className="mt-3"><Quote text={c.text} quotes={[r.sourceQuote]} /></div>
         {c.reqs.length > 1 && <div className="mt-5 flex flex-wrap gap-2">{c.reqs.map(y => <Link key={y.id} prefetch={false} href={`/trace?clause=${encodeURIComponent(c.id)}&req=${encodeURIComponent(y.id)}`} scroll={false} aria-current={y.id === r.id ? "true" : undefined} className={`rounded-full border px-3 py-1 text-sm ${y.id === r.id ? "border-teal-700 bg-teal-50 text-teal-900" : "border-stone-200 text-stone-600 hover:border-stone-400"}`}><span className="mono">{y.id}</span> · {y.kind}</Link>)}</div>}
       </section>
 
-      <section className="card p-6">
-        <p className="eyebrow">2 · Requirement <span className="mono normal-case tracking-normal text-stone-500">{r.id} · {r.kind}</span></p>
+      <section className="trace-section">
+        <h2>Requirement <span className="mono normal-case tracking-normal text-stone-500">{r.id} · {r.kind}</span></h2>
         <p className="mt-3 text-stone-800">{r.summary}</p>
-        <p className="mt-2 text-sm text-stone-500">Read from: <mark className="rounded bg-amber-100 px-1 text-stone-800">“{r.sourceQuote}”</mark></p>
+        <p className="mt-2 text-sm text-stone-500">Source quote · <mark className="rounded bg-amber-100 px-1 text-stone-800">“{r.sourceQuote}”</mark></p>
         <div className="mono mt-4 rounded-lg bg-stone-100 px-4 py-3 text-[15px] text-stone-900">{r.logic}</div>
-        {r.ambiguity.resolvedBy === "human" && <p className="mt-2 text-sm text-stone-600">The extractor could not decide this from the law alone and flagged it. The logic above was rewritten from the staff answer below; the tests and code implement it.</p>}
+        {r.ambiguity.resolvedBy === "human" && <p className="mt-2 text-sm text-stone-600">The extractor could not decide this from the law alone and flagged it. The staff answer below determined the logic used by the tests and code.</p>}
         {r.logic.trim() === "true" && r.kind !== "definition" && r.kind !== "exception" && <p className="mt-2 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-900">No application field can fail this requirement (it points to another law, or the form has no field for it). The copilot never counts it as met: it lists it for staff to verify.</p>}
         {r.overrides.length > 0 && <p className="mt-2 text-sm text-stone-600">Exception: when this holds it overrides <span className="mono">{r.overrides.slice(0, 6).join(", ")}{r.overrides.length > 6 ? ` +${r.overrides.length - 6}` : ""}</span></p>}
         {r.ambiguity.flagged && <div className={`mt-4 rounded-lg border p-4 text-sm ${r.ambiguity.resolvedBy === "human" ? "border-teal-200 bg-teal-50" : "border-amber-200 bg-amber-50"}`}>
           <p className="font-semibold text-stone-900">Undefined term flagged to a human</p>
           <p className="mt-1 text-stone-700">{r.ambiguity.question}</p>
           <p className="mt-2 text-stone-700"><span className="font-semibold">{r.ambiguity.resolvedBy === "human" ? "Answered by staff: " : "Conservative default (until staff answer): "}</span>{r.ambiguity.resolution}</p>
+          {r.ambiguity.resolvedBy === "default-assumption" && <AnswerForm key={r.id} id={r.id} runId={runId} />}
         </div>}
       </section>
 
-      <section className="card p-6">
+      <section className="trace-section">
         <div className="flex items-baseline justify-between">
-          <p className="eyebrow">3 · Tests, written without seeing the code</p>
+          <h2>Independent tests</h2>
           <p className="text-sm font-semibold text-teal-800">{passing}/{r.tests.length} passing</p>
         </div>
         <div className="mt-3 overflow-x-auto">
@@ -87,8 +89,8 @@ export default function LawToCode({ clauses, selected: c, requirement }: { claus
         </div>
       </section>
 
-      <section className="card p-6">
-        <p className="eyebrow">4 · Code, written without seeing the tests <span className="mono normal-case tracking-normal text-stone-500">{r.code.file}</span></p>
+      <section className="trace-section">
+        <h2>Generated code <span className="mono normal-case tracking-normal text-stone-500">{r.code.file}</span></h2>
         <p className="mt-2 mb-3 text-sm text-stone-500">Highlighted: the trace tag and the lines that use the application fields it reads.</p>
         <Code content={r.code.content} fields={r.fields} id={r.id} />
       </section>

@@ -1,11 +1,11 @@
 import "server-only";
 import path from "node:path";
 import {
-  applicationProblems, candidateCase, decide, lawHashOfFile, list, loadRecords, submitPermitCorrection,
+  applicationProblems, candidateCase, decide, lawHashOfFile, list, loadRecords, submitAmbiguityAnswer, submitPermitCorrection,
 } from "../../../factory/memory";
 import fields from "../../../contracts/fields.json";
 import { review } from "@/data/latest/rules";
-import { getClauses, getSummary } from "./data";
+import { getClauses, getRequirements, getSummary } from "./data";
 
 type Fact = string | number | boolean;
 type FieldList = Parameters<typeof applicationProblems>[1];
@@ -47,7 +47,7 @@ export async function recordCorrection(application: Record<string, Fact>, runId:
   }
   const draft = review(application);
   if (draft.decision !== "approved" && draft.decision !== "corrections_needed") throw new FeedbackError("The draft has an unknown decision.");
-  const originalCitations = [...new Set(draft.issues.map(issue => issue.citation))];
+  const originalCitations = draft.issues.map(issue => issue.citation);
   const event = submitPermitCorrection({
     application, original: { decision: draft.decision, citations: originalCitations }, expected: { decision, citations },
     law: { sourceUrl: summary.law.sourceUrl, version: summary.law.version, hash: lawHashOfFile(path.join(root, "laws/v1.txt")) },
@@ -55,6 +55,21 @@ export async function recordCorrection(application: Record<string, Fact>, runId:
     reviewer: required(form, "reviewer", 80), comment: required(form, "reason", 4000),
   }, fieldList, checkedStore());
   return { eventId: event.eventId, runId: event.runId, version: event.law.version, hash: event.law.hash };
+}
+
+export async function recordAnswer(requirementId: string, runId: string, form: FormData) {
+  const [summary, requirements] = await Promise.all([getSummary(), getRequirements()]);
+  const req = requirements.find(r => r.id === requirementId);
+  if (summary.runId !== runId || !req?.ambiguity.flagged || req.ambiguity.resolvedBy !== "default-assumption") {
+    throw new FeedbackError("This requirement is no longer using a default. Refresh its trace.");
+  }
+  const proposedAnswer = required(form, "answer", 4000);
+  const event = submitAmbiguityAnswer({
+    law: { sourceUrl: summary.law.sourceUrl, version: summary.law.version, hash: lawHashOfFile(path.join(root, "laws/v1.txt")) },
+    runId, citation: req.citation, sourceQuote: req.sourceQuote, requirementId: req.id, question: req.ambiguity.question,
+    reviewer: required(form, "reviewer", 80), comment: proposedAnswer, proposedAnswer,
+  }, checkedStore());
+  return event.eventId;
 }
 
 export function feedbackRecords() {

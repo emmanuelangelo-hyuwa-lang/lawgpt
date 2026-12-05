@@ -1,7 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { decideFeedback, feedbackMessage, recordCorrection } from "@/lib/reviewer-memory";
+import { decideFeedback, feedbackMessage, recordCorrection, recordAnswer } from "@/lib/reviewer-memory";
 
 type Receipt = Awaited<ReturnType<typeof recordCorrection>>;
 export type SubmissionState = { error: string } | { receipt: Receipt } | null;
@@ -25,5 +25,15 @@ export async function recordDecision(ref: string, _previous: string, form: FormD
     return "";
   } catch (error) {
     return feedbackMessage(error);
+  }
+}
+
+export async function submitAnswer(requirementId: string, runId: string, _previous: { id?: string; error?: string }, form: FormData): Promise<{ id?: string; error?: string }> {
+  try {
+    const id = await recordAnswer(requirementId, runId, form);
+    revalidatePath("/feedback");
+    return { id };
+  } catch (error) {
+    return { error: feedbackMessage(error) };
   }
 }

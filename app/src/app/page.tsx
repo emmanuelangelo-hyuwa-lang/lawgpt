@@ -29,7 +29,6 @@ export default async function Results() {
   const staffChecks = reqs.filter((r) => r.logic.trim() === "true" && r.kind !== "definition" && r.kind !== "exception").length;
   const get = (id: string) => cmp.approaches.find((a) => a.id === id)!;
   const single = get("single-sol"), factory = get("factory-v3-sol"), noHuman = get("factory-nohuman-sol"), v1 = get("factory-v1-sol");
-  const main = cmp.comparisons[0];
   const human = cmp.comparisons.find((c) => c.a === "factory-v1-sol" && c.b === "factory-nohuman-sol")!;
   const strictSol = cmp.comparisons.find((c) => c.label.startsWith("Strict scoring") && c.a === "factory-v3-sol" && c.b === "single-sol")!;
   const strictMini = cmp.comparisons.find((c) => c.label.startsWith("Strict scoring") && c.a === "factory-v3-mini" && c.b === "single-mini")!;
@@ -37,114 +36,53 @@ export default async function Results() {
   const fixMini = cmp.comparisons.find((c) => c.a === "factory-v3-mini" && c.b === "factory-v2-mini")!;
   const differing = cmp.perCase.filter((c) => new Set(Object.values(c.results)).size > 1);
 
-  const rows: [string, string, string, boolean][] = [
-    ["Golden cases correct (human-written)", `${single.passed}/${single.total}`, `${factory.passed}/${factory.total}`, false],
-    ["…strict: and no unrelated issue raised", `${single.strictPassed}/${single.total}`, `${factory.strictPassed}/${factory.total}`, false],
-    ["Tests that check the code", "0", `${factory.process.testsPassing}/${factory.process.tests}`, true],
-    ["Operative clauses traced to code + tests", "0%", `${factory.process.tracedClausePct}%`, true],
-    ["Undefined legal terms surfaced to a human", "0 (decided silently)", String(factory.process.ambiguitiesFlagged), true],
-    ["Requirement errors caught before code existed", "not checked", String(factory.process.requirementCorrections), true],
-    ["Rules no form field can check, listed for staff", "not reported", `${staffChecks}, never counted as met`, true],
-    ["Every rule cites the clause it implements", "no", "yes", true],
-  ];
-
-  return <div className="space-y-20">
-    <section className="max-w-3xl">
-      <p className="eyebrow">AI for Local Governments · Software factory</p>
-      <h1 className="h1 mt-3">City law in. Audited permit software out.</h1>
-      <p className="lede mt-4">Codebook compiled {summary.law.title} into {summary.totals.requirements} requirements, {summary.totals.tests} tests and {summary.totals.requirements} rule functions, each traced to the clause it implements. Below is how it compares with asking one agent to write the checker.</p>
+  const pValue = (p: number) => p < 0.001 ? "p < 0.001" : `p = ${fmtP(p)}`;
+  return <div className="report">
+    <header className="page-title">
+      <div><h1 className="h1">Permit review results</h1>
+        <p className="lede">Two approaches to the same {cmp.goldenTotal} human-written applications under Alhambra’s home occupation ordinance.</p></div>
+      <Link href="/review" className="button-primary">Review a permit <span aria-hidden="true">→</span></Link>
+    </header>
+    <div className="findings">
+      <section><h2 className="h2">Decisions and citations</h2>
+        <p>Strict scoring requires the right decision, every expected citation and no unrelated citations.</p>
+        <div className="scroll-table"><table className="ledger"><caption className="sr-only">Strict scores by model and exact paired McNemar p-values</caption>
+          <thead><tr><th>Model</th><th>Single agent</th><th>Factory v3</th><th>Paired test</th></tr></thead>
+          <tbody>{([[single, factory, strictSol], [singleMini, factoryMini, strictMini]] as const).map(([baseline,run,c]) =>
+            <tr key={run.id}><th scope="row">{run.model}</th><td>{baseline.strictPassed}/{baseline.total}</td><td><strong>{run.strictPassed}/{run.total}</strong></td><td>{pValue(c.pValue)}</td></tr>)}</tbody>
+        </table></div>
+        <p><strong>Neither model showed a significant accuracy difference.</strong> The team used failures on these cases to develop v3. A fresh set is needed to measure performance on unseen applications.</p>
+      </section>
+      <aside className="finding"><h2>One staff answer changed {human.factoryOnlyRight} cases</h2>
+        <p className="metric">{noHuman.passed}<span aria-label="to"> → </span>{v1.passed}<small> / {cmp.goldenTotal}</small></p>
+        <p>Cases passing under lenient scoring, before and after staff clarified hazardous-material storage. {human.singleOnlyRight} cases regressed ({pValue(human.pValue)}).</p>
+        <Link href="/trace?req=R-30">Read the staff answer for R-30 →</Link>
+      </aside>
+    </div>
+    <section><h2 className="h2">What staff can audit</h2>
+      <dl className="totals">{[
+        [`${summary.totals.testsPassing}/${summary.totals.tests}`, "generated tests passing"],
+        [`${factory.process.tracedClausePct}%`, "operative clauses traced"],
+        [factory.process.ambiguitiesFlagged, "interpretations flagged"],
+        [staffChecks, "requirements for staff to verify"],
+      ].map(([n,label]) => <div key={label}><dt>{label}</dt><dd>{n}</dd></div>)}</dl>
+      <p>The independent reviewer corrected {factory.process.requirementCorrections} requirements before code generation. Each requirement links to the source clause, tests and implementation. <Link href="/factory#corrections">Inspect the corrections →</Link></p>
     </section>
-
-    <section>
-      <p className="eyebrow">Same model ({factory.model}), same law, same 28 human-written test applications</p>
-      <h2 className="h2 mt-2">Single agent vs Codebook factory</h2>
-      <div className="card mt-6 overflow-hidden">
-        <table className="w-full text-left">
-          <thead className="border-b border-stone-200 bg-stone-50 text-sm text-stone-500">
-            <tr><th className="px-6 py-3 font-medium"></th><th className="px-6 py-3 font-medium">Single agent</th><th className="px-6 py-3 font-medium text-teal-800">Codebook factory</th></tr>
-          </thead>
-          <tbody>
-            {rows.map(([label, a, b, win]) => <tr key={label} className="border-b border-stone-100 last:border-0">
-              <td className="px-6 py-4 text-stone-700">{label}</td>
-              <td className="px-6 py-4 text-xl font-semibold text-stone-500">{a}</td>
-              <td className={`px-6 py-4 text-xl font-semibold ${win ? "text-teal-800" : "text-stone-900"}`}>{b}</td>
-            </tr>)}
-          </tbody>
-        </table>
-      </div>
-      <p className="mt-4 text-stone-600"><strong className="text-stone-900">On accuracy, no significant difference</strong>: the factory gets {main.factoryOnlyRight} case the single agent misses and misses {main.singleOnlyRight} it gets (exact McNemar p = {fmtP(main.pValue)}; strict scoring p = {fmtP(strictSol.pValue)}). A one-case edge is not evidence. The factory does not make the model smarter. It makes every decision the model took visible, tested and correctable.</p>
+    <section><h2 className="h2">Changes between factory versions</h2>
+      <p>On {factoryMini.model}, strict scores rose from {v2Mini.strictPassed} to {factoryMini.strictPassed} of {cmp.goldenTotal}. In the paired comparison, {fixMini.factoryOnlyRight} cases improved and {fixMini.singleOnlyRight} regressed ({pValue(fixMini.pValue)}). On {factory.model}, the score moved from {v2Sol.strictPassed} to {factory.strictPassed}.</p>
+      <p>The v3 reviewer could read related exceptions and every cited clause. Staff answers also changed the logic used to write tests and code. The development-set caveat applies to both comparisons.</p>
     </section>
-
-    <section className="grid gap-8 md:grid-cols-[1fr_1.1fr] md:items-center">
-      <div>
-        <p className="eyebrow">The statistically significant result</p>
-        <h2 className="h2 mt-2">One human answer to a surfaced ambiguity fixed {human.factoryOnlyRight} of 28 cases.</h2>
-        <p className="mt-4 leading-relaxed text-stone-600">The law says hazardous materials must be of a type and quantity <em>customarily found in a dwelling</em>, and never defines that term. Left alone, the agent picked the most cautious reading, which rejects every applicant. The factory flagged the term instead of hiding the choice. A person answered it in one line, and the same pipeline went from {noHuman.passed}/28 to {v1.passed}/28.</p>
-        <p className="mt-3 text-sm text-stone-500">A single agent makes the same kind of interpretation silently. Nothing in its output says it happened.</p>
-      </div>
-      <div className="card grid grid-cols-3 items-center gap-2 p-8 text-center">
-        <div><p className="text-5xl font-semibold text-red-400">{noHuman.passed}</p><p className="mt-1 text-sm text-stone-500">no human answers</p></div>
-        <div className="text-3xl text-stone-300">→</div>
-        <div><p className="text-5xl font-semibold text-teal-700">{v1.passed}</p><p className="mt-1 text-sm text-stone-500">1 human answer</p></div>
-        <p className="col-span-3 mt-4 border-t border-stone-100 pt-4 text-sm text-stone-600">exact McNemar <strong className="text-stone-900">p = {fmtP(human.pValue)}</strong> · {human.factoryOnlyRight} cases fixed, 0 broken</p>
-      </div>
-    </section>
-
-    <section>
-      <p className="eyebrow">Fixing the factory, measured</p>
-      <h2 className="h2 mt-2">v2 failed on a small model. Every failure had a cause we could fix.</h2>
-      <div className="mt-6 grid gap-6 md:grid-cols-[1fr_1fr]">
-        <div className="card grid grid-cols-2 gap-4 p-6 text-center">
-          <div><p className="text-sm text-stone-500">gpt-5.4-mini, strict</p><p className="mt-2 text-4xl font-semibold"><span className="text-red-400">{v2Mini.strictPassed}</span> <span className="text-stone-300">→</span> <span className="text-teal-700">{factoryMini.strictPassed}</span></p><p className="mt-1 text-xs text-stone-500">v2 → v3 of 28 · p = {fmtP(fixMini.pValue)}</p></div>
-          <div><p className="text-sm text-stone-500">gpt-6.1-sol, strict</p><p className="mt-2 text-4xl font-semibold"><span className="text-stone-500">{v2Sol.strictPassed}</span> <span className="text-stone-300">→</span> <span className="text-teal-700">{factory.strictPassed}</span></p><p className="mt-1 text-xs text-stone-500">v2 → v3 of 28</p></div>
-        </div>
-        <div className="space-y-3 text-sm leading-relaxed text-stone-600">
-          <p>Because every requirement, test and correction is on record, each wrong answer traced to one cause: a reviewer that saw only one clause, a staff answer that never changed the logic, an exception the reviewer could not see, a rule scoped to everyone instead of cottage-food operators. Each was fixed in the factory and both models were re-run; no generated code was edited by hand.</p>
-          <p className="text-stone-500"><strong className="text-stone-700">Caveat:</strong> these fixes were found by studying golden-case failures, so the 28 cases are no longer a held-out test for v3. A fair measure needs new cases written by someone who has not seen them.</p>
-        </div>
-      </div>
-    </section>
-
-    <section>
-      <p className="eyebrow">Every approach we built, scored on the same golden set</p>
-      <h2 className="h2 mt-2">Accuracy with 95% intervals</h2>
-      <div className="card mt-6 p-6"><AccuracyChart approaches={cmp.approaches} /></div>
-      <div className="mt-6 grid gap-6 md:grid-cols-[1.3fr_1fr]">
-        <div className="card overflow-hidden">
-          <table className="w-full text-left text-sm">
-            <thead className="border-b border-stone-200 bg-stone-50 text-stone-500"><tr><th className="px-4 py-2.5 font-medium">Paired comparison</th><th className="px-4 py-2.5 font-medium">only A right</th><th className="px-4 py-2.5 font-medium">only B right</th><th className="px-4 py-2.5 font-medium">p</th></tr></thead>
-            <tbody>{cmp.comparisons.map((c) => <tr key={c.label} className="border-b border-stone-100 last:border-0">
-              <td className="px-4 py-2.5 text-stone-700">{c.label}</td><td className="px-4 py-2.5">{c.factoryOnlyRight}</td><td className="px-4 py-2.5">{c.singleOnlyRight}</td>
-              <td className={`px-4 py-2.5 font-semibold ${c.pValue < 0.05 ? "text-teal-800" : "text-stone-500"}`}>{fmtP(c.pValue)}</td>
-            </tr>)}</tbody>
-          </table>
-        </div>
-        <div className="space-y-3 text-sm leading-relaxed text-stone-600">
-          <p><strong className="text-stone-900">How to read this.</strong> {cmp.method}</p>
-          <p>With {cmp.goldenTotal} cases, a real difference needs at least {cmp.minDiscordantForSignificance} cases going one way to reach p &lt; 0.05. On the strong model factory and single agent never get there.</p>
-          <p>On the smaller model, v3 and the single agent are also level under strict scoring: {factoryMini.strictPassed}/28 vs {singleMini.strictPassed}/28, p = {fmtP(strictMini.pValue)}.</p>
-          <p className="text-stone-500">“Both models together” reuses the same 28 applications twice, so it is shown for completeness, not as 56 independent cases.</p>
-        </div>
-      </div>
-    </section>
-
-    <section>
-      <p className="eyebrow">Where the approaches disagree</p>
-      <h2 className="h2 mt-2">{differing.length} of {cmp.goldenTotal} cases split the approaches</h2>
-      <div className="card mt-6 overflow-x-auto">
-        <table className="w-full text-left text-sm">
-          <thead className="border-b border-stone-200 bg-stone-50 text-stone-500"><tr><th className="px-4 py-2.5 font-medium">Case</th>{cmp.approaches.map((a) => <th key={a.id} className="px-2 py-2.5 text-center text-xs font-medium">{a.label}<br /><span className="text-stone-400">{a.model.replace("gpt-", "")}</span></th>)}</tr></thead>
-          <tbody>{differing.map((c) => <tr key={c.caseId} className="border-b border-stone-100 last:border-0">
-            <td className="max-w-xs px-4 py-2.5"><span className="font-semibold">{c.caseId}</span> <span className="text-stone-500">{c.note}</span></td>
-            {cmp.approaches.map((a) => <td key={a.id} className="px-2 py-2.5 text-center">{c.results[a.id] ? <span className="text-teal-700">●</span> : <span className="text-red-400">○</span>}</td>)}
-          </tr>)}</tbody>
-        </table>
-      </div>
-      <p className="mt-3 text-sm text-stone-500">Lenient scoring. ● correct decision and every expected citation · ○ wrong. Cases not shown were answered correctly by every approach.</p>
-    </section>
-
-    <section className="grid gap-4 md:grid-cols-3">
-      {[["/trace", "Law → Code", "Pick any clause and see the requirement, the tests and the exact lines of code that implement it."], ["/factory", "Factory & catches", "The 8 stations, their gates, and every mistake the agents made while building this."], ["/review", "Review a permit", "The product: an application goes in, a review letter comes out with every issue citing the law."]].map(([href, t, d]) => <Link key={href} href={href} className="card group p-6 transition hover:border-teal-600"><p className="font-semibold text-stone-900 group-hover:text-teal-800">{t} →</p><p className="mt-2 text-sm leading-relaxed text-stone-600">{d}</p></Link>)}
+    <section><h2 className="h2">All evaluated approaches</h2><p>Lenient scores with Wilson 95% intervals. Strict counts appear beside each score.</p>
+      <div className="accuracy"><AccuracyChart approaches={cmp.approaches} /></div>
+      <details className="report-detail"><summary>Paired comparisons and scoring method</summary><p>{cmp.method}</p>
+        <div className="scroll-table"><table className="ledger"><thead><tr><th>Comparison (A vs B)</th><th>Only A right</th><th>Only B right</th><th>Exact p</th></tr></thead>
+          <tbody>{cmp.comparisons.map(c => <tr key={c.label}><th scope="row">{c.label}</th><td>{c.factoryOnlyRight}</td><td>{c.singleOnlyRight}</td><td>{fmtP(c.pValue)}</td></tr>)}</tbody>
+        </table></div><p>At least {cmp.minDiscordantForSignificance} discordant cases all going one way are needed for p &lt; 0.05. The pooled row counts the same applications on both models.</p>
+      </details>
+      <details className="report-detail"><summary>Applications where the approaches differ ({differing.length})</summary>
+        <div className="scroll-table"><table className="ledger"><caption>Lenient outcomes by application</caption><thead><tr><th>Case</th>{cmp.approaches.map(a => <th key={a.id}>{a.label}<br/>{a.model}</th>)}</tr></thead>
+          <tbody>{differing.map(c => <tr key={c.caseId}><th scope="row">{c.caseId} · {c.note}</th>{cmp.approaches.map(a => <td key={a.id}>{c.results[a.id] ? "Pass" : "Miss"}</td>)}</tr>)}</tbody></table></div>
+      </details>
     </section>
   </div>;
 }
