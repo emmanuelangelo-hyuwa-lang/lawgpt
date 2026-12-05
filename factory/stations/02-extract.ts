@@ -68,6 +68,8 @@ async function reviewDrafts(drafts: Draft[], clauses: Clause[], fields: ReturnTy
     for (let attempt = 0; attempt < 2; attempt++) {
       const out = await callJSON(ReviewOut, system, JSON.stringify(view) + note, { station: "2-extract" });
       if (out.ok) return;
+      // A "correction" that changes nothing is not a catch.
+      if (out.correctedLogic.replace(/\s+/g, "") === d.logic.replace(/\s+/g, "")) return;
       const ids = identifiers(out.correctedLogic);
       const valid = ids.every((i) => fieldNames.has(i)) && out.correctedFields.every((f) => fieldNames.has(f)) && ids.every((i) => out.correctedFields.includes(i));
       if (!valid) { note = "\n\nYour correctedLogic must use only field names from fieldDefinitions and list exactly those in correctedFields."; continue; }

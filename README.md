@@ -21,7 +21,54 @@ cd app && npm install && npm run dev
 ```
 
 ## How it works
-TODO (filled in at 18:30 from the real run)
+
+Law text goes in; a tested, traced permit-review function comes out. Each station checks the one before it, and every time a gate blocks something it is written to the **catch log** (`catches.json`).
+
+| # | Station | LLM? | What its gate checks |
+|---|---|---|---|
+| 1 | Clause Parser | no | every line of the law belongs to exactly one clause |
+| 2 | Requirement Extractor | yes | fields/quotes/logic validated; every operative clause has a requirement; **an independent reviewer re-checks each requirement's logic** against the clause |
+| 3 | Ambiguity Gate | yes + human | every undefined term is answered by a human (`laws/answers.json`) or recorded as a default assumption |
+| 4 | Test Writer | yes, never sees code | at least 1 test per requirement, boundary tests at every numeric limit, no self-contradicting tests |
+| 5 | Code Generator | yes, never sees tests | each rule compiles and carries `// @implements R-NN` |
+| 6 | Test Runner + Repair | runner: no | all tests pass; failing rules get up to 3 repair rounds; a fix that breaks a passing test is reverted |
+| 7 | Trace Auditor | no | every requirement has code and tests; no orphan code; every operative clause is covered |
+| 8 | Publish | no | only runs if 6 and 7 are green |
+
+Independence: the test writer never sees code and the code generator never sees tests. Pass/fail is decided by code (the runner, regex/AST trace), not by an LLM judging an LLM. The review letter is built deterministically from rule results.
+
+**Run it**
+```
+cp .env.example .env        # add OPENAI_API_KEY and MODEL
+npm install
+npm run factory -- --law laws/v1.txt --city "Alhambra, CA" --title "Alhambra Municipal Code §23.22.170 Home Occupations"
+npm run baseline && npm run score
+cd app && npm install && npm run dev
+```
+Every model response is cached in `.cache/`, so reruns are instant and free.
+
+**Where outputs live:** `data/runs/<id>/` per run; the latest published run is in `data/latest/` and copied to `app/src/data/latest/` for the UI. Files: `clauses.json`, `requirements.json`, `tests.json`, `test-results.json`, `trace.json`, `catches.json`, `scoreboard.json`, `code.json`, `rules/` (the generated code).
+
+**Latest run** (law: Alhambra, CA Municipal Code §23.22.170, model `gpt-6.1-sol`): 43 clauses, 57 requirements, 172 tests (172 passing), 100% of operative clauses traced to code and tests, 28 catches.
+
+**Scoreboard** on 28 human-written golden cases (same model for both): single agent **27/28**, factory **27/28**. On this model the factory matches the single agent on accuracy (they miss different cases); what it adds is traceability, flagged ambiguities and the catches below. On a smaller model the factory did not win; see `docs/experiment-small-model.md`.
 
 ## What the factory caught
-TODO (generated from data/latest/catches.json)
+
+28 real catches in the latest run (nothing staged; each one is in `data/latest/catches.json` with evidence and before/after):
+
+- **17 undefined terms flagged** instead of guessed (e.g. "customary", "objectionable", "similar repair services"). One was answered by a human (R-30); the rest use recorded default assumptions.
+- **10 requirements corrected by the independent reviewer.** The extractor mis-stated the logic of a clause; a second agent caught it (logic before → after):
+  - §23.22.170(C): `useCategory == 'microenterprise_home_kitchen'` → `false`
+  - §23.22.170(C)(3)(b): `useCategory != 'microenterprise_home_kitchen' || !exteriorSigns` → `useCategory != 'microenterprise_home_kitchen' || (!exteriorSigns && !otherExteri`
+  - §23.22.170(E)(3): `roomsUsed <= 1` → `roomsUsed <= 1 && !activitiesOutsideUnit && floorAreaPercentOfFloor <= 25 && flo`
+  - §23.22.170(E)(3): `floorAreaSqFt <= 100` → `floorAreaSqFt <= 100 && floorAreaPercentOfFloor <= 25`
+  - §23.22.170(E)(3): `floorAreaPercentOfFloor <= 25` → `floorAreaPercentOfFloor <= 25 && floorAreaSqFt <= 100`
+  - §23.22.170(E)(5): `nonResidentWorkers == 0 && cottageFoodFteEmployees == 0` → `nonResidentWorkers == 0`
+  - §23.22.170(E)(5): `useCategory == 'cottage_food' && nonResidentWorkers == 0 && cottageFoodFteEmploy` → `useCategory == 'cottage_food'`
+  - §23.22.170(F)(3): `useCategory != 'cottage_food' || nonResidentWorkers == 0` → `useCategory != 'cottage_food' || cottageFoodFteEmployees <= 1`
+  - §23.22.170(G)(1)(b): `useCategory != 'eating_or_drinking_establishment' && useCategory != 'microenterp` → `useCategory != 'eating_or_drinking_establishment'`
+  - §23.22.170(G)(1)(c): `useCategory != 'hotel_or_motel' && useCategory != 'short_term_rental'` → `useCategory != 'hotel_or_motel'`
+- **1 invalid model output** retried (schema gate).
+
+Honest limits: tests and code both inherit the requirement, so a wrong requirement passes every gate unless the reviewer or a human catches it. The human-written golden set is the final check, and one reviewer correction (§23.22.170(E)(3)) fixed one golden case while breaking another.
