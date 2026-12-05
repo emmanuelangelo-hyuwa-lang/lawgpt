@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 
 type T = { id: string; kind: string; input: Record<string, unknown>; expectedPass: boolean; rationale: string; pass: boolean };
 type R = {
@@ -14,7 +14,7 @@ function Quote({ text, quotes }: { text: string; quotes: string[] }) {
   const spans: [number, number][] = [];
   for (const q of quotes) { const i = text.indexOf(q); if (i >= 0) spans.push([i, i + q.length]); }
   spans.sort((a, b) => a[0] - b[0]);
-  const out: React.ReactNode[] = []; let at = 0;
+  const out: ReactNode[] = []; let at = 0;
   spans.forEach(([s, e], k) => { if (s < at) return; out.push(text.slice(at, s)); out.push(<mark key={k} className="rounded bg-amber-100 px-0.5 text-stone-900">{text.slice(s, e)}</mark>); at = e; });
   out.push(text.slice(at));
   return <p className="text-lg leading-relaxed text-stone-700">{out}</p>;
@@ -22,7 +22,7 @@ function Quote({ text, quotes }: { text: string; quotes: string[] }) {
 
 function Code({ content, fields, id }: { content: string; fields: string[]; id: string }) {
   const lines = content.replace(/\n$/, "").split("\n");
-  const hot = (l: string) => l.includes(`@implements ${id}`) || /const (applies|pass) =/.test(l) || fields.some((f) => l.includes(f));
+  const hot = (l: string) => l.includes(`@implements ${id}`) || /const (applies|pass) =/.test(l) || fields.some((f) => l.includes(f)) || /app\.\w+/.test(l);
   return <pre className="mono overflow-x-auto rounded-lg bg-stone-900 py-3 text-[13px] leading-6 text-stone-300">
     {lines.map((l, i) => <div key={i} className={`flex px-3 ${hot(l) ? "bg-teal-900/50 text-white" : ""}`}><span className="w-8 shrink-0 select-none text-right text-stone-500">{i + 1}</span><span className="pl-4">{l || " "}</span></div>)}
   </pre>;
@@ -33,7 +33,7 @@ const fmt = (v: unknown) => (typeof v === "string" ? `"${v}"` : String(v));
 export default function LawToCode({ clauses }: { clauses: ClauseView[] }) {
   const start = clauses.findIndex((c) => c.reqs.some((r) => r.ambiguity.resolvedBy === "human")) ;
   const [sel, setSel] = useState(start >= 0 ? start : clauses.findIndex((c) => c.reqs.some((r) => r.kind === "threshold")));
-  const [ri, setRi] = useState(0);
+  const [ri, setRi] = useState(start >= 0 ? Math.max(0, clauses[start].reqs.findIndex((r) => r.ambiguity.resolvedBy === "human")) : 0);
   const c = clauses[Math.max(0, sel)];
   const r = c.reqs[Math.min(ri, c.reqs.length - 1)];
   const passing = r.tests.filter((t) => t.pass).length;
@@ -51,7 +51,7 @@ export default function LawToCode({ clauses }: { clauses: ClauseView[] }) {
       <p className="mt-3 text-xs text-stone-500">? = contains a term the law never defines</p>
     </nav>
 
-    <div className="space-y-6">
+    <div className="min-w-0 space-y-6">
       <section className="card p-6">
         <p className="eyebrow">1 · The law <span className="mono normal-case tracking-normal text-stone-500">{c.citation}</span></p>
         <div className="mt-3"><Quote text={c.text} quotes={c.reqs.map((y) => y.sourceQuote)} /></div>
@@ -63,6 +63,7 @@ export default function LawToCode({ clauses }: { clauses: ClauseView[] }) {
         <p className="mt-3 text-stone-800">{r.summary}</p>
         <p className="mt-2 text-sm text-stone-500">Read from: <mark className="rounded bg-amber-100 px-1 text-stone-800">“{r.sourceQuote}”</mark></p>
         <div className="mono mt-4 rounded-lg bg-stone-100 px-4 py-3 text-[15px] text-stone-900">{r.logic}</div>
+        {r.ambiguity.resolvedBy === "human" && <p className="mt-2 text-sm text-stone-600">The extractor could not decide this from the law alone, so it wrote <span className="mono">true</span> and flagged it. The staff answer below is what the tests and code implement.</p>}
         {r.overrides.length > 0 && <p className="mt-2 text-sm text-stone-600">Exception: when this holds it overrides <span className="mono">{r.overrides.slice(0, 6).join(", ")}{r.overrides.length > 6 ? ` +${r.overrides.length - 6}` : ""}</span></p>}
         {r.ambiguity.flagged && <div className={`mt-4 rounded-lg border p-4 text-sm ${r.ambiguity.resolvedBy === "human" ? "border-teal-200 bg-teal-50" : "border-amber-200 bg-amber-50"}`}>
           <p className="font-semibold text-stone-900">Undefined term flagged to a human</p>
@@ -91,7 +92,7 @@ export default function LawToCode({ clauses }: { clauses: ClauseView[] }) {
 
       <section className="card p-6">
         <p className="eyebrow">4 · Code, written without seeing the tests <span className="mono normal-case tracking-normal text-stone-500">{r.code.file}</span></p>
-        <p className="mt-2 mb-3 text-sm text-stone-500">Highlighted: the trace tag and the lines that use this requirement’s fields ({r.fields.join(", ") || "none"}).</p>
+        <p className="mt-2 mb-3 text-sm text-stone-500">Highlighted: the trace tag and the lines that use the application fields it reads.</p>
         <Code content={r.code.content} fields={r.fields} id={r.id} />
       </section>
     </div>
