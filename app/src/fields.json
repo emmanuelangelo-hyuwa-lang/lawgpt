@@ -1,0 +1,40 @@
+{
+  "_note": "DRAFT v1 for Alhambra CA §23.22.170 Home Occupations. One field per fact an applicant gives. camelCase. Booleans are true when the thing IS happening/present. 'options' is an optional list for string fields (UI can render a dropdown).",
+  "fields": [
+    { "name": "useCategory", "label": "Type of home business", "type": "string", "help": "Pick the closest category. 'general' = an ordinary home business such as consulting, tutoring, design, photography, or clothing repair.",
+      "options": ["general", "family_day_care", "short_term_rental", "microenterprise_home_kitchen", "cottage_food", "vehicle_sales_or_service", "eating_or_drinking_establishment", "hotel_or_motel", "hospital_or_clinic", "personal_service", "admin_for_prohibited_use"] },
+    { "name": "hasBusinessLicense", "label": "Has a City of Alhambra business license", "type": "boolean", "help": "§(D): a separate city license is required for each home occupation, where applicable." },
+
+    { "name": "nonResidentWorkers", "label": "Employees or contractors who do not live in the home and work there", "type": "integer", "unit": "people", "help": "§(E)(5). Do not count a cottage food employee here; use cottageFoodFteEmployees." },
+
+    { "name": "roomsUsed", "label": "Number of rooms used for the business", "type": "integer", "unit": "rooms", "help": "§(E)(3): confined completely to one room." },
+    { "name": "floorAreaSqFt", "label": "Floor area used for the business", "type": "number", "unit": "sq ft", "help": "§(E)(3): at most 100 sq ft or 25% of one floor, whichever is less." },
+    { "name": "floorAreaPercentOfFloor", "label": "Share of the gross area of one floor used", "type": "number", "unit": "%", "help": "§(E)(3)" },
+
+    { "name": "activitiesOutsideUnit", "label": "Any business activity outside the residential unit", "type": "boolean", "help": "§(E)(2): e.g. in a garage or accessory building." },
+    { "name": "outsideActivityIsCraftOrLimitedStorage", "label": "Outside activity is only small craft assembly or limited storage in a garage or accessory building", "type": "boolean", "help": "§(E)(2) exception. Answer false if there is no outside activity." },
+    { "name": "storageReducesParking", "label": "Storage interferes with or reduces available parking spaces", "type": "boolean", "help": "§(E)(2)" },
+    { "name": "exteriorStorage", "label": "Exterior storage of materials, supplies or equipment", "type": "boolean", "help": "§(E)(4)" },
+
+    { "name": "exteriorSigns", "label": "Signs or outdoor displays advertising the business", "type": "boolean", "help": "§(E)(13) and §(C)(3)(b)" },
+    { "name": "otherExteriorIndication", "label": "Any other exterior sign that a home occupation is conducted", "type": "boolean", "help": "§(E)(1) residential appearance." },
+
+    { "name": "maxClientsAtOneTime", "label": "Most clients or customers on the premises at once", "type": "integer", "unit": "people", "help": "§(E)(6)(b): no more than three." },
+    { "name": "clientVisitsBetween10pmAnd7am", "label": "Clients visit between 10:00 p.m. and 7:00 a.m.", "type": "boolean", "help": "§(E)(6)(a)" },
+    { "name": "productSalesOrDisplayOnSite", "label": "Products or merchandise are displayed or sold from the site (not by mail, phone or internet)", "type": "boolean", "help": "§(E)(7)" },
+
+    { "name": "storesHazardousMaterials", "label": "Stores or uses toxic or hazardous materials beyond what a dwelling customarily has", "type": "boolean", "help": "§(E)(8)" },
+    { "name": "changesFireOrOccupancyClass", "label": "Changes the fire safety or occupancy classification, or uses non-residential utilities", "type": "boolean", "help": "§(E)(8)" },
+    { "name": "nuisancePerceptibleAtLotLine", "label": "Noise, dust, smell, vibration, glare or other nuisance is perceptible at or beyond the lot line", "type": "boolean", "help": "§(E)(9)" },
+    { "name": "usesNonHouseholdEquipment", "label": "Uses equipment not part of normal household or hobby use", "type": "boolean", "help": "§(E)(12)" },
+
+    { "name": "largestVehicleTons", "label": "Largest vehicle used for the business", "type": "number", "unit": "tons", "help": "§(E)(10): nothing larger than a three-fourths-ton truck, i.e. 0.75." },
+    { "name": "trafficOrDeliveriesExceedCustomary", "label": "Traffic, parking need or deliveries exceed what is customary for a dwelling", "type": "boolean", "help": "§(E)(11)" },
+
+    { "name": "hasCountyHealthPermit", "label": "Has a Los Angeles County Dept. of Public Health permit", "type": "boolean", "help": "§(C)(3)(a). Only matters for a microenterprise home kitchen." },
+    { "name": "cottageFoodClass", "label": "Cottage food registration class", "type": "string", "help": "§(F)(1). 'none' if not registered or not a cottage food operation.", "options": ["none", "A", "B"] },
+    { "name": "cottageFoodAnnualSalesUsd", "label": "Gross annual sales of the cottage food operation", "type": "number", "unit": "USD", "help": "§(F)(2): no more than $50,000 per calendar year." },
+    { "name": "cottageFoodFteEmployees", "label": "Full-time-equivalent cottage food employees (not household members)", "type": "number", "unit": "FTE", "help": "§(F)(3): at most one." },
+    { "name": "cottageFoodEquipmentCausesHazardOrVentsToNeighbors", "label": "Equipment changes residential character, creates hazards or smoke/steam at the lot line, or vents toward neighbors", "type": "boolean", "help": "§(F)(4)" }
+  ]
+}
