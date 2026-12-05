@@ -31,6 +31,7 @@ function detect(line: string, haveSection: boolean): Marker | null {
 }
 
 const MODAL = /\b(shall|must|may|not|no|only|except|unless|prohibited|permitted|required|allowed|limited|provided|exceed|more than|less than|at least|at most)\b/i;
+const HISTORY = /^\((?:Ord|Res|Amended|Added|Prior code)\b/i;
 const PURPOSE = /^(the )?(purpose|intent)\b|\bpurpose of this\b|\bit is the intent\b|\bfindings?\b/i;
 
 interface Draft {
@@ -72,6 +73,13 @@ export function parseLaw(lawLines: string[]): { clauses: Clause[]; lineAssign: M
     const raw = lawLines[i].trim();
     if (!raw) continue;
     const lineNo = i + 1;
+    if (HISTORY.test(raw)) {
+      const h: Draft = { id: uniqueId("C-history"), citation: "§history", text: raw, parent: null, lines: [], children: 0, isPreamble: true };
+      drafts.push(h);
+      assign(lineNo, h);
+      last = h;
+      continue;
+    }
     const mk = detect(raw, haveSection);
     if (!mk) {
       // continuation of the previous clause
@@ -112,9 +120,10 @@ export function parseLaw(lawLines: string[]): { clauses: Clause[]; lineAssign: M
     .map((d) => {
       const words = d.text.split(/\s+/).filter(Boolean).length;
       const isTopSection = d.parent === null && !d.isPreamble;
-      const heading = isTopSection && words <= 12 && !MODAL.test(d.text);
+      // A short label-only clause (a title, or "Client visits." above its sub-items) carries no rule itself.
+      const heading = (isTopSection || d.children > 0) && (words <= 5 || (words <= 12 && !MODAL.test(d.text)));
       const purpose = PURPOSE.test(d.text);
-      const intro = d.children > 0 && /:\s*$/.test(d.text);
+      const intro = d.children > 0 && (/:\s*$/.test(d.text) || /\b(the )?following\b[^.]*\.?\s*$/i.test(d.text));
       const empty = d.text === "";
       const operative = !(d.isPreamble || heading || purpose || intro || empty);
       return Clause.parse({ id: d.id, citation: d.citation, text: d.text, parent: d.parent, operative });
