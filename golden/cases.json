@@ -480,10 +480,11 @@
     "expected": {
       "decision": "corrections_needed",
       "citations": [
+        "§23.22.170(E)(1)",
         "§23.22.170(E)(13)"
       ]
     },
-    "note": "A home-occupation sign violates (E)(13)."
+    "note": "A home-occupation sign is an exterior indication under (E)(1) and violates (E)(13)."
   },
   {
     "id": "G-14",
@@ -630,10 +631,11 @@
     "expected": {
       "decision": "corrections_needed",
       "citations": [
-        "§23.22.170(E)(2)"
+        "§23.22.170(E)(2)",
+        "§23.22.170(E)(3)"
       ]
     },
-    "note": "Business activity outside the unit without the (E)(2) exception."
+    "note": "Business activity outside the unit lacks the (E)(2) exception and is not confined to one room within the dwelling under (E)(3)."
   },
   {
     "id": "G-18",
@@ -1005,12 +1007,13 @@
     "expected": {
       "decision": "corrections_needed",
       "citations": [
+        "§23.22.170(E)(1)",
         "§23.22.170(E)(3)",
         "§23.22.170(E)(4)",
         "§23.22.170(E)(13)"
       ]
     },
-    "note": "Two rooms, exterior storage, and a sign violate three clauses."
+    "note": "Two rooms, exterior storage, and a sign violate (E)(1), (E)(3), (E)(4), and (E)(13)."
   },
   {
     "id": "G-28",
