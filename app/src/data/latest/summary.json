@@ -1,5 +1,5 @@
 {
-  "runId": "run-20261205-171249",
+  "runId": "run-20261205-172110",
   "law": {
     "title": "Alhambra Municipal Code §23.22.170 Home Occupations",
     "city": "Alhambra, CA",
@@ -57,7 +57,7 @@
       "counts": {
         "files": 57
       },
-      "ms": 266
+      "ms": 276
     },
     {
       "id": "6-run-and-repair",
@@ -71,7 +71,7 @@
         "regressions": 0,
         "escalated": 0
       },
-      "ms": 12108
+      "ms": 47
     },
     {
       "id": "7-trace",
@@ -83,7 +83,7 @@
         "operative": 32,
         "orphans": 0
       },
-      "ms": 10
+      "ms": 6
     },
     {
       "id": "8-publish",

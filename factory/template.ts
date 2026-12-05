@@ -28,7 +28,7 @@ export function review(app: Application) {
   const head = decision === "approved" ? "Decision: Approved" : \`Decision: Corrections needed (\${issues.length} issue\${issues.length > 1 ? "s" : ""})\`;
   const body = issues.map((r, i) => \`\${i + 1}. \${r.reason} (\${r.citation})\`).join("\\n");
   const letter = [head, body, \`${footer}\`].filter(Boolean).join("\\n");
-  return { decision, results, letter };
+  return { decision, results, issues, letter };
 }
 `;
 }

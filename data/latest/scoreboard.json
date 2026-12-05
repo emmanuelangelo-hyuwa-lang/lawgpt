@@ -1,0 +1,60 @@
+{
+  "goldenTotal": 28,
+  "baseline": {
+    "passed": 28,
+    "failures": []
+  },
+  "factory": {
+    "passed": 20,
+    "failures": [
+      {
+        "caseId": "G-01",
+        "expected": "approved []",
+        "got": "corrections_needed [§23.22.170(E)(8)]",
+        "note": "Decision was \"corrections_needed\", should be \"approved\". Also raised: §23.22.170(E)(8). Case: Ordinary indoor home business with no listed violation."
+      },
+      {
+        "caseId": "G-04",
+        "expected": "approved []",
+        "got": "corrections_needed [§23.22.170(E)(8)]",
+        "note": "Decision was \"corrections_needed\", should be \"approved\". Also raised: §23.22.170(E)(8). Case: Three clients at once meets the maximum in (E)(6)(b)."
+      },
+      {
+        "caseId": "G-09",
+        "expected": "approved []",
+        "got": "corrections_needed [§23.22.170(E)(8)]",
+        "note": "Decision was \"corrections_needed\", should be \"approved\". Also raised: §23.22.170(E)(8). Case: The use is exactly at both area limits in (E)(3)."
+      },
+      {
+        "caseId": "G-11",
+        "expected": "approved []",
+        "got": "corrections_needed [§23.22.170(E)(8)]",
+        "note": "Decision was \"corrections_needed\", should be \"approved\". Also raised: §23.22.170(E)(8). Case: Area is exactly 25 percent and below 100 square feet under (E)(3)."
+      },
+      {
+        "caseId": "G-16",
+        "expected": "approved []",
+        "got": "corrections_needed [§23.22.170(E)(8)]",
+        "note": "Decision was \"corrections_needed\", should be \"approved\". Also raised: §23.22.170(E)(8). Case: Small craft assembly in a garage is the express exception in (E)(2)."
+      },
+      {
+        "caseId": "G-20",
+        "expected": "approved []",
+        "got": "corrections_needed [§23.22.170(E)(8)]",
+        "note": "Decision was \"corrections_needed\", should be \"approved\". Also raised: §23.22.170(E)(8). Case: Registered cottage food at the (F)(2) gross annual sales cap."
+      },
+      {
+        "caseId": "G-22",
+        "expected": "approved []",
+        "got": "corrections_needed [§23.22.170(E)(8)]",
+        "note": "Decision was \"corrections_needed\", should be \"approved\". Also raised: §23.22.170(E)(8). Case: One cottage-food FTE is permitted by (F)(3)."
+      },
+      {
+        "caseId": "G-25",
+        "expected": "approved []",
+        "got": "corrections_needed [§23.22.170(E)(8)]",
+        "note": "Decision was \"corrections_needed\", should be \"approved\". Also raised: §23.22.170(E)(8). Case: The cottage-food employee exception in (E)(5) and (F)(3) applies."
+      }
+    ]
+  }
+}
